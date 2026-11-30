@@ -1,21 +1,28 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowRight, Calendar, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
-import { NumberRoll } from '@/components/number-roll';
+import { PendulumHero } from '@/components/PendulumHero';
 import { ABOUT_CONTENT, SERVICES } from '../data/siteData';
 
 interface HomePageProps {
   onOpenBooking: (treatment?: string) => void;
 }
 
-const EASE_FLUID = [0.16, 1, 0.3, 1] as const;
+const PENDULUM_QUESTIONS = [
+  { text: 'Dull skin tone?', answer: 'Restored by doctors.', link: '#services-bento' },
+  { text: 'Noticing fine lines?', answer: 'Youthful natural lift.', link: '#services-bento' },
+  { text: 'Worried about hairfall?', answer: 'Proven hair regrowth.', link: '#services-bento' },
+  { text: 'Considering body shaping?', answer: 'Safe sculpted contours.', link: '#services-bento' },
+  { text: 'Daily brow makeup?', answer: 'Effortless lasting beauty.', link: '#services-bento' },
+  { text: 'Unwanted facial hair?', answer: 'Smooth laser precision.', link: '#services-bento' },
+  { text: 'Struggling with weight?', answer: 'Guided medical wellness.', link: '#services-bento' },
+];
 
-/* ─── Bento Grid: Modern Services Showcase ─── */
+/* ─── Bento Grid: Modern Services Showcase (GitHub version) ─── */
 function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => void }) {
   const [hovered, setHovered] = useState<string | null>(null);
 
-  // Layout: first card is big (col-span-2 row-span-2), rest alternate
   const cards = SERVICES.map((s, i) => ({
     ...s,
     big: i === 0,
@@ -23,9 +30,8 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
   }));
 
   return (
-    <section className="bg-[var(--color-bg)] py-16 md:py-24">
+    <section id="services-bento" className="bg-[var(--color-bg)] py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-12">
-        {/* Header */}
         <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="text-xs font-medium tracking-widest text-[var(--color-gold)] uppercase">
@@ -43,7 +49,6 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
           </Link>
         </div>
 
-        {/* Bento Grid */}
         <div className="grid auto-rows-[220px] grid-cols-2 gap-3 md:auto-rows-[260px] md:grid-cols-4 md:gap-4">
           {cards.map((service) => {
             const isHovered = hovered === service.id;
@@ -62,7 +67,6 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                 className={`group relative overflow-hidden rounded-2xl bg-[var(--color-cream-soft)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-3xl ${colSpan}`}
                 whileTap={{ scale: 0.98 }}
               >
-                {/* Background image */}
                 <motion.img
                   src={service.image}
                   alt={service.title}
@@ -71,15 +75,12 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                 />
 
-                {/* Gradient overlay — always dark at bottom */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#181512]/90 via-[#181512]/30 to-transparent" />
 
-                {/* Number badge top-left */}
                 <span className="absolute left-3 top-3 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium tracking-wider text-white/90 backdrop-blur-sm md:left-4 md:top-4">
                   {service.number}
                 </span>
 
-                {/* Book pill top-right — appears on hover */}
                 <motion.span
                   className="absolute right-3 top-3 rounded-full bg-[var(--color-gold)] px-3 py-1 text-[11px] font-semibold text-[#181512] md:right-4 md:top-4"
                   initial={{ opacity: 0, y: -6 }}
@@ -89,7 +90,6 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   Book →
                 </motion.span>
 
-                {/* Text at bottom */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5">
                   <h3
                     className={`font-medium leading-tight text-white ${
@@ -120,142 +120,48 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
 }
 
 export function HomePage({ onOpenBooking }: HomePageProps) {
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroImgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-  const heroImgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-
-  const headlineWords = 'Enhance Your Natural Beauty With Aesthetic Care'.split(' ');
-
   return (
     <div className="-mt-20">
-      {/* 1. Scroll-Linked Parallax Poster Hero + Split-Text Choreography + Frosted Dock */}
-      <section
-        ref={heroRef}
-        className="relative flex min-h-[94vh] flex-col justify-end overflow-hidden bg-[var(--color-ink)] pt-28 pb-12"
+      {/* 1. 3D Gold-Bezel Pendulum Hero */}
+      <PendulumHero
+        questions={PENDULUM_QUESTIONS}
+        answer="Restored by doctors."
+        answerLink="#services-bento"
+        logo={`${import.meta.env.BASE_URL}images/seira-gold-logo.png`}
+        speed={0.55}
+        wipe={false}
+        colors={{
+          bg: '#FFFDF8',
+          ink: '#C99018',
+          paper: '#111111',
+          tile: '#141210',
+          bg2: '#F5EFE6',
+        }}
       >
-        <motion.img
-          src="/images/hero-clinic.png"
-          alt="Seira Wellness personalized aesthetic consultation"
-          style={{ scale: heroImgScale, y: heroImgY }}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-55 will-change-transform"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[var(--color-ink)]/45"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-12">
-          <div className="max-w-3xl">
-            <h1 className="text-[clamp(2.75rem,5.5vw,5.25rem)] leading-[1.03] tracking-[-0.025em] text-[var(--color-cream)]">
-              {headlineWords.map((word, idx) => (
-                <motion.span
-                  key={`${word}-${idx}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: idx * 0.04, ease: EASE_FLUID }}
-                  className="mr-[0.26em] inline-block"
-                >
-                  {word}
-                </motion.span>
-              ))}
-            </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: EASE_FLUID }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-[var(--color-cream)]/85 md:text-lg"
+        <div className="pointer-events-auto absolute inset-x-0 bottom-7 z-20 flex flex-col items-center gap-3 px-4 text-center">
+          <p className="text-[10px] font-medium tracking-[0.22em] text-[#181512]/60 uppercase">
+            Doctor-Guided · 5,000+ Patients · Villivakkam, Chennai
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => onOpenBooking()}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#181512] px-6 py-3 text-xs font-medium text-[#FAF7F2] shadow-lg transition hover:bg-[#C99018] hover:text-[#181512]"
             >
-              Experience personalized aesthetic care that enhances your natural beauty, restores
-              confidence, and brings out your best self.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4, ease: EASE_FLUID }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              <Calendar className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              Book An Appointment
+            </button>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 border-b border-[#181512]/40 pb-1 text-xs font-medium text-[#181512] transition hover:border-[#C99018] hover:text-[#C99018]"
             >
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => onOpenBooking()}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--color-cream)] px-7 py-3.5 text-sm font-medium text-[var(--color-espresso)] transition-colors hover:bg-[var(--color-gold-light)]"
-              >
-                <Calendar className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                Book An Appointment
-              </motion.button>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-cream)]/35 bg-[var(--color-ink)]/45 px-7 py-3.5 text-sm font-medium text-[var(--color-cream)] backdrop-blur-md transition-colors hover:border-[var(--color-cream)] hover:bg-[var(--color-ink)]/70"
-              >
-                Explore Treatments
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-              </Link>
-            </motion.div>
+              Explore Treatments <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </Link>
           </div>
-
-          {/* Floating Frosted-Glass Odometer Metrics Dock (Real @hairline/number-roll) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45, ease: EASE_FLUID }}
-            className="mt-12 grid grid-cols-2 gap-6 rounded-3xl border border-white/40 bg-[var(--color-cream-soft)]/85 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.2)] backdrop-blur-2xl md:grid-cols-4 md:p-8"
-          >
-            <div>
-              <NumberRoll
-                value={10}
-                from={0}
-                suffix="+"
-                className="font-[var(--font-display)] text-3xl text-[var(--color-espresso)] md:text-4xl"
-              />
-              <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)] md:text-sm">
-                Years of Experience
-              </p>
-            </div>
-            <div className="border-l border-[var(--color-border)] pl-6">
-              <NumberRoll
-                value={5}
-                from={0}
-                suffix="K+"
-                className="font-[var(--font-display)] text-3xl text-[var(--color-espresso)] md:text-4xl"
-              />
-              <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)] md:text-sm">
-                Patients Treated
-              </p>
-            </div>
-            <div className="md:border-l md:border-[var(--color-border)] md:pl-6">
-              <NumberRoll
-                value={15}
-                from={0}
-                suffix="+"
-                className="font-[var(--font-display)] text-3xl text-[var(--color-espresso)] md:text-4xl"
-              />
-              <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)] md:text-sm">
-                Advanced Treatments
-              </p>
-            </div>
-            <div className="border-l border-[var(--color-border)] pl-6">
-              <NumberRoll
-                value={96}
-                from={0}
-                suffix="%"
-                className="font-[var(--font-display)] text-3xl text-[var(--color-espresso)] md:text-4xl"
-              />
-              <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)] md:text-sm">
-                Patient Satisfaction
-              </p>
-            </div>
-          </motion.div>
         </div>
-      </section>
+      </PendulumHero>
 
-      {/* 2. Kinetic Infinite Ticker */}
+      {/* 2. Kinetic Infinite Ticker (GitHub version) */}
       <div className="overflow-hidden border-y border-[var(--color-espresso)]/20 bg-[var(--color-ink)] py-4 text-[var(--color-gold-light)]">
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
@@ -271,10 +177,10 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         </motion.div>
       </div>
 
-      {/* 3. Modern Bento-Grid Treatment Showcase */}
+      {/* 3. Modern Bento-Grid Treatment Showcase (GitHub version) */}
       <ServicesBentoGrid onOpenBooking={onOpenBooking} />
 
-      {/* 4. Dark Glass Full-Width Horizontal Band */}
+      {/* 4. Dark Glass Full-Width Horizontal Band (GitHub version) */}
       <section className="relative overflow-hidden bg-[var(--color-ink)] py-14 md:py-20">
         <img
           src="/images/clinic-interior.jpeg"
@@ -283,10 +189,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         />
         <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
           <div className="rounded-3xl border border-white/15 bg-[var(--color-ink)]/75 shadow-[0_24px_80px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
-            {/* Single horizontal row, vertically centered */}
             <div className="flex flex-col divide-y divide-white/10 md:flex-row md:divide-x md:divide-y-0">
-
-              {/* 1 — Headline + sub (fixed narrow width) */}
               <div className="flex flex-col justify-center gap-3 px-8 py-10 md:w-[260px] md:shrink-0 md:py-12">
                 <h2 className="text-xl font-medium leading-snug text-[var(--color-cream)] md:text-2xl">
                   {ABOUT_CONTENT.headline}
@@ -296,10 +199,9 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 </p>
               </div>
 
-              {/* 2 — Three pillars, equal flex columns */}
               {[
-                { Icon: UserCheck,   label: 'Patient-Centred', sub: 'We listen carefully before recommending any procedure.' },
-                { Icon: Sparkles,    label: 'Natural Results',  sub: 'Balanced outcomes that enhance your natural beauty.' },
+                { Icon: UserCheck, label: 'Patient-Centred', sub: 'We listen carefully before recommending any procedure.' },
+                { Icon: Sparkles, label: 'Natural Results', sub: 'Balanced outcomes that enhance your natural beauty.' },
                 { Icon: ShieldCheck, label: 'Ethical Practice', sub: 'Science-backed care with complete transparency.' },
               ].map(({ Icon, label, sub }) => (
                 <div key={label} className="flex flex-1 flex-col justify-center gap-2.5 px-8 py-10 md:py-12">
@@ -309,7 +211,6 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 </div>
               ))}
 
-              {/* 3 — CTA */}
               <div className="flex flex-col items-center justify-center px-8 py-10 md:w-[160px] md:shrink-0 md:py-12">
                 <Link
                   to="/about"
@@ -318,7 +219,6 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                   Our Story <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </Link>
               </div>
-
             </div>
           </div>
         </div>

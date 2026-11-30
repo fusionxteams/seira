@@ -33,8 +33,8 @@ export function AppointmentModal({
   const [treatment, setTreatment] = useState(initialTreatment || SERVICES[0].title);
 
   useEffect(() => {
-    if (initialTreatment) setTreatment(initialTreatment);
-  }, [initialTreatment]);
+    if (isOpen && initialTreatment) setTreatment(initialTreatment);
+  }, [isOpen, initialTreatment]);
 
   useEffect(() => {
     if (!isOpen) return;

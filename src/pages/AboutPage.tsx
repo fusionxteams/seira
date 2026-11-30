@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { CardDeck } from '@/components/card-deck';
 import { ImageViewer } from '@/components/image-viewer';
 import { LiquidTabs } from '@/components/liquid-tabs';
 import { NumberRoll } from '@/components/number-roll';
 import { ABOUT_CONTENT, CLINIC_INFO, WHY_CHOOSE_ITEMS } from '../data/siteData';
+import { buildScene, prepare } from '../lib/crew/build';
+import '../lib/crew/scaffold.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -27,130 +33,272 @@ const DECK_IMAGES = [
   '/images/service-makeup.webp',
 ] as const;
 
+function T({ s }: { s: string }) {
+  return (
+    <>
+      {s.split(' ').map((word, wi, arr) => (
+        <span key={wi} className="inline-block whitespace-nowrap">
+          {[...word].map((ch, ci) => (
+            <span className="ch" key={ci}>
+              {ch}
+            </span>
+          ))}
+          {wi < arr.length - 1 ? '\u00A0' : null}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export function AboutPage() {
   const [storyTab, setStoryTab] = useState<'story' | 'mission' | 'vision'>('story');
   const [activeStandardIdx, setActiveStandardIdx] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  const rootRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [maxScroll, setMaxScroll] = useState(0);
 
   useEffect(() => {
-    const measure = () => {
-      if (!viewportRef.current || !trackRef.current) return;
-      const overflow = Math.max(0, trackRef.current.scrollWidth - viewportRef.current.clientWidth);
-      setMaxScroll(overflow);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (viewportRef.current) ro.observe(viewportRef.current);
-    if (trackRef.current) ro.observe(trackRef.current);
-    window.addEventListener('resize', measure);
+    const stripEl = stripRef.current;
+    const viewportEl = viewportRef.current;
+    const trackEl = trackRef.current;
+    const container = rootRef.current;
+    if (!stripEl || !viewportEl || !trackEl || !container) return;
+
+    const getMaxScroll = () =>
+      Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth);
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      queueMicrotask(() => setReady(true));
+      return;
+    }
+
+    let ctx: gsap.Context | null = null;
+    let killed = false;
+    let heroLayer: HTMLElement | null = null;
+    const observers: IntersectionObserver[] = [];
+
+    document.fonts.ready.then(() => {
+      if (killed) return;
+      ctx = gsap.context(() => {
+        prepare(stripEl);
+        setReady(true);
+
+        // 1. CREW 16-agent scaffold build on the Hero
+        const b = buildScene(stripEl, {
+          agents: [...stripEl.querySelectorAll<HTMLElement>('.crew-agent')],
+          cluster: true,
+          status: statusRef.current,
+          label: 'About Seira',
+          layers: 128,
+          every: 0.025,
+          fillEvery: 0.055,
+        });
+        heroLayer = b.layer;
+
+        // 2. GSAP ScrollTrigger pinned horizontal filmstrip (scroll down = right->left, scroll up = left->right)
+        gsap.to(trackEl, {
+          x: () => -getMaxScroll(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: stripEl,
+            start: 'top 64px',
+            end: () => `+=${Math.max(1, getMaxScroll())}`,
+            pin: true,
+            scrub: 0.4,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
+        });
+
+        // 3. IntersectionObserver scaffold builds for Philosophy & Standards
+        const scenes = [...container.querySelectorAll<HTMLElement>('[data-scene-sec]')];
+        scenes.forEach((sec) => {
+          prepare(sec);
+          let built = false;
+          const runBuild = () => {
+            if (built) return;
+            built = true;
+            buildScene(sec, {
+              count: 8,
+              status: statusRef.current,
+              label: sec.dataset.sceneSec || 'Section',
+              every: 0.025,
+              fillEvery: 0.05,
+            });
+          };
+
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting)) {
+                runBuild();
+                io.disconnect();
+              }
+            },
+            { threshold: 0.05 },
+          );
+          io.observe(sec);
+          observers.push(io);
+        });
+
+        ScrollTrigger.refresh();
+      }, container);
+    });
+
+    const settleTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+    const onResize = () => ScrollTrigger.refresh();
+    window.addEventListener('resize', onResize);
+
     return () => {
-      ro.disconnect();
-      window.removeEventListener('resize', measure);
+      killed = true;
+      window.clearTimeout(settleTimer);
+      window.removeEventListener('resize', onResize);
+      observers.forEach((o) => o.disconnect());
+      ctx?.revert();
+      heroLayer?.remove();
     };
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: stripRef,
-    offset: ['start start', 'end end'],
-  });
-  const stripX = useTransform(scrollYProgress, [0, 1], [0, -maxScroll]);
-
   return (
-    <div className="bg-[var(--color-bg)]">
-      {/* 1. Sticky Scroll-Driven Horizontal Filmstrip Banner */}
+    <div ref={rootRef} className={`about-scaffold bg-[var(--color-bg)]${ready ? '' : ' pre'}`}>
+      {/* 1. Pinned Horizontal Scroll Filmstrip (no scrollbar, unpins as soon as last image reaches right edge) */}
       <section
         ref={stripRef}
-        className="relative h-[130vh] bg-[var(--color-cream-soft)] md:h-[200vh]"
+        data-scene=""
+        className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden bg-[var(--color-cream-soft)] py-8 md:min-h-[calc(100vh-5rem)] md:py-10"
       >
-        <div className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col justify-center overflow-x-clip py-4 md:top-20 md:h-[calc(100vh-5rem)] md:py-6">
-          <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[1.05] tracking-[-0.025em] text-[var(--color-ink)]"
+        <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
+          <h1
+            data-o="1"
+            data-b="type"
+            data-label="About · H1"
+            className="text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[1.05] tracking-[-0.025em] text-[var(--color-ink)]"
+          >
+            <T s="About Seira Wellness" />
+          </h1>
+        </div>
+
+        {/* Horizontal Filmstrip — moves right-to-left on scroll down, zero scrollbar */}
+        <div ref={viewportRef} className="mt-5 overflow-hidden md:mt-8">
+          <ImageViewer>
+            <div
+              ref={trackRef}
+              data-o="2"
+              data-b="scan"
+              data-label="Gallery Filmstrip"
+              className="flex w-max gap-3 px-6 will-change-transform md:gap-5 md:px-12"
             >
-              About Seira Wellness
-            </motion.h1>
-          </div>
-
-          {/* Horizontal Filmstrip that stops flush with the right edge of the viewport */}
-          <div ref={viewportRef} className="mt-4 overflow-x-clip md:mt-8">
-            <ImageViewer>
-              <motion.div
-                ref={trackRef}
-                style={{ x: stripX }}
-                className="flex w-max gap-3 px-6 will-change-transform md:gap-5 md:px-12"
-              >
-                {FILMSTRIP_IMAGES.map((img) => (
-                  <div
-                    key={img.src}
-                    className="w-56 shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-72 md:w-[420px]"
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      className="aspect-[16/10] w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.04]"
-                    />
-                  </div>
-                ))}
-              </motion.div>
-            </ImageViewer>
-          </div>
-
-          {/* Subtitle & Details Below */}
-          <div className="mx-auto mt-4 w-full max-w-7xl px-6 md:mt-8 md:px-12">
-            <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12">
-              <h2 className="text-2xl text-[var(--color-ink)] md:col-span-7 md:text-3xl">
-                {ABOUT_CONTENT.headline}
-              </h2>
-              <div className="flex flex-wrap items-center justify-between gap-4 md:col-span-5 md:justify-end">
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-gold)] hover:text-[var(--color-espresso)]"
+              {FILMSTRIP_IMAGES.map((img) => (
+                <div
+                  key={img.src}
+                  className="w-56 shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-72 md:w-[400px]"
                 >
-                  Explore Treatments
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-                </Link>
-                <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)]">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--color-gold)]" strokeWidth={1.5} />
-                  Villivakkam · {CLINIC_INFO.hours}
-                </span>
-              </div>
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    className="aspect-[16/10] w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.04]"
+                  />
+                </div>
+              ))}
+            </div>
+          </ImageViewer>
+        </div>
+
+        {/* Subtitle & Details Below */}
+        <div className="mx-auto mt-5 w-full max-w-7xl px-6 md:mt-8 md:px-12">
+          <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12">
+            <h2
+              data-o="3"
+              data-b="reveal"
+              data-label="Headline"
+              className="text-2xl text-[var(--color-ink)] md:col-span-7 md:text-3xl"
+            >
+              {ABOUT_CONTENT.headline}
+            </h2>
+            <div
+              data-o="4"
+              data-b="reveal"
+              data-label="Actions"
+              className="flex flex-wrap items-center justify-between gap-4 md:col-span-5 md:justify-end"
+            >
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-gold)] hover:text-[var(--color-espresso)]"
+              >
+                Explore Treatments
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+              <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)]">
+                <MapPin className="h-3.5 w-3.5 text-[var(--color-gold)]" strokeWidth={1.5} />
+                Villivakkam · {CLINIC_INFO.hours}
+              </span>
             </div>
           </div>
         </div>
+
+        {/* 16 Agent Cursors for Hero Scaffold */}
+        <div className="crew-agents" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, i) => (
+            <div className={`crew-agent${i % 3 === 2 ? ' inv' : ''}`} key={i}>
+              <span className="ripple" />
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path d="M4 2.5l15 8.2-6.6 1.6-3.1 6.9z" />
+              </svg>
+              {i % 2 === 0 && (
+                <span className="tag">agent&middot;{String(i + 1).padStart(2, '0')}</span>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* 2. Interactive Visual-Paired Philosophy & Story (@hairline/liquid-tabs + Morphing Visual, zero black) */}
-      <section className="border-y border-[var(--color-border)] bg-white py-16 md:py-24">
+      {/* 2. Interactive Visual-Paired Philosophy & Story */}
+      <section
+        data-scene=""
+        data-scene-sec="Philosophy"
+        className="overflow-hidden border-y border-[var(--color-border)] bg-white py-16 md:py-24"
+      >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <div className="flex flex-col justify-between gap-6 pb-10 md:flex-row md:items-end">
             <div>
-              <span className="text-xs font-medium text-[var(--color-gold)]">
-                Clinic Philosophy
+              <span
+                data-b="type"
+                data-label="Eyebrow"
+                className="text-xs font-medium text-[var(--color-gold)]"
+              >
+                <T s="Clinic Philosophy" />
               </span>
-              <h2 className="mt-2 text-3xl text-[var(--color-ink)] md:text-4xl">
+              <h2
+                data-b="reveal"
+                data-label="Philosophy Title"
+                className="mt-2 text-3xl text-[var(--color-ink)] md:text-4xl"
+              >
                 Our Story, Mission &amp; Vision
               </h2>
             </div>
 
-            <LiquidTabs
-              label="Clinic philosophy"
-              value={storyTab}
-              onValueChange={(v) => setStoryTab(v as 'story' | 'mission' | 'vision')}
-              tabs={[
-                { value: 'story', label: 'Who We Are' },
-                { value: 'mission', label: 'Our Mission' },
-                { value: 'vision', label: 'Our Vision' },
-              ]}
-            />
+            <div data-b="reveal" data-label="Philosophy Tabs">
+              <LiquidTabs
+                label="Clinic philosophy"
+                value={storyTab}
+                onValueChange={(v) => setStoryTab(v as 'story' | 'mission' | 'vision')}
+                tabs={[
+                  { value: 'story', label: 'Who We Are' },
+                  { value: 'mission', label: 'Our Mission' },
+                  { value: 'vision', label: 'Our Vision' },
+                ]}
+              />
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6 md:grid-cols-12 md:p-8">
+          <div
+            data-b="reveal"
+            data-label="Philosophy Panel"
+            className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6 md:grid-cols-12 md:p-8"
+          >
             <div className="relative overflow-hidden rounded-2xl md:col-span-5">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -218,8 +366,12 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Why Choose Seira Wellness — @hairline/card-deck on Mobile, Wide Editorial Showcase on Desktop */}
-      <section className="bg-[var(--color-cream-soft)] py-16 md:py-24">
+      {/* 3. Why Choose Seira Wellness */}
+      <section
+        data-scene=""
+        data-scene-sec="Standards"
+        className="overflow-hidden bg-[var(--color-cream-soft)] py-16 md:py-24"
+      >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           {/* Mobile: Interactive @hairline/card-deck */}
           <div className="md:hidden">
@@ -274,23 +426,35 @@ export function AboutPage() {
             />
           </div>
 
-          {/* Desktop: Interactive 6-Blade Expanding Showcase (Fluid Awwwards-style horizontal blades) */}
+          {/* Desktop: Interactive 6-Blade Expanding Showcase */}
           <div className="hidden md:block">
             <div className="flex flex-col justify-between gap-4 pb-10 lg:flex-row lg:items-end">
               <div>
-                <span className="text-xs font-medium text-[var(--color-gold)]">
-                  06 Clinical Standards
+                <span
+                  data-b="type"
+                  data-label="Standards Eyebrow"
+                  className="text-xs font-medium text-[var(--color-gold)]"
+                >
+                  <T s="06 Clinical Standards" />
                 </span>
-                <h2 className="mt-2 text-4xl text-[var(--color-ink)]">
+                <h2
+                  data-b="reveal"
+                  data-label="Standards Title"
+                  className="mt-2 text-4xl text-[var(--color-ink)]"
+                >
                   {ABOUT_CONTENT.whyTitle}
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              <p
+                data-b="reveal"
+                data-label="Standards Intro"
+                className="max-w-md text-sm leading-relaxed text-[var(--color-ink-muted)]"
+              >
                 {ABOUT_CONTENT.whySubtitle}
               </p>
             </div>
 
-            <div className="flex h-[460px] w-full gap-3">
+            <div data-b="reveal" data-label="Standards Showcase" className="flex h-[460px] w-full gap-3">
               {WHY_CHOOSE_ITEMS.map((item, idx) => {
                 const active = idx === activeStandardIdx;
                 return (
@@ -314,7 +478,6 @@ export function AboutPage() {
                       }`}
                     />
 
-                    {/* Collapsed vertical strip label */}
                     {!active && (
                       <div className="relative z-10 flex h-full flex-col items-center justify-between py-6">
                         <span className="font-[var(--font-display)] text-lg text-[var(--color-gold)]">
@@ -329,7 +492,6 @@ export function AboutPage() {
                       </div>
                     )}
 
-                    {/* Expanded blade frosted-glass panel */}
                     {active && (
                       <div className="relative z-10 flex h-full flex-col justify-end p-6">
                         <div className="rounded-2xl border border-white/60 bg-white/88 p-6 backdrop-blur-xl">
@@ -353,8 +515,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Warm Ivory Track Record Strip (@hairline/number-roll, zero black) */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-cream)] py-16">
+      {/* 4. Warm Ivory Track Record Strip */}
+      <section className="overflow-hidden border-t border-[var(--color-border)] bg-[var(--color-cream)] py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 md:grid-cols-4 md:px-12">
           <div>
             <NumberRoll
@@ -394,6 +556,14 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      <div ref={statusRef} className="crew-status" aria-live="polite">
+        <i />
+        <span className="st-text" />
+        <span className="crew-st-bar">
+          <b />
+        </span>
+      </div>
     </div>
   );
 }

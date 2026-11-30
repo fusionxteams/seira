@@ -1,0 +1,195 @@
+/* CREW Blueprint Scaffolding & Agent Cursors for Seira Wellness AboutPage */
+.about-scaffold [data-scene] {
+  position: relative;
+}
+
+.about-scaffold.pre [data-b] {
+  visibility: hidden;
+}
+
+.about-scaffold .ch {
+  display: inline-block;
+}
+
+.crew-bp {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.crew-bp > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.crew-guide.h {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 134, 45, 0.45) 8%, rgba(184, 134, 45, 0.45) 92%, transparent);
+}
+
+.crew-guide.v {
+  width: 1px;
+  background: linear-gradient(transparent, rgba(184, 134, 45, 0.45) 8%, rgba(184, 134, 45, 0.45) 92%, transparent);
+}
+
+.crew-cross {
+  width: 0;
+  height: 0;
+  font: 400 16px / 0 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #b8862d;
+  display: grid;
+  place-items: center;
+}
+
+.crew-sk {
+  border: 1px dashed rgba(184, 134, 45, 0.6);
+  background: rgba(184, 134, 45, 0.045);
+}
+
+.crew-sk span {
+  position: absolute;
+  left: -1px;
+  top: -19px;
+  padding: 2px 6px;
+  background: #181512;
+  color: #faf7f2;
+  font: 600 9.5px / 1.3 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.crew-scanline {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 0;
+  height: 2px;
+  background: #c99018;
+  box-shadow: 0 0 18px 4px rgba(201, 144, 24, 0.55);
+  opacity: 0;
+}
+
+.crew-agents {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.crew-agent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+}
+
+.crew-agent svg {
+  display: block;
+  fill: #181512;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 4px rgba(24, 21, 18, 0.25));
+}
+
+.crew-agent.inv svg {
+  fill: #b8862d;
+  stroke: #fff;
+}
+
+.crew-agent .tag {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  padding: 2px 5px;
+  border: 1px solid rgba(24, 21, 18, 0.25);
+  background: #181512;
+  color: #faf7f2;
+  font: 500 9px / 1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.crew-agent.inv .tag {
+  background: #b8862d;
+  color: #181512;
+  border-color: #b8862d;
+}
+
+.crew-agent .ripple {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #b8862d;
+  opacity: 0;
+}
+
+.crew-status {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 12px;
+  border: 1px solid rgba(184, 134, 45, 0.35);
+  border-radius: 12px;
+  background: rgba(24, 21, 18, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font: 500 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.06em;
+  color: #faf7f2;
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.crew-status i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #c99018;
+  animation: crew-spin 0.8s linear infinite;
+}
+
+.crew-status.ok i {
+  animation: none;
+  border-color: #c99018;
+  background: #c99018;
+  box-shadow: inset 0 0 0 3px #181512;
+}
+
+.crew-st-bar {
+  width: 90px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.crew-st-bar b {
+  display: block;
+  height: 100%;
+  background: #c99018;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@keyframes crew-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

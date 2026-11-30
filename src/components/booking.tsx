@@ -569,12 +569,13 @@ export function Booking({
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="relative flex size-9 shrink-0 select-none items-center justify-center overflow-hidden rounded-xl bg-[#181512] p-1 text-[13px] font-medium text-[#D9A432]"
+                  className="relative flex h-9 w-16 shrink-0 select-none items-center justify-center overflow-hidden rounded-xl bg-[#181512] px-2 py-1 text-[13px] font-medium text-[#D9A432]"
                 >
-                  {initials(host.name)}
-                  {host.src && (
+                  {host.src ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={host.src} alt="" decoding="async" className="absolute inset-0 size-full object-contain p-1" />
+                    <img src={host.src} alt="" decoding="async" className="size-full object-contain" />
+                  ) : (
+                    initials(host.name)
                   )}
                 </span>
                 <div className="min-w-0">
