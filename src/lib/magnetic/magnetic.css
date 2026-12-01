@@ -1,0 +1,430 @@
+/* MAGNETIC · Spatial 3D Force-Field & Specular Gold Spotlight for Seira Wellness Services */
+.mg-root {
+  --bg: #faf7f2;
+  --panel: #f4ede0;
+  --ink: #181512;
+  --gold: #b8862d;
+  --gold-bright: #c99018;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background:
+    radial-gradient(60% 50% at 50% 32%, rgba(255, 255, 255, 0.94), transparent 72%),
+    radial-gradient(40% 45% at 85% 15%, rgba(201, 144, 24, 0.11), transparent 70%),
+    #faf7f2;
+  color: var(--ink);
+  padding-top: 88px;
+}
+
+.mg-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.065;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mg-topbar {
+  position: relative;
+  z-index: 10;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px clamp(20px, 4vw, 48px) 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mg-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.mg-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* ── ALL MODE: SPATIAL 3D MAGNETIC FORCE-FIELD ── */
+.mg-field-wrap {
+  position: relative;
+  z-index: 5;
+  max-width: 1320px;
+  margin: 10px auto 0;
+  padding: 8px clamp(20px, 4vw, 48px) 56px;
+}
+
+.mg-field {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+  perspective: 1200px;
+}
+
+.mg-plate {
+  position: relative;
+  grid-column: span 4;
+  min-height: 250px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(184, 134, 45, 0.28);
+  background: #181512;
+  color: #faf7f2;
+  text-align: left;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 22px 54px rgba(24, 21, 18, 0.14);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mg-plate:nth-child(1) {
+  grid-column: span 6;
+  min-height: 290px;
+}
+.mg-plate:nth-child(2) {
+  grid-column: span 6;
+  min-height: 290px;
+}
+.mg-plate:nth-child(6) {
+  grid-column: span 6;
+}
+.mg-plate:nth-child(7) {
+  grid-column: span 6;
+}
+
+.mg-plate:hover {
+  border-color: rgba(201, 144, 24, 0.85);
+  box-shadow: 0 30px 70px rgba(184, 134, 45, 0.24);
+}
+
+.mg-plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: transform 0.6s var(--ease), opacity 0.4s ease;
+}
+
+.mg-plate:hover img {
+  transform: scale(1.06);
+  opacity: 0.88;
+}
+
+.mg-plate-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 21, 18, 0.08) 0%, rgba(24, 21, 18, 0.88) 100%);
+  pointer-events: none;
+}
+
+/* Specular gold sheen following cursor */
+.mg-spec {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(255, 224, 150, 0.36),
+    rgba(201, 144, 24, 0.12) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.mg-plate:hover .mg-spec,
+.mg-spot-visual:hover .mg-spec {
+  opacity: 1;
+}
+
+.mg-plate-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mg-plate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4d68c;
+}
+
+.mg-focus-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(201, 144, 24, 0.9);
+  color: #181512;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+
+.mg-plate:hover .mg-focus-chip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mg-plate h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.1;
+  color: #faf7f2;
+}
+
+.mg-plate p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(250, 247, 242, 0.78);
+  max-width: 44ch;
+}
+
+/* ── SPECIFIC MODE: LOCKED MAGNETIC SPOTLIGHT ── */
+.mg-spot {
+  position: relative;
+  z-index: 5;
+  max-width: 1320px;
+  margin: 8px auto 0;
+  padding: 12px clamp(20px, 4vw, 48px) 56px;
+}
+
+.mg-spot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(24, 21, 18, 0.12);
+}
+
+.mg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 21, 18, 0.18);
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.mg-back:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.mg-spot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.mg-spot-visual {
+  position: relative;
+  aspect-ratio: 4 / 3.3;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(184, 134, 45, 0.42);
+  box-shadow: 0 32px 72px rgba(24, 21, 18, 0.15);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mg-spot-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mg-spot-num {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(46px, 5vw, 76px);
+  line-height: 0.9;
+  color: rgba(184, 134, 45, 0.36);
+}
+
+.mg-spot-title {
+  margin: 8px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3.8vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.mg-spot-summary {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(24, 21, 18, 0.78);
+}
+
+.mg-spot-details {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(24, 21, 18, 0.6);
+}
+
+.mg-focus-list {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mg-focus-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(184, 134, 45, 0.32);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.mg-spot-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mg-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 99px;
+  border: 0;
+  background: #181512;
+  color: #faf7f2;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+
+.mg-book-btn:hover {
+  background: var(--gold-bright);
+  color: #181512;
+  transform: translateY(-2px);
+}
+
+.mg-step-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mg-step-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(24, 21, 18, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.mg-step-btn:hover {
+  background: #181512;
+  color: #faf7f2;
+}
+
+@media (max-width: 960px) {
+  .mg-plate,
+  .mg-plate:nth-child(1),
+  .mg-plate:nth-child(2),
+  .mg-plate:nth-child(6),
+  .mg-plate:nth-child(7) {
+    grid-column: span 6;
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 720px) {
+  .mg-root {
+    padding-top: 80px;
+  }
+  .mg-field {
+    grid-template-columns: 1fr;
+  }
+  .mg-plate,
+  .mg-plate:nth-child(1),
+  .mg-plate:nth-child(2),
+  .mg-plate:nth-child(6),
+  .mg-plate:nth-child(7) {
+    grid-column: span 1;
+    min-height: 210px;
+  }
+  .mg-spot-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
