@@ -126,8 +126,8 @@ export function AboutPage() {
               count: 8,
               status: statusRef.current,
               label: sec.dataset.sceneSec || 'Section',
-              every: 0.025,
-              fillEvery: 0.05,
+              every: 0.06,
+              fillEvery: 0.12,
             });
           };
 
@@ -138,7 +138,7 @@ export function AboutPage() {
                 io.disconnect();
               }
             },
-            { threshold: 0.05 },
+            { rootMargin: '0px 0px -22% 0px', threshold: 0.05 },
           );
           io.observe(sec);
           observers.push(io);
