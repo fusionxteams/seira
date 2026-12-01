@@ -10,23 +10,25 @@ interface ServicesPageProps {
 }
 
 type GroupKey = 'all' | 'face' | 'hair' | 'body';
+type CategoryKey = Exclude<GroupKey, 'all'>;
 
-const GROUP_IDS: Record<Exclude<GroupKey, 'all'>, string[]> = {
+const GROUP_IDS: Record<CategoryKey, string[]> = {
   face: ['skin-treatments', 'anti-aging-solutions', 'semi-permanent-makeup'],
   hair: ['hair-treatments'],
   body: ['cosmetic-surgery', 'laser-treatments', 'obesity-treatment'],
 };
 
-// Spatial archipelago coordinates (%) so the 7 magnetic capsules float organically without overlapping
-const CAPSULE_COORDS: { x: number; y: number; tag: string }[] = [
-  { x: 22, y: 24, tag: 'Skin & Face' },
-  { x: 52, y: 18, tag: 'Skin & Face' },
-  { x: 78, y: 30, tag: 'Hair & Scalp' },
-  { x: 26, y: 52, tag: 'Laser & Body' },
-  { x: 56, y: 46, tag: 'Skin & Face' },
-  { x: 77, y: 62, tag: 'Laser & Body' },
-  { x: 40, y: 74, tag: 'Laser & Body' },
-];
+const GROUP_LABELS: Record<CategoryKey, string> = {
+  face: 'Skin & Face',
+  hair: 'Hair & Scalp',
+  body: 'Laser & Body',
+};
+
+function getCategoryOf(serviceId: string): CategoryKey {
+  if (GROUP_IDS.face.includes(serviceId)) return 'face';
+  if (GROUP_IDS.hair.includes(serviceId)) return 'hair';
+  return 'body';
+}
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -36,7 +38,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
 
   const fluxCanvasRef = useRef<HTMLCanvasElement>(null);
-  const capsuleRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const arcRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pointerRef = useRef({ x: -9999, y: -9999, active: false });
 
   const base = import.meta.env.BASE_URL;
@@ -44,7 +46,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
   const isSpotlight = group !== 'all' || activeId !== null;
 
-  // 1. Live Magnetic Vector-Flux Field Canvas + 3D Capsule Force-Field
+  // Flowing silk-gold contour ribbons + 3D Magnetic Arc physics
   useEffect(() => {
     const canvas = fluxCanvasRef.current;
     if (!canvas) return;
@@ -78,7 +80,6 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
       const px = ptr.x - rect.left;
       const py = ptr.y - rect.top;
 
-      // Soft warm golden radial aura following cursor
       if (ptr.active) {
         const aura = ctx.createRadialGradient(px, py, 0, px, py, 340);
         aura.addColorStop(0, 'rgba(201, 144, 24, 0.14)');
@@ -88,7 +89,6 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
         ctx.fillRect(0, 0, w, h);
       }
 
-      // Flowing silk-gold magnetic contour ribbons (zero needle/tick grid)
       const lines = 7;
       for (let i = 0; i < lines; i++) {
         const baseY = h * (0.16 + i * 0.115);
@@ -124,7 +124,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
       if (!isSpotlight && !reduced && fine) {
         const ptr = pointerRef.current;
-        capsuleRefs.current.forEach((el, i) => {
+        arcRefs.current.forEach((el, i) => {
           if (!el) return;
           const st = states[i];
           let targetTx = 0;
@@ -146,19 +146,16 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
             if (inside) {
               const nx = (ptr.x - r.left) / Math.max(1, r.width);
               const ny = (ptr.y - r.top) / Math.max(1, r.height);
-              targetRx = (0.5 - ny) * 14;
-              targetRy = (nx - 0.5) * 16;
-              targetSc = 1.06;
-              targetTx = (nx - 0.5) * 8;
-              targetTy = (ny - 0.5) * 8;
+              targetRx = (0.5 - ny) * 8;
+              targetRy = (nx - 0.5) * 10;
+              targetSc = 1.03;
+              targetTx = (nx - 0.5) * 10;
               el.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
               el.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
-            } else if (dist < 360 && dist > 1) {
-              const force = ((360 - dist) / 360) * 18;
+            } else if (dist < 280 && dist > 1) {
+              const force = ((280 - dist) / 280) * 10;
               targetTx = -(dx / dist) * force;
-              targetTy = -(dy / dist) * force;
-              targetRy = -(dx / dist) * 4;
-              targetRx = (dy / dist) * 4;
+              targetTy = -(dy / dist) * (force * 0.45);
             }
           }
 
@@ -168,9 +165,9 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
           st.ry += (targetRy - st.ry) * 0.14;
           st.sc += (targetSc - st.sc) * 0.14;
 
-          el.style.transform = `translate(-50%, -50%) translate3d(${st.tx.toFixed(
+          el.style.transform = `translate3d(${st.tx.toFixed(2)}px, ${st.ty.toFixed(
             2,
-          )}px, ${st.ty.toFixed(2)}px, 0) rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(
+          )}px, 0) rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(
             2,
           )}deg) scale(${st.sc.toFixed(3)})`;
         });
@@ -202,7 +199,14 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
     spotlightPool.findIndex((s) => s.id === activeId),
   );
   const currentService = spotlightPool[currentIdx] ?? spotlightPool[0];
-  const dockService = SERVICES[hoveredIdx] ?? SERVICES[0];
+  const previewService = SERVICES[hoveredIdx] ?? SERVICES[0];
+  const previewCat = getCategoryOf(previewService.id);
+
+  // Clicking any treatment syncs LiquidTabs to that treatment's concern category!
+  const focusTreatment = (serviceId: string) => {
+    setGroup(getCategoryOf(serviceId));
+    setActiveId(serviceId);
+  };
 
   const handleGroupChange = (next: GroupKey) => {
     setGroup(next);
@@ -254,83 +258,88 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
       <AnimatePresence mode="wait">
         {!isSpotlight ? (
-          <motion.div
-            key="magnetic-archipelago"
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.03 }}
+          <motion.section
+            key="magnetic-arc-layout"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.35, ease: EASE }}
+            className="mg-layout"
+            aria-label="Magnetic treatment showcase"
           >
-            {/* Desktop: Levitating Magnetic Capsule Archipelago */}
-            <div className="mg-stage" aria-label="Magnetic treatment archipelago">
+            {/* Left: Live 3D Magnetic Preview Plate */}
+            <button
+              type="button"
+              className="mg-preview-plate"
+              onClick={() => focusTreatment(previewService.id)}
+              onPointerMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                const nx = (e.clientX - r.left) / Math.max(1, r.width);
+                const ny = (e.clientY - r.top) / Math.max(1, r.height);
+                e.currentTarget.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
+                e.currentTarget.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
+                e.currentTarget.style.transform = `perspective(1000px) rotateX(${(
+                  (0.5 - ny) *
+                  6
+                ).toFixed(2)}deg) rotateY(${((nx - 0.5) * 7).toFixed(2)}deg)`;
+              }}
+              onPointerLeave={(e) => {
+                e.currentTarget.style.transform = '';
+              }}
+            >
+              <div className="mg-spec" aria-hidden="true" />
+              <div className="mg-preview-media">
+                <img src={imgUrl(previewService.image)} alt={previewService.title} />
+              </div>
+              <div className="mg-preview-info">
+                <div className="mg-preview-kicker">
+                  <span>
+                    {previewService.number} &middot; {GROUP_LABELS[previewCat]}
+                  </span>
+                  <span>Click to Focus &rarr;</span>
+                </div>
+                <h2>{previewService.title}</h2>
+                <p>{previewService.summary}</p>
+                <div className="mg-preview-areas">
+                  {previewService.focusAreas.map((area) => (
+                    <span key={area}>{area}</span>
+                  ))}
+                </div>
+              </div>
+            </button>
+
+            {/* Right: Sweeping Curved Magnetic Arc of 7 Nodes */}
+            <div className="mg-arc" role="list" aria-label="Treatment list">
               {SERVICES.map((srv, idx) => {
-                const pos = CAPSULE_COORDS[idx] ?? CAPSULE_COORDS[0];
+                const cat = getCategoryOf(srv.id);
                 return (
                   <button
                     key={srv.id}
                     ref={(el) => {
-                      capsuleRefs.current[idx] = el;
+                      arcRefs.current[idx] = el;
                     }}
                     type="button"
-                    className={`mg-capsule${hoveredIdx === idx ? ' is-hot' : ''}`}
-                    style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                    className={`mg-arc-item${hoveredIdx === idx ? ' is-hot' : ''}`}
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onFocus={() => setHoveredIdx(idx)}
-                    onClick={() => setActiveId(srv.id)}
+                    onClick={() => focusTreatment(srv.id)}
                   >
                     <div className="mg-spec" aria-hidden="true" />
-                    <div className="mg-capsule-orb">
-                      <img src={imgUrl(srv.image)} alt={srv.title} />
+                    <div className="mg-arc-left">
+                      <div className="mg-capsule-orb">
+                        <img src={imgUrl(srv.image)} alt={srv.title} />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="mg-capsule-num">{srv.number}</span>
+                        <span className="mg-capsule-name">{srv.title}</span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="mg-capsule-num">
-                        {srv.number} &middot; {pos.tag}
-                      </span>
-                      <span className="mg-capsule-name">{srv.title}</span>
-                      <span className="mg-capsule-sub">{srv.focusAreas[0]}</span>
-                    </div>
-                  </button>
-                );
-              })}
-
-              {/* Floating Magnetic Inspector Dock */}
-              <div className="mg-dock" aria-live="polite">
-                <div className="mg-dock-left">
-                  <span className="mg-dock-num">{dockService.number}</span>
-                  <div className="min-w-0">
-                    <div className="mg-dock-title">{dockService.title}</div>
-                    <div className="mg-dock-areas">{dockService.focusAreas.join(' · ')}</div>
-                  </div>
-                </div>
-                <span className="mg-dock-cue">Click to Focus &rarr;</span>
-              </div>
-            </div>
-
-            {/* Mobile: Compact Magnetic Capsules */}
-            <div className="mg-mobile-list">
-              {SERVICES.map((srv, idx) => {
-                const pos = CAPSULE_COORDS[idx] ?? CAPSULE_COORDS[0];
-                return (
-                  <button
-                    key={srv.id}
-                    type="button"
-                    className="mg-mobile-capsule"
-                    onClick={() => setActiveId(srv.id)}
-                  >
-                    <img src={imgUrl(srv.image)} alt={srv.title} />
-                    <div className="min-w-0 flex-1">
-                      <span className="mg-capsule-num">
-                        {srv.number} &middot; {pos.tag}
-                      </span>
-                      <span className="mg-capsule-name">{srv.title}</span>
-                      <span className="mg-capsule-sub">{srv.focusAreas.join(' · ')}</span>
-                    </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-[#b8862d]" />
+                    <span className="mg-arc-cat">{GROUP_LABELS[cat]} &rarr;</span>
                   </button>
                 );
               })}
             </div>
-          </motion.div>
+          </motion.section>
         ) : (
           <motion.section
             key={`spotlight-${currentService.id}`}
@@ -354,7 +363,8 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               </button>
 
               <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#b8862d]">
-                Focus {String(currentIdx + 1).padStart(2, '0')} /{' '}
+                {GROUP_LABELS[getCategoryOf(currentService.id)]} &middot;{' '}
+                {String(currentIdx + 1).padStart(2, '0')} /{' '}
                 {String(spotlightPool.length).padStart(2, '0')}
               </span>
             </div>
