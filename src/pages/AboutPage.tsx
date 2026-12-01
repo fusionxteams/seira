@@ -105,7 +105,7 @@ export function AboutPage() {
           ease: 'none',
           scrollTrigger: {
             trigger: stripEl,
-            start: 'top 64px',
+            start: window.innerWidth < 768 ? 'top 76px' : 'top 80px',
             end: () => `+=${Math.max(1, getMaxScroll())}`,
             pin: true,
             scrub: 0.4,
@@ -168,7 +168,7 @@ export function AboutPage() {
       <section
         ref={stripRef}
         data-scene=""
-        className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden bg-[var(--color-cream-soft)] py-8 md:min-h-[calc(100vh-5rem)] md:py-10"
+        className="relative flex flex-col overflow-hidden bg-[var(--color-cream-soft)] pt-6 pb-10 md:min-h-[calc(100vh-5rem)] md:justify-center md:py-10"
       >
         <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
           <h1
@@ -375,55 +375,69 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           {/* Mobile: Interactive @hairline/card-deck */}
           <div className="md:hidden">
-            <span className="text-xs font-medium text-[var(--color-gold)]">
-              06 Clinical Standards
+            <span
+              data-b="type"
+              data-label="Standards Eyebrow"
+              className="text-xs font-medium text-[var(--color-gold)]"
+            >
+              <T s="06 Clinical Standards" />
             </span>
-            <h2 className="mt-2 text-3xl text-[var(--color-ink)]">
+            <h2
+              data-b="reveal"
+              data-label="Standards Title"
+              className="mt-2 text-3xl text-[var(--color-ink)]"
+            >
               {ABOUT_CONTENT.whyTitle}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            <p
+              data-b="reveal"
+              data-label="Standards Intro"
+              className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]"
+            >
               {ABOUT_CONTENT.whySubtitle}
             </p>
             <p className="mt-4 mb-6 text-xs text-[var(--color-gold)]">
               Drag, flick, or use the arrows to explore each standard.
             </p>
 
-            <CardDeck
-              label="Why choose Seira Wellness"
-              height={420}
-              items={WHY_CHOOSE_ITEMS.map((item, idx) => ({
-                id: item.number,
-                number: item.number,
-                title: item.title,
-                description: item.description,
-                image: DECK_IMAGES[idx % DECK_IMAGES.length],
-              }))}
-              getLabel={(item) => `${item.number} ${item.title}`}
-              renderCard={(item) => (
-                <div className="flex h-full flex-col overflow-hidden bg-white">
-                  <div className="h-48 shrink-0 overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="text-2xl text-[var(--color-ink)]">{item.title}</h3>
-                        <span className="font-[var(--font-display)] text-lg text-[var(--color-gold)]">
-                          {item.number}
-                        </span>
+            <div data-b="reveal" data-label="Standards Deck">
+              <CardDeck
+                label="Why choose Seira Wellness"
+                height={420}
+                items={WHY_CHOOSE_ITEMS.map((item, idx) => ({
+                  id: item.number,
+                  number: item.number,
+                  title: item.title,
+                  description: item.description,
+                  image: DECK_IMAGES[idx % DECK_IMAGES.length],
+                }))}
+                getLabel={(item) => `${item.number} ${item.title}`}
+                renderCard={(item) => (
+                  <div className="flex h-full flex-col overflow-hidden bg-white">
+                    <div className="h-48 shrink-0 overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h3 className="text-2xl text-[var(--color-ink)]">{item.title}</h3>
+                          <span className="font-[var(--font-display)] text-lg text-[var(--color-gold)]">
+                            {item.number}
+                          </span>
+                        </div>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                          {item.description}
+                        </p>
                       </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                        {item.description}
-                      </p>
                     </div>
                   </div>
-                </div>
-              )}
-            />
+                )}
+              />
+            </div>
           </div>
 
           {/* Desktop: Interactive 6-Blade Expanding Showcase */}
