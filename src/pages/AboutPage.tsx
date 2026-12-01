@@ -168,7 +168,7 @@ export function AboutPage() {
       <section
         ref={stripRef}
         data-scene=""
-        className="relative flex flex-col overflow-hidden bg-[var(--color-cream-soft)] pt-6 pb-10 md:min-h-[calc(100vh-5rem)] md:justify-center md:py-10"
+        className="relative flex min-h-[calc(100svh-4.75rem)] flex-col justify-evenly overflow-hidden bg-[var(--color-cream-soft)] pt-5 pb-8 md:min-h-[calc(100vh-5rem)] md:justify-center md:py-10"
       >
         <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
           <h1
@@ -182,7 +182,7 @@ export function AboutPage() {
         </div>
 
         {/* Horizontal Filmstrip — moves right-to-left on scroll down, zero scrollbar */}
-        <div ref={viewportRef} className="mt-5 overflow-hidden md:mt-8">
+        <div ref={viewportRef} className="mt-4 overflow-hidden md:mt-8">
           <ImageViewer>
             <div
               ref={trackRef}
@@ -194,12 +194,12 @@ export function AboutPage() {
               {FILMSTRIP_IMAGES.map((img) => (
                 <div
                   key={img.src}
-                  className="w-56 shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-72 md:w-[400px]"
+                  className="w-[74vw] shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-72 md:w-[400px]"
                 >
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="aspect-[16/10] w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.04]"
+                    className="aspect-[4/3] w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.04] md:aspect-[16/10]"
                   />
                 </div>
               ))}
