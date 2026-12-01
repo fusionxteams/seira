@@ -1,228 +1,423 @@
 import { useEffect, useRef, useState } from 'react';
-import { Maximize2, Sparkles } from 'lucide-react';
-import { ImageViewer } from '@/components/image-viewer';
-import { LiquidTabs } from '@/components/liquid-tabs';
+import type { CSSProperties, PointerEvent } from 'react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/siteData';
+import '../lib/runway/runway.css';
 
-const CARD_W = 400;
-const GAP = 24;
-const STEP = CARD_W + GAP;
-
-interface KineticFocusRibbonProps {
-  items: GalleryItem[];
-  direction: 1 | -1;
-  speed?: number;
-  label: string;
+interface Stop {
+  x: number;
+  y: number;
+  s: number;
+  b: number;
+  o: number;
 }
 
-function KineticFocusRibbon({
-  items,
-  direction,
-  speed = 0.55,
-  label,
-}: KineticFocusRibbonProps) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const offsetRef = useRef(0);
-  const pausedRef = useRef(false);
-  const dragRef = useRef<{ active: boolean; startX: number; startOffset: number; moved: boolean }>({
-    active: false,
-    startX: 0,
-    startOffset: 0,
-    moved: false,
-  });
+const WIDE: Record<number, Stop> = {
+  [-1]: { x: -48, y: -32, s: 1.52, b: 12, o: 0 },
+  0: { x: 0, y: 0, s: 1, b: 0, o: 1 },
+  1: { x: 24, y: 6, s: 0.74, b: 2.2, o: 0.9 },
+  2: { x: 41, y: 11, s: 0.54, b: 5.5, o: 0.68 },
+  3: { x: 52, y: 15, s: 0.39, b: 9.5, o: 0.42 },
+  4: { x: 59, y: 18, s: 0.3, b: 14, o: 0 },
+};
 
-  const totalWidth = Math.max(1, items.length * STEP);
-  const copies = Math.max(4, Math.ceil(2600 / totalWidth) + 2);
-  const repeated = Array.from({ length: copies }, () => items).flat();
+const NARROW: Record<number, Stop> = {
+  [-1]: { x: -72, y: -18, s: 1.44, b: 12, o: 0 },
+  0: { x: 0, y: 0, s: 1, b: 0, o: 1 },
+  1: { x: 32, y: 5, s: 0.7, b: 2.4, o: 0.88 },
+  2: { x: 52, y: 9, s: 0.48, b: 6, o: 0.62 },
+  3: { x: 65, y: 12, s: 0.34, b: 10, o: 0 },
+  4: { x: 72, y: 14, s: 0.26, b: 14, o: 0 },
+};
 
-  const applyTransform = (rawOffset: number) => {
-    const wrapped = ((rawOffset % totalWidth) + totalWidth) % totalWidth;
-    offsetRef.current = wrapped;
-    if (trackRef.current) {
-      trackRef.current.style.transform = `translate3d(${-wrapped - totalWidth}px, 0, 0)`;
-    }
-  };
+function at(stops: Record<number, Stop>, v: number): Stop {
+  return stops[Math.max(-1, Math.min(4, v))];
+}
 
+const TONES = [
+  '#FAF7F2',
+  '#F4EDE0',
+  '#EFE5D3',
+  '#F6EFE2',
+  '#EDE2CE',
+  '#F5EFE6',
+];
+
+const HIGHLIGHTS: { label: string; detail: string; x: number; y: number; side?: 'left' }[][] = [
+  [
+    { label: 'Serene Reception', detail: 'Calm sanctuary', x: 50, y: 28 },
+    { label: 'Private Lounges', detail: 'Discreet comfort', x: 34, y: 52, side: 'left' },
+    { label: 'Sterile Standards', detail: 'Clinical grade', x: 64, y: 74 },
+  ],
+  [
+    { label: '1-on-1 Mapping', detail: 'Doctor consultation', x: 48, y: 26 },
+    { label: 'Digital Analysis', detail: 'Skin & scalp diagnostics', x: 62, y: 50 },
+    { label: 'Bespoke Planning', detail: 'Tailored roadmap', x: 38, y: 74, side: 'left' },
+  ],
+  [
+    { label: 'Barrier Renewal', detail: 'Cellular hydration', x: 52, y: 26 },
+    { label: 'Tone Clarity', detail: 'Pigment balance', x: 36, y: 50, side: 'left' },
+    { label: 'Luminous Finish', detail: 'Even radiance', x: 58, y: 76 },
+  ],
+  [
+    { label: 'Targeted Energy', detail: 'Precision optics', x: 48, y: 26 },
+    { label: 'Cooling Comfort', detail: 'Gentle calibration', x: 64, y: 50 },
+    { label: 'Minimal Downtime', detail: 'Rapid recovery', x: 40, y: 74, side: 'left' },
+  ],
+  [
+    { label: 'Follicle Vitality', detail: 'Root stimulation', x: 50, y: 24 },
+    { label: 'Scalp Micro-Care', detail: 'Density support', x: 36, y: 52, side: 'left' },
+    { label: 'Natural Growth', detail: 'Progressive results', x: 60, y: 76 },
+  ],
+  [
+    { label: 'Collagen Support', detail: 'Structural lift', x: 50, y: 28 },
+    { label: 'Soft Contours', detail: 'Natural expression', x: 64, y: 52 },
+    { label: 'Timeless Poise', detail: 'Balanced firmness', x: 38, y: 74, side: 'left' },
+  ],
+];
+
+const useNarrow = () => {
+  const [n, setN] = useState(false);
   useEffect(() => {
-    offsetRef.current = 0;
-    applyTransform(0);
-    let raf = 0;
-    let lastTime = performance.now();
-
-    const tick = (now: number) => {
-      const dt = Math.min(32, Math.max(0, now - lastTime));
-      lastTime = now;
-      if (!pausedRef.current && !dragRef.current.active) {
-        applyTransform(offsetRef.current - direction * speed * (dt / 16.667));
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items.length, direction, speed]);
-
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    dragRef.current = {
-      active: true,
-      startX: e.clientX,
-      startOffset: offsetRef.current,
-      moved: false,
-    };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.startX;
-    if (Math.abs(dx) > 4) dragRef.current.moved = true;
-    applyTransform(dragRef.current.startOffset - dx);
-  };
-
-  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    dragRef.current.active = false;
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // ignore if already released
-    }
-  };
-
-  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(delta) > 0) {
-      applyTransform(offsetRef.current + delta * 0.7);
-    }
-  };
-
-  return (
-    <div
-      aria-label={label}
-      onMouseEnter={() => {
-        pausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        pausedRef.current = false;
-      }}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      onWheel={onWheel}
-      className="relative cursor-grab select-none overflow-hidden py-4 active:cursor-grabbing touch-pan-y"
-    >
-      <div
-        ref={trackRef}
-        className="group/ribbon flex w-max items-center will-change-transform"
-        style={{ gap: `${GAP}px` }}
-      >
-        {repeated.map((item, idx) => (
-          <figure
-            key={`${item.id}-${idx}`}
-            style={{ width: `${CARD_W}px` }}
-            onClickCapture={(e) => {
-              if (dragRef.current.moved) {
-                e.stopPropagation();
-                e.preventDefault();
-              }
-            }}
-            className="group relative shrink-0"
-          >
-            <div className="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)]">
-              <img
-                src={item.image}
-                alt={item.title}
-                draggable={false}
-                className="aspect-[16/10] w-full cursor-zoom-in object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <div
-                data-white-veil="true"
-                className="pointer-events-none absolute inset-0 bg-white/75 opacity-0 transition-opacity duration-300 group-hover/ribbon:opacity-100 group-hover:!opacity-0"
-              />
-              <span className="pointer-events-none absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-[var(--color-ink)] opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
-                <Maximize2 className="h-4 w-4" strokeWidth={1.5} />
-              </span>
-              <div className="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-2xl border border-white/60 bg-white/90 px-4 py-2.5 opacity-0 backdrop-blur-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="text-sm font-medium text-[var(--color-ink)]">{item.title}</h2>
-                  <span className="text-[11px] font-medium text-[var(--color-gold)]">
-                    {item.category}
-                  </span>
-                </div>
-                <p className="mt-0.5 truncate text-xs text-[var(--color-ink-muted)]">
-                  {item.caption}
-                </p>
-              </div>
-            </div>
-          </figure>
-        ))}
-      </div>
-    </div>
-  );
-}
+    const q = matchMedia('(max-width: 820px)');
+    const f = () => setN(q.matches);
+    f();
+    q.addEventListener('change', f);
+    return () => q.removeEventListener('change', f);
+  }, []);
+  return n;
+};
 
 export function GalleryPage() {
-  const [filter, setFilter] = useState<'All' | 'Clinic Space' | 'Treatments'>('All');
+  const count = GALLERY_ITEMS.length;
+  const [cur, setCur] = useState(0);
+  const [hot, setHot] = useState<number | null>(null);
+  const [ready, setReady] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const narrow = useNarrow();
 
-  const items =
-    filter === 'All'
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === filter);
+  const drag = useRef<{ id: number; x0: number } | null>(null);
+  const swiped = useRef(false);
+  const stage = useRef<HTMLDivElement>(null);
 
-  const rowA = items.filter((_, i) => i % 2 === 0);
-  const rowB = items.filter((_, i) => i % 2 === 1);
+  useEffect(() => {
+    const t = requestAnimationFrame(() => setReady(true));
+    const s = setTimeout(() => setSettled(true), 1400);
+    return () => {
+      cancelAnimationFrame(t);
+      clearTimeout(s);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (viewerIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setViewerIndex(null);
+      if (e.key === 'ArrowRight') setViewerIndex((prev) => (prev === null ? null : (prev + 1) % count));
+      if (e.key === 'ArrowLeft') setViewerIndex((prev) => (prev === null ? null : (prev - 1 + count) % count));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [viewerIndex, count]);
+
+  const go = (next: number) => {
+    setCur(((next % count) + count) % count);
+    setHot(null);
+  };
+
+  const down = (e: PointerEvent) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    drag.current = { id: e.pointerId, x0: e.clientX };
+    swiped.current = false;
+  };
+
+  const move = (e: PointerEvent) => {
+    if (!drag.current || e.pointerId !== drag.current.id) return;
+    const dx = e.clientX - drag.current.x0;
+    if (Math.abs(dx) < 36) return;
+    swiped.current = true;
+    drag.current = null;
+    go(cur + (dx < 0 ? 1 : -1));
+  };
+
+  const up = () => {
+    drag.current = null;
+    setTimeout(() => {
+      swiped.current = false;
+    }, 0);
+  };
+
+  const activeItem = GALLERY_ITEMS[cur];
+  const activeTone = TONES[cur % TONES.length];
+  const activeHighlights = HIGHLIGHTS[cur % HIGHLIGHTS.length];
+  const viewerItem: GalleryItem | null = viewerIndex !== null ? GALLERY_ITEMS[viewerIndex] : null;
 
   return (
-    <div className="bg-[var(--color-bg)]">
-      {/* 1. Editorial Header + @hairline/liquid-tabs */}
-      <section className="border-b border-[var(--color-border)] bg-[var(--color-cream-soft)] py-14 md:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 md:flex-row md:items-end md:px-12">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-gold)]">
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
-              Interactive Lookbook
+    <div className="-mt-20">
+      <section
+        className={`rw${ready ? ' is-ready' : ''}${settled ? ' is-settled' : ''}`}
+        style={{ '--tone': activeTone } as CSSProperties}
+        aria-roledescription="carousel"
+        aria-label="Seira Wellness Gallery Runway"
+      >
+        <div className="rw-floor" aria-hidden="true" />
+        <div className="rw-pool" aria-hidden="true" />
+        <div className="rw-grain" aria-hidden="true" />
+
+        <header className="rw-intro">
+          <p className="rw-season">
+            {String(count).padStart(2, '0')} Curated Moments &middot; Villivakkam, Chennai
+          </p>
+          <h1 className="rw-title">
+            <span>
+              <i>Clinical sanctuary,</i>
             </span>
-            <h1 className="mt-2 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.04] tracking-[-0.02em] text-[var(--color-ink)]">
-              The Seira Lookbook
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-muted)]">
-              Hover to pause, drag or scroll left and right, or click any image to zoom.
-            </p>
-          </div>
+            <span>
+              <i>stepped into view.</i>
+            </span>
+          </h1>
+        </header>
 
-          <LiquidTabs
-            label="Gallery filter"
-            tabs={[
-              { value: 'All', label: 'All' },
-              { value: 'Clinic Space', label: 'Clinic Space' },
-              { value: 'Treatments', label: 'Treatments' },
-            ]}
-            value={filter}
-            onValueChange={(val) => setFilter(val as 'All' | 'Clinic Space' | 'Treatments')}
-          />
+        <div className="rw-numeral" aria-hidden="true">
+          <span style={{ '--n': cur } as CSSProperties}>
+            {GALLERY_ITEMS.map((item, i) => (
+              <b key={item.id}>{String(i + 1).padStart(2, '0')}</b>
+            ))}
+          </span>
         </div>
+
+        <div
+          ref={stage}
+          className="rw-stage"
+          tabIndex={0}
+          onPointerDown={down}
+          onPointerMove={move}
+          onPointerUp={up}
+          onPointerCancel={up}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight') go(cur + 1);
+            if (e.key === 'ArrowLeft') go(cur - 1);
+          }}
+        >
+          {GALLERY_ITEMS.map((item, i) => {
+            const d = (i - cur + count) % count;
+            const slot = d === count - 1 ? -1 : d;
+            const p = at(narrow ? NARROW : WIDE, slot);
+            const front = slot === 0;
+            const behind = slot > 0 && slot < 4;
+            const spots = HIGHLIGHTS[i % HIGHLIGHTS.length];
+
+            return (
+              <figure
+                key={item.id}
+                className={`rw-figure${front ? ' is-front' : ''}${behind ? ' is-behind' : ''}`}
+                aria-hidden={!front || undefined}
+                onClick={
+                  behind
+                    ? () => {
+                        if (!swiped.current) go(i);
+                      }
+                    : undefined
+                }
+                style={
+                  {
+                    '--x': p.x,
+                    '--y': p.y,
+                    '--s': p.s,
+                    '--b': `${p.b}px`,
+                    '--o': p.o,
+                    '--i': i,
+                    '--d': slot,
+                    zIndex: front ? 4 : 3 - Math.min(Math.max(slot, 0), 3),
+                    pointerEvents: front || behind ? 'auto' : 'none',
+                  } as CSSProperties
+                }
+              >
+                <div className="rw-body">
+                  <div className="rw-frame">
+                    <img
+                      className="rw-img"
+                      src={`${import.meta.env.BASE_URL}${item.image.replace(/^\//, '')}`}
+                      alt={item.title}
+                      draggable={false}
+                    />
+                  </div>
+                  {front &&
+                    spots.map((spot, k) => (
+                      <button
+                        key={spot.label}
+                        type="button"
+                        className={`rw-spot${spot.side ? ` rw-spot--${spot.side}` : ''}${
+                          hot === k ? ' is-hot' : ''
+                        }`}
+                        style={
+                          {
+                            left: `${spot.x}%`,
+                            top: `${spot.y}%`,
+                            '--k': k,
+                          } as CSSProperties
+                        }
+                        aria-label={`${spot.label} — ${spot.detail}`}
+                        onMouseEnter={() => setHot(k)}
+                        onMouseLeave={() => setHot(null)}
+                        onFocus={() => setHot(k)}
+                        onBlur={() => setHot(null)}
+                        onClick={() => setHot(hot === k ? null : k)}
+                      >
+                        <i aria-hidden="true" />
+                        <span className="rw-tag">{spot.label}</span>
+                      </button>
+                    ))}
+                </div>
+              </figure>
+            );
+          })}
+        </div>
+
+        <div className="rw-look" key={activeItem.id}>
+          <p className="rw-count">
+            Gallery {String(cur + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+            <span>&middot; {activeItem.category}</span>
+          </p>
+          <h2 className="rw-name">
+            <span>{activeItem.title}</span>
+          </h2>
+          <p className="rw-line">{activeItem.caption}</p>
+          <button
+            type="button"
+            className="rw-all"
+            onClick={() => setViewerIndex(cur)}
+          >
+            <span>Inspect Full View</span>
+            <span>&#8599;</span>
+          </button>
+        </div>
+
+        <ul className="rw-pieces" key={`highlights-${activeItem.id}`}>
+          {activeHighlights.map((spot, k) => (
+            <li
+              key={spot.label}
+              className={`rw-piece${hot === k ? ' is-hot' : ''}`}
+              style={{ '--k': k } as CSSProperties}
+              onMouseEnter={() => setHot(k)}
+              onMouseLeave={() => setHot(null)}
+            >
+              <div className="rw-info">
+                <p className="rw-no">0{k + 1} &middot; {spot.detail}</p>
+                <h3>{spot.label}</h3>
+              </div>
+              <button
+                type="button"
+                className="rw-add"
+                aria-label={`Inspect ${activeItem.title}`}
+                onClick={() => setViewerIndex(cur)}
+              >
+                &#8599;
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <nav className="rw-step" aria-label="Gallery navigation">
+          <button
+            type="button"
+            aria-label="Previous gallery item"
+            onClick={() => go(cur - 1)}
+          >
+            &larr;
+          </button>
+          <div className="rw-ticks" role="tablist" aria-label="Select gallery item">
+            {GALLERY_ITEMS.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                className={i === cur ? 'is-on' : undefined}
+                aria-selected={i === cur}
+                aria-label={`Gallery ${String(i + 1).padStart(2, '0')}: ${item.title}`}
+                onClick={() => go(i)}
+              >
+                <i aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label="Next gallery item"
+            onClick={() => go(cur + 1)}
+          >
+            &rarr;
+          </button>
+        </nav>
+
+        <p className="rw-hint" aria-hidden="true">
+          <i aria-hidden="true" />
+          <span>Drag or step</span>
+        </p>
       </section>
 
-      {/* 2. Dual Interactive Focus-Frame Ribbons wrapped in @hairline/image-viewer */}
-      <section className="py-12 md:py-16">
-        <ImageViewer key={filter}>
-          <div className="flex flex-col gap-8">
-            <KineticFocusRibbon
-              items={rowA.length ? rowA : items}
-              direction={-1}
-              speed={0.55}
-              label="Clinic & treatment gallery row 1"
+      {viewerItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={viewerItem.title}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+          onClick={() => setViewerIndex(null)}
+        >
+          <button
+            type="button"
+            aria-label="Close fullscreen view"
+            onClick={() => setViewerIndex(null)}
+            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition hover:bg-white hover:text-black"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Previous image"
+            onClick={(e) => {
+              e.stopPropagation();
+              setViewerIndex((prev) => (prev === null ? 0 : (prev - 1 + count) % count));
+            }}
+            className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition hover:bg-white hover:text-black"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+
+          <div
+            className="relative max-h-[85vh] max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#181512] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}${viewerItem.image.replace(/^\//, '')}`}
+              alt={viewerItem.title}
+              className="max-h-[72vh] w-auto object-contain"
             />
-            <KineticFocusRibbon
-              items={rowB.length ? rowB : items}
-              direction={1}
-              speed={0.5}
-              label="Clinic & treatment gallery row 2"
-            />
+            <div className="border-t border-white/10 px-6 py-4 text-white">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#d4a64a]">
+                {viewerItem.category} &middot; {String((viewerIndex ?? 0) + 1).padStart(2, '0')} /{' '}
+                {String(count).padStart(2, '0')}
+              </p>
+              <h3 className="mt-1 font-serif text-2xl">{viewerItem.title}</h3>
+              <p className="mt-1 text-sm text-white/75">{viewerItem.caption}</p>
+            </div>
           </div>
-        </ImageViewer>
-      </section>
+
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={(e) => {
+              e.stopPropagation();
+              setViewerIndex((prev) => (prev === null ? 0 : (prev + 1) % count));
+            }}
+            className="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition hover:bg-white hover:text-black"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
