@@ -17,15 +17,26 @@ const GROUP_IDS: Record<Exclude<GroupKey, 'all'>, string[]> = {
   body: ['cosmetic-surgery', 'laser-treatments', 'obesity-treatment'],
 };
 
+// Spatial archipelago coordinates (%) so the 7 magnetic capsules float organically without overlapping
+const CAPSULE_COORDS: { x: number; y: number; tag: string }[] = [
+  { x: 22, y: 24, tag: 'Skin & Face' },
+  { x: 52, y: 18, tag: 'Skin & Face' },
+  { x: 78, y: 30, tag: 'Hair & Scalp' },
+  { x: 26, y: 52, tag: 'Laser & Body' },
+  { x: 56, y: 46, tag: 'Skin & Face' },
+  { x: 77, y: 62, tag: 'Laser & Body' },
+  { x: 40, y: 74, tag: 'Laser & Body' },
+];
+
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const [group, setGroup] = useState<GroupKey>('all');
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number>(0);
 
-  const fieldRef = useRef<HTMLDivElement>(null);
-  const plateRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const spotVisualRef = useRef<HTMLDivElement>(null);
+  const fluxCanvasRef = useRef<HTMLCanvasElement>(null);
+  const capsuleRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pointerRef = useRef({ x: -9999, y: -9999, active: false });
 
   const base = import.meta.env.BASE_URL;
@@ -33,71 +44,143 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
   const isSpotlight = group !== 'all' || activeId !== null;
 
-  // Magnetic 3D force-field loop: repels & tilts plates in 3D + updates specular gold sheen
+  // 1. Live Magnetic Vector-Flux Field Canvas + 3D Capsule Force-Field
   useEffect(() => {
-    if (isSpotlight) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!matchMedia('(pointer: fine)').matches) return;
+    const canvas = fluxCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(pointer: fine)').matches;
 
     const states = SERVICES.map(() => ({ tx: 0, ty: 0, rx: 0, ry: 0, sc: 1 }));
     let raf = 0;
 
-    const tick = () => {
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const drawFlux = (t: number) => {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
       const ptr = pointerRef.current;
-      plateRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const st = states[i];
-        let targetTx = 0;
-        let targetTy = 0;
-        let targetRx = 0;
-        let targetRy = 0;
-        let targetSc = 1;
+      const step = 46;
+      const rect = canvas.getBoundingClientRect();
+      const px = ptr.x - rect.left;
+      const py = ptr.y - rect.top;
 
-        if (ptr.active) {
-          const r = el.getBoundingClientRect();
-          const cx = r.left + r.width / 2;
-          const cy = r.top + r.height / 2;
-          const dx = ptr.x - cx;
-          const dy = ptr.y - cy;
-          const dist = Math.hypot(dx, dy);
+      for (let gx = step / 2; gx < w; gx += step) {
+        for (let gy = step / 2; gy < h; gy += step) {
+          let angle = Math.sin(gx * 0.008 + t * 0.0007) * 0.4 + Math.cos(gy * 0.008) * 0.3;
+          let alpha = 0.14;
+          let len = 9;
 
-          const inside =
-            ptr.x >= r.left && ptr.x <= r.right && ptr.y >= r.top && ptr.y <= r.bottom;
-
-          if (inside) {
-            const nx = (ptr.x - r.left) / Math.max(1, r.width);
-            const ny = (ptr.y - r.top) / Math.max(1, r.height);
-            targetRx = (0.5 - ny) * 11;
-            targetRy = (nx - 0.5) * 13;
-            targetSc = 1.02;
-            el.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
-            el.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
-          } else if (dist < 420 && dist > 1) {
-            // Magnetic repulsion on neighboring plates
-            const force = ((420 - dist) / 420) * 12;
-            targetTx = -(dx / dist) * force;
-            targetTy = -(dy / dist) * force;
-            targetRy = -(dx / dist) * 3.5;
-            targetRx = (dy / dist) * 3.5;
+          if (ptr.active) {
+            const dx = px - gx;
+            const dy = py - gy;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 280) {
+              const influence = 1 - dist / 280;
+              angle = Math.atan2(dy, dx);
+              alpha = 0.14 + influence * 0.48;
+              len = 9 + influence * 10;
+            }
           }
+
+          ctx.save();
+          ctx.translate(gx, gy);
+          ctx.rotate(angle);
+          ctx.strokeStyle = `rgba(184, 134, 45, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(-len * 0.5, 0);
+          ctx.lineTo(len * 0.5, 0);
+          ctx.stroke();
+          ctx.restore();
         }
+      }
+    };
 
-        st.tx += (targetTx - st.tx) * 0.14;
-        st.ty += (targetTy - st.ty) * 0.14;
-        st.rx += (targetRx - st.rx) * 0.14;
-        st.ry += (targetRy - st.ry) * 0.14;
-        st.sc += (targetSc - st.sc) * 0.14;
+    const tick = (t: number) => {
+      drawFlux(t);
 
-        el.style.transform = `translate3d(${st.tx.toFixed(2)}px, ${st.ty.toFixed(
-          2,
-        )}px, 0) rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(2)}deg) scale(${st.sc.toFixed(3)})`;
-      });
+      if (!isSpotlight && !reduced && fine) {
+        const ptr = pointerRef.current;
+        capsuleRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const st = states[i];
+          let targetTx = 0;
+          let targetTy = 0;
+          let targetRx = 0;
+          let targetRy = 0;
+          let targetSc = 1;
+
+          if (ptr.active) {
+            const r = el.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const dx = ptr.x - cx;
+            const dy = ptr.y - cy;
+            const dist = Math.hypot(dx, dy);
+            const inside =
+              ptr.x >= r.left && ptr.x <= r.right && ptr.y >= r.top && ptr.y <= r.bottom;
+
+            if (inside) {
+              const nx = (ptr.x - r.left) / Math.max(1, r.width);
+              const ny = (ptr.y - r.top) / Math.max(1, r.height);
+              targetRx = (0.5 - ny) * 14;
+              targetRy = (nx - 0.5) * 16;
+              targetSc = 1.06;
+              targetTx = (nx - 0.5) * 8;
+              targetTy = (ny - 0.5) * 8;
+              el.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
+              el.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
+            } else if (dist < 360 && dist > 1) {
+              const force = ((360 - dist) / 360) * 18;
+              targetTx = -(dx / dist) * force;
+              targetTy = -(dy / dist) * force;
+              targetRy = -(dx / dist) * 4;
+              targetRx = (dy / dist) * 4;
+            }
+          }
+
+          st.tx += (targetTx - st.tx) * 0.14;
+          st.ty += (targetTy - st.ty) * 0.14;
+          st.rx += (targetRx - st.rx) * 0.14;
+          st.ry += (targetRy - st.ry) * 0.14;
+          st.sc += (targetSc - st.sc) * 0.14;
+
+          el.style.transform = `translate(-50%, -50%) translate3d(${st.tx.toFixed(
+            2,
+          )}px, ${st.ty.toFixed(2)}px, 0) rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(
+            2,
+          )}deg) scale(${st.sc.toFixed(3)})`;
+        });
+      }
 
       raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    if (reduced) {
+      drawFlux(0);
+    } else {
+      raf = requestAnimationFrame(tick);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+    };
   }, [isSpotlight]);
 
   const groupServices: ServiceItem[] = useMemo(() => {
@@ -111,6 +194,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
     spotlightPool.findIndex((s) => s.id === activeId),
   );
   const currentService = spotlightPool[currentIdx] ?? spotlightPool[0];
+  const dockService = SERVICES[hoveredIdx] ?? SERVICES[0];
 
   const handleGroupChange = (next: GroupKey) => {
     setGroup(next);
@@ -136,11 +220,12 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
         pointerRef.current.active = false;
       }}
     >
+      <canvas ref={fluxCanvasRef} className="mg-flux-canvas" aria-hidden="true" />
       <div className="mg-grain" aria-hidden="true" />
 
       <header className="mg-topbar">
         <div>
-          <span className="mg-eyebrow">07 Clinical Disciplines &middot; Magnetic</span>
+          <span className="mg-eyebrow">07 Clinical Disciplines &middot; Magnetic Field</span>
           <h1 className="mg-title">
             {isSpotlight ? currentService.title : 'Aesthetic Care, Designed Around You'}
           </h1>
@@ -161,45 +246,83 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
       <AnimatePresence mode="wait">
         {!isSpotlight ? (
-          <motion.section
-            key="magnetic-all"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97 }}
+          <motion.div
+            key="magnetic-archipelago"
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.03 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="mg-field-wrap"
-            aria-label="Magnetic treatment force-field"
           >
-            <div ref={fieldRef} className="mg-field">
-              {SERVICES.map((srv, idx) => (
-                <button
-                  key={srv.id}
-                  ref={(el) => {
-                    plateRefs.current[idx] = el;
-                  }}
-                  type="button"
-                  className="mg-plate"
-                  onClick={() => setActiveId(srv.id)}
-                >
-                  <img src={imgUrl(srv.image)} alt={srv.title} />
-                  <div className="mg-plate-shade" aria-hidden="true" />
-                  <div className="mg-spec" aria-hidden="true" />
-
-                  <div className="mg-plate-body">
-                    <div className="mg-plate-top">
-                      <span className="mg-pill">{srv.number} &middot; Protocol</span>
-                      <span className="mg-focus-chip">Focus &rarr;</span>
+            {/* Desktop: Levitating Magnetic Capsule Archipelago */}
+            <div className="mg-stage" aria-label="Magnetic treatment archipelago">
+              {SERVICES.map((srv, idx) => {
+                const pos = CAPSULE_COORDS[idx] ?? CAPSULE_COORDS[0];
+                return (
+                  <button
+                    key={srv.id}
+                    ref={(el) => {
+                      capsuleRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    className={`mg-capsule${hoveredIdx === idx ? ' is-hot' : ''}`}
+                    style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                    onFocus={() => setHoveredIdx(idx)}
+                    onClick={() => setActiveId(srv.id)}
+                  >
+                    <div className="mg-spec" aria-hidden="true" />
+                    <div className="mg-capsule-orb">
+                      <img src={imgUrl(srv.image)} alt={srv.title} />
                     </div>
-
                     <div>
-                      <h2>{srv.title}</h2>
-                      <p>{srv.summary}</p>
+                      <span className="mg-capsule-num">
+                        {srv.number} &middot; {pos.tag}
+                      </span>
+                      <span className="mg-capsule-name">{srv.title}</span>
+                      <span className="mg-capsule-sub">{srv.focusAreas[0]}</span>
                     </div>
+                  </button>
+                );
+              })}
+
+              {/* Floating Magnetic Inspector Dock */}
+              <div className="mg-dock" aria-live="polite">
+                <div className="mg-dock-left">
+                  <span className="mg-dock-num">{dockService.number}</span>
+                  <div className="min-w-0">
+                    <div className="mg-dock-title">{dockService.title}</div>
+                    <div className="mg-dock-areas">{dockService.focusAreas.join(' · ')}</div>
                   </div>
-                </button>
-              ))}
+                </div>
+                <span className="mg-dock-cue">Click to Focus &rarr;</span>
+              </div>
             </div>
-          </motion.section>
+
+            {/* Mobile: Compact Magnetic Capsules */}
+            <div className="mg-mobile-list">
+              {SERVICES.map((srv, idx) => {
+                const pos = CAPSULE_COORDS[idx] ?? CAPSULE_COORDS[0];
+                return (
+                  <button
+                    key={srv.id}
+                    type="button"
+                    className="mg-mobile-capsule"
+                    onClick={() => setActiveId(srv.id)}
+                  >
+                    <img src={imgUrl(srv.image)} alt={srv.title} />
+                    <div className="min-w-0 flex-1">
+                      <span className="mg-capsule-num">
+                        {srv.number} &middot; {pos.tag}
+                      </span>
+                      <span className="mg-capsule-name">{srv.title}</span>
+                      <span className="mg-capsule-sub">{srv.focusAreas.join(' · ')}</span>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[#b8862d]" />
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
         ) : (
           <motion.section
             key={`spotlight-${currentService.id}`}
@@ -230,7 +353,6 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
             <div className="mg-spot-grid">
               <div
-                ref={spotVisualRef}
                 className="mg-spot-visual"
                 onPointerMove={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
