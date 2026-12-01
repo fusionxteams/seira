@@ -74,40 +74,48 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
       ctx.clearRect(0, 0, w, h);
 
       const ptr = pointerRef.current;
-      const step = 46;
       const rect = canvas.getBoundingClientRect();
       const px = ptr.x - rect.left;
       const py = ptr.y - rect.top;
 
-      for (let gx = step / 2; gx < w; gx += step) {
-        for (let gy = step / 2; gy < h; gy += step) {
-          let angle = Math.sin(gx * 0.008 + t * 0.0007) * 0.4 + Math.cos(gy * 0.008) * 0.3;
-          let alpha = 0.14;
-          let len = 9;
+      // Soft warm golden radial aura following cursor
+      if (ptr.active) {
+        const aura = ctx.createRadialGradient(px, py, 0, px, py, 340);
+        aura.addColorStop(0, 'rgba(201, 144, 24, 0.14)');
+        aura.addColorStop(0.45, 'rgba(201, 144, 24, 0.05)');
+        aura.addColorStop(1, 'rgba(201, 144, 24, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Flowing silk-gold magnetic contour ribbons (zero needle/tick grid)
+      const lines = 7;
+      for (let i = 0; i < lines; i++) {
+        const baseY = h * (0.16 + i * 0.115);
+        const alpha = 0.08 + (i % 3) * 0.035;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 18) {
+          let y =
+            baseY +
+            Math.sin(x * 0.0032 + t * 0.00055 + i * 0.85) * 26 +
+            Math.cos(x * 0.0018 - t * 0.00035 + i) * 14;
 
           if (ptr.active) {
-            const dx = px - gx;
-            const dy = py - gy;
+            const dx = px - x;
+            const dy = py - y;
             const dist = Math.hypot(dx, dy);
-            if (dist < 280) {
-              const influence = 1 - dist / 280;
-              angle = Math.atan2(dy, dx);
-              alpha = 0.14 + influence * 0.48;
-              len = 9 + influence * 10;
+            if (dist < 260) {
+              const pull = (1 - dist / 260) ** 2;
+              y += dy * pull * 0.34;
             }
           }
 
-          ctx.save();
-          ctx.translate(gx, gy);
-          ctx.rotate(angle);
-          ctx.strokeStyle = `rgba(184, 134, 45, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.15;
-          ctx.beginPath();
-          ctx.moveTo(-len * 0.5, 0);
-          ctx.lineTo(len * 0.5, 0);
-          ctx.stroke();
-          ctx.restore();
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
+        ctx.strokeStyle = `rgba(184, 134, 45, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
       }
     };
 
