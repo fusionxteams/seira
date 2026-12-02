@@ -121,7 +121,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
 
 export function HomePage({ onOpenBooking }: HomePageProps) {
   return (
-    <div className="-mt-20">
+    <div>
       {/* 1. 3D Gold-Bezel Pendulum Hero */}
       <PendulumHero
         questions={PENDULUM_QUESTIONS}

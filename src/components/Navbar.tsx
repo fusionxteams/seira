@@ -45,7 +45,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   const highlighted = hovered ?? active;
 
   return (
-    <header className="pointer-events-none sticky top-3 z-50 flex justify-center px-3 sm:top-4">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
       <motion.div
         initial={false}
         animate={{ y: 0, opacity: 1 }}
