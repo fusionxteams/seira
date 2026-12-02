@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { ArrowUpRight, CalendarCheck, Check, Clock, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import { Booking } from '@/components/booking';
+import { bookClinicSlot, cancelClinicSlot, getClinicSlots } from '@/lib/clinicBooking';
 import { CLINIC_INFO, SERVICES } from '../data/siteData';
 
 const DISCIPLINES = SERVICES.map((s) => ({
@@ -9,21 +10,6 @@ const DISCIPLINES = SERVICES.map((s) => ({
   label: s.title,
   summary: s.summary,
 }));
-
-const CLINIC_SLOT_HOURS = [
-  { hour: 10, minute: 0 },
-  { hour: 11, minute: 0 },
-  { hour: 12, minute: 0 },
-  { hour: 13, minute: 0 },
-  { hour: 14, minute: 0 },
-  { hour: 15, minute: 0 },
-  { hour: 16, minute: 0 },
-  { hour: 17, minute: 0 },
-  { hour: 18, minute: 0 },
-  { hour: 19, minute: 0 },
-  { hour: 20, minute: 0 },
-  { hour: 21, minute: 0 },
-];
 
 export function ContactPage() {
   const [selectedTreatment, setSelectedTreatment] = useState<string>(DISCIPLINES[0].value);
@@ -37,44 +23,6 @@ export function ContactPage() {
     setCopiedField(field);
     setTimeout(() => setCopiedField(null), 1800);
   };
-
-  const getSlots = useCallback(async ({ from, to }: { from: Date; to: Date }) => {
-    const slots: Date[] = [];
-    const now = Date.now();
-    // Iterate day by day using UTC dates to match the booking component's range
-    const start = new Date(from);
-    const end = new Date(to);
-    // Walk from the first day to the last
-    const cursor = new Date(start);
-    cursor.setUTCHours(0, 0, 0, 0);
-
-    while (cursor.getTime() < end.getTime()) {
-      const dow = cursor.getUTCDay(); // 0=Sun
-      if (dow !== 0) {
-        for (const { hour, minute } of CLINIC_SLOT_HOURS) {
-          // Build slot at the correct local time (IST = UTC+5:30)
-          const slot = new Date(cursor);
-          // Set the slot time in local hours (browser is IST)
-          slot.setHours(hour, minute, 0, 0);
-          if (slot.getTime() > now && slot.getTime() >= from.getTime() && slot.getTime() < to.getTime()) {
-            slots.push(slot);
-          }
-        }
-      }
-      cursor.setUTCDate(cursor.getUTCDate() + 1);
-    }
-    return slots;
-  }, []);
-
-  const onBook = useCallback(async () => {
-    return {
-      id: `SW-${Math.floor(1000 + Math.random() * 9000)}`,
-    };
-  }, []);
-
-  const onCancel = useCallback(async () => {
-    return true;
-  }, []);
 
   return (
     <div className="bg-[var(--color-bg)]">
@@ -168,9 +116,9 @@ export function ContactPage() {
               duration={45}
               location={CLINIC_INFO.address}
               weekStartsOn={1}
-              getSlots={getSlots}
-              onBook={onBook}
-              onCancel={onCancel}
+              getSlots={getClinicSlots}
+              onBook={bookClinicSlot}
+              onCancel={cancelClinicSlot}
             />
           </div>
         </div>

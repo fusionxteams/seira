@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { Booking } from '@/components/booking';
+import { bookClinicSlot, cancelClinicSlot, getClinicSlots } from '@/lib/clinicBooking';
 import { CLINIC_INFO, SERVICES } from '../data/siteData';
 
 interface AppointmentModalProps {
@@ -9,21 +10,6 @@ interface AppointmentModalProps {
   initialTreatment?: string;
   onClose: () => void;
 }
-
-const CLINIC_SLOT_HOURS = [
-  { hour: 10, minute: 0 },
-  { hour: 11, minute: 0 },
-  { hour: 12, minute: 0 },
-  { hour: 13, minute: 0 },
-  { hour: 14, minute: 0 },
-  { hour: 15, minute: 0 },
-  { hour: 16, minute: 0 },
-  { hour: 17, minute: 0 },
-  { hour: 18, minute: 0 },
-  { hour: 19, minute: 0 },
-  { hour: 20, minute: 0 },
-  { hour: 21, minute: 0 },
-];
 
 export function AppointmentModal({
   isOpen,
@@ -46,34 +32,6 @@ export function AppointmentModal({
   }, [isOpen, onClose]);
 
   const activeService = SERVICES.find((s) => s.title === treatment) ?? SERVICES[0];
-
-  const getSlots = useCallback(async ({ from, to }: { from: Date; to: Date }) => {
-    const slots: Date[] = [];
-    const now = Date.now();
-    const cursor = new Date(from);
-    cursor.setUTCHours(0, 0, 0, 0);
-
-    while (cursor.getTime() < to.getTime()) {
-      const dow = cursor.getUTCDay();
-      if (dow !== 0) {
-        for (const { hour, minute } of CLINIC_SLOT_HOURS) {
-          const slot = new Date(cursor);
-          slot.setHours(hour, minute, 0, 0);
-          if (slot.getTime() > now && slot.getTime() >= from.getTime() && slot.getTime() < to.getTime()) {
-            slots.push(slot);
-          }
-        }
-      }
-      cursor.setUTCDate(cursor.getUTCDate() + 1);
-    }
-    return slots;
-  }, []);
-
-  const onBook = useCallback(async () => {
-    return { id: `SW-${Math.floor(1000 + Math.random() * 9000)}` };
-  }, []);
-
-  const onCancel = useCallback(async () => true, []);
 
   return (
     <AnimatePresence>
@@ -152,9 +110,9 @@ export function AppointmentModal({
                   duration={45}
                   location={CLINIC_INFO.address}
                   weekStartsOn={1}
-                  getSlots={getSlots}
-                  onBook={onBook}
-                  onCancel={onCancel}
+                  getSlots={getClinicSlots}
+                  onBook={bookClinicSlot}
+                  onCancel={cancelClinicSlot}
                 />
               </div>
             </div>
