@@ -29,16 +29,10 @@ export function PendulumHero({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let cancelled = false;
-    const raf = requestAnimationFrame(() => {
-      if (cancelled) return;
-      const p = createPendulum(el, latest.current);
-      engine.current = p;
-    });
+    const p = createPendulum(el, latest.current);
+    engine.current = p;
     return () => {
-      cancelled = true;
-      cancelAnimationFrame(raf);
-      engine.current?.destroy();
+      p.destroy();
       engine.current = null;
     };
   }, []);

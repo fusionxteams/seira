@@ -63,7 +63,8 @@ export function createPendulum(el, options = {}) {
   box(30, 10, [-10, 22, 16], 5); box(6, 30, [24, 0, 10], 2.2);
   const bounce = box(40, 14, [0, -20, 10], 1.1);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  let envRT = null;
+  let envRT = null, envTimer = 0;
+  scene.add(new THREE.HemisphereLight(0xfff6e5, 0x241e18, 1.4));
   scene.add(new THREE.DirectionalLight(0xffffff, 1.2).translateX(-1).translateY(2).translateZ(3));
 
   // Sleek circular luxury medallion + 3D brushed gold outer bezel & suspension loop
@@ -129,7 +130,11 @@ export function createPendulum(el, options = {}) {
     if (sr) sr.textContent = `${questions.map((x) => `${x.text} ${x.answer}`).join(" ")}`;
     body.color.set(tileCol);
     room.material.color.set(bg).multiplyScalar(0.35); bounce.material.color.set(bg).multiplyScalar(1.1);
-    const next = pmrem.fromScene(env, 0.03); scene.environment = next.texture; envRT?.dispose(); envRT = next;
+    clearTimeout(envTimer);
+    envTimer = setTimeout(() => {
+      if (!alive) return;
+      const next = pmrem.fromScene(env, 0.03); scene.environment = next.texture; envRT?.dispose(); envRT = next;
+    }, 30);
     drawFace(); loadLogo(); widest = null;
   }
 
@@ -278,7 +283,7 @@ export function createPendulum(el, options = {}) {
       apply(); layout();
     },
     destroy() {
-      alive = false; el.classList.remove("pd-on"); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+      alive = false; clearTimeout(envTimer); el.classList.remove("pd-on"); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
       document.fonts?.removeEventListener?.("loadingdone", refit);
       grab.removeEventListener("pointerdown", down); grab.removeEventListener("pointermove", move);
       grab.removeEventListener("pointerup", release); grab.removeEventListener("pointercancel", release);

@@ -13,6 +13,12 @@
 .pd-wipe-on .pd-wipe { display: block; }
 
 .pd-lines { position: absolute; inset: 0; z-index: 2; }
+.pd:not(.pd-on) .pd-lines,
+.pd:not(.pd-on) .pd-cord,
+.pd:not(.pd-on) .pd-shadow { opacity: 0; }
+.pd.pd-on .pd-lines,
+.pd.pd-on .pd-cord,
+.pd.pd-on .pd-shadow { opacity: 1; transition: opacity 0.24s ease; }
 .pd-line { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center;
   padding: 56px 5% 15vh;
   font-family: var(--pd-font); font-weight: 400; line-height: .96; letter-spacing: var(--pd-track, -.03em);
