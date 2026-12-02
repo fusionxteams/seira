@@ -27,11 +27,18 @@ export function PendulumHero({
   const latest = useRef(options);
 
   useEffect(() => {
-    if (!ref.current) return;
-    const p = createPendulum(ref.current, latest.current);
-    engine.current = p;
+    const el = ref.current;
+    if (!el) return;
+    let cancelled = false;
+    const raf = requestAnimationFrame(() => {
+      if (cancelled) return;
+      const p = createPendulum(el, latest.current);
+      engine.current = p;
+    });
     return () => {
-      p.destroy();
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      engine.current?.destroy();
       engine.current = null;
     };
   }, []);
@@ -51,6 +58,11 @@ export function PendulumHero({
       }`}
       style={
         {
+          ...(first.colors?.bg ? { '--pd-bg': first.colors.bg } : {}),
+          ...(first.colors?.bg2 ? { '--pd-bg2': first.colors.bg2 } : {}),
+          ...(first.colors?.ink ? { '--pd-ink': first.colors.ink } : {}),
+          ...(first.colors?.paper ? { '--pd-paper': first.colors.paper } : {}),
+          ...(first.colors?.tile ? { '--pd-tile': first.colors.tile } : {}),
           ...(font ? { '--pd-font': font } : {}),
           ...(tracking ? { '--pd-track': tracking } : {}),
         } as CSSProperties

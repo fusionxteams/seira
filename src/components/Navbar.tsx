@@ -47,7 +47,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   return (
     <header className="pointer-events-none sticky top-3 z-50 flex justify-center px-3 sm:top-4">
       <motion.div
-        initial={reduceMotion ? false : { y: -24, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 26 }}
         className="pointer-events-auto relative w-full max-w-6xl"
