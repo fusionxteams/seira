@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Calendar, Menu, X } from 'lucide-react';
@@ -29,7 +29,8 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const reduceMotion = useReducedMotion() ?? false;
-  const layoutId = useId();
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -43,6 +44,11 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       item.to === '/' ? pathname === '/' : pathname.startsWith(item.to),
     )?.to ?? '/';
   const highlighted = hovered ?? active;
+
+  useLayoutEffect(() => {
+    const el = linkRefs.current[highlighted];
+    if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth });
+  }, [highlighted]);
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
@@ -71,33 +77,37 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             />
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="relative hidden items-center gap-1 md:flex" aria-label="Primary">
+            {pill && (
+              <motion.span
+                aria-hidden="true"
+                initial={false}
+                animate={{ x: pill.left, width: pill.width }}
+                transition={reduceMotion ? { duration: 0 } : SPRING}
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[var(--color-espresso)]"
+              />
+            )}
             {NAV_LINKS.map((item) => {
               const isActive = item.to === active;
               const isHighlighted = item.to === highlighted;
               return (
                 <Link
                   key={item.to}
+                  ref={(el) => {
+                    linkRefs.current[item.to] = el;
+                  }}
                   to={item.to}
                   aria-current={isActive ? 'page' : undefined}
                   onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(item.to)}
                   onPointerLeave={() => setHovered(null)}
                   onFocus={() => setHovered(item.to)}
                   onBlur={() => setHovered(null)}
-                  className={`relative isolate flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative z-10 flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                     isHighlighted
                       ? 'text-[var(--color-cream)]'
                       : 'text-[var(--color-ink)] hover:text-[var(--color-espresso)]'
                   }`}
                 >
-                  {isHighlighted && (
-                    <motion.span
-                      layoutId={layoutId}
-                      aria-hidden="true"
-                      transition={reduceMotion ? { duration: 0 } : SPRING}
-                      className="absolute inset-0 -z-10 rounded-full bg-[var(--color-espresso)]"
-                    />
-                  )}
                   <span>{item.label}</span>
                   {isActive && (
                     <span
