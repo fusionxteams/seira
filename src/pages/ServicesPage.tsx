@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Calendar, Check } from 'lucide-react';
 import { LiquidTabs } from '@/components/liquid-tabs';
@@ -33,9 +34,21 @@ function getCategoryOf(serviceId: string): CategoryKey {
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
+  const { hash } = useLocation();
   const [group, setGroup] = useState<GroupKey>('all');
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
+
+  useEffect(() => {
+    const id = hash.replace(/^#/, '');
+    if (!id) return;
+    const idx = SERVICES.findIndex((s) => s.id === id);
+    if (idx !== -1) {
+      setHoveredIdx(idx);
+      setActiveId(id);
+      setGroup(getCategoryOf(id));
+    }
+  }, [hash]);
 
   const fluxCanvasRef = useRef<HTMLCanvasElement>(null);
   const arcRefs = useRef<(HTMLButtonElement | null)[]>([]);
