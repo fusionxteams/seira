@@ -42,7 +42,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const pointerRef = useRef({ x: -9999, y: -9999, active: false });
 
   const base = import.meta.env.BASE_URL;
-  const imgUrl = (p: string) => `${base}${p.replace(/^\//, '')}`;
+  const imgUrl = (p: string) => (p.startsWith(base) ? p : `${base}${p.replace(/^\//, '')}`);
 
   const isSpotlight = group !== 'all' || activeId !== null;
 

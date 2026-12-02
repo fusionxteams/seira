@@ -238,7 +238,7 @@ export function GalleryPage() {
                   <div className="rw-frame">
                     <img
                       className="rw-img"
-                      src={`${import.meta.env.BASE_URL}${item.image.replace(/^\//, '')}`}
+                      src={item.image}
                       alt={item.title}
                       draggable={false}
                     />
@@ -391,7 +391,7 @@ export function GalleryPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={`${import.meta.env.BASE_URL}${viewerItem.image.replace(/^\//, '')}`}
+              src={viewerItem.image}
               alt={viewerItem.title}
               className="max-h-[72vh] w-auto object-contain"
             />
