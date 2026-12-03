@@ -38,6 +38,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const [group, setGroup] = useState<GroupKey>('all');
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
+  const [proofIdx, setProofIdx] = useState<number>(0);
 
   useEffect(() => {
     const id = hash.replace(/^#/, '');
@@ -47,6 +48,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
       setHoveredIdx(idx);
       setActiveId(id);
       setGroup(getCategoryOf(id));
+      setProofIdx(0);
     }
   }, [hash]);
 
@@ -215,14 +217,23 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const previewService = SERVICES[hoveredIdx] ?? SERVICES[0];
   const previewCat = getCategoryOf(previewService.id);
 
+  const activeProofs =
+    currentService.proofGallery && currentService.proofGallery.length > 0
+      ? currentService.proofGallery
+      : [currentService.image];
+  const safeProofIdx = proofIdx % activeProofs.length;
+  const activeProofImage = activeProofs[safeProofIdx];
+
   // Clicking any treatment syncs LiquidTabs to that treatment's concern category!
   const focusTreatment = (serviceId: string) => {
     setGroup(getCategoryOf(serviceId));
     setActiveId(serviceId);
+    setProofIdx(0);
   };
 
   const handleGroupChange = (next: GroupKey) => {
     setGroup(next);
+    setProofIdx(0);
     if (next === 'all') {
       setActiveId(null);
     } else {
@@ -233,6 +244,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const stepSpotlight = (dir: 1 | -1) => {
     const nextIdx = (currentIdx + dir + spotlightPool.length) % spotlightPool.length;
     setActiveId(spotlightPool[nextIdx].id);
+    setProofIdx(0);
   };
 
   return (
@@ -383,25 +395,59 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
             </div>
 
             <div className="mg-spot-grid">
-              <div
-                className="mg-spot-visual"
-                onPointerMove={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  const nx = (e.clientX - r.left) / Math.max(1, r.width);
-                  const ny = (e.clientY - r.top) / Math.max(1, r.height);
-                  e.currentTarget.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
-                  e.currentTarget.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
-                  e.currentTarget.style.transform = `perspective(1000px) rotateX(${(
-                    (0.5 - ny) *
-                    7
-                  ).toFixed(2)}deg) rotateY(${((nx - 0.5) * 8).toFixed(2)}deg)`;
-                }}
-                onPointerLeave={(e) => {
-                  e.currentTarget.style.transform = '';
-                }}
-              >
-                <img src={imgUrl(currentService.image)} alt={currentService.title} />
-                <div className="mg-spec" aria-hidden="true" />
+              <div>
+                <div
+                  className="mg-spot-visual"
+                  onPointerMove={(e) => {
+                    const r = e.currentTarget.getBoundingClientRect();
+                    const nx = (e.clientX - r.left) / Math.max(1, r.width);
+                    const ny = (e.clientY - r.top) / Math.max(1, r.height);
+                    e.currentTarget.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
+                    e.currentTarget.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
+                    e.currentTarget.style.transform = `perspective(1000px) rotateX(${(
+                      (0.5 - ny) *
+                      7
+                    ).toFixed(2)}deg) rotateY(${((nx - 0.5) * 8).toFixed(2)}deg)`;
+                  }}
+                  onPointerLeave={(e) => {
+                    e.currentTarget.style.transform = '';
+                  }}
+                >
+                  <img
+                    src={imgUrl(activeProofImage)}
+                    alt={`${currentService.title} clinical proof ${safeProofIdx + 1}`}
+                  />
+                  <div className="mg-spec" aria-hidden="true" />
+                </div>
+
+                {activeProofs.length > 1 && (
+                  <div className="mt-4 flex items-center justify-between gap-4 px-1">
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#b8862d]">
+                      Verified Proof {String(safeProofIdx + 1).padStart(2, '0')} /{' '}
+                      {String(activeProofs.length).padStart(2, '0')}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label="Previous patient proof"
+                        className="mg-step-btn"
+                        onClick={() =>
+                          setProofIdx((p) => (p - 1 + activeProofs.length) % activeProofs.length)
+                        }
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next patient proof"
+                        className="mg-step-btn"
+                        onClick={() => setProofIdx((p) => (p + 1) % activeProofs.length)}
+                      >
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div>

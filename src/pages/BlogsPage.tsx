@@ -221,7 +221,7 @@ export function BlogsPage() {
                 <img
                   src={drawerArticle.image}
                   alt={drawerArticle.title}
-                  className="mt-6 aspect-[16/9] w-full rounded-2xl object-cover"
+                  className="mt-6 aspect-[16/10] w-full rounded-2xl border border-[var(--color-border)] bg-[#F7F3EA] object-cover"
                 />
 
                 <div className="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-5">

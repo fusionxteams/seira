@@ -18,19 +18,19 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const FILMSTRIP_IMAGES = [
   { src: '/images/clinic-interior.jpeg', alt: 'Seira Wellness reception' },
-  { src: '/images/hero-clinic.png', alt: 'Aesthetic consultation' },
-  { src: '/images/about-care.jpg', alt: 'Clinical skin care' },
-  { src: '/images/service-skin.webp', alt: 'Anti-aging care' },
-  { src: '/images/service-antiaging.webp', alt: 'Hair & scalp care' },
+  { src: '/images/proof/hair/01-hair-restoration-2000-grafts.jpg', alt: 'Hairline FUE restoration proof' },
+  { src: '/images/proof/skin/01-acne-blemish-clearance.jpg', alt: 'Acne & skin clarity proof' },
+  { src: '/images/proof/skin/04-facial-rejuvenation-vitality.jpg', alt: 'Anti-aging facial tightening proof' },
+  { src: '/images/proof/skin/02-semi-permanent-brow-artistry.jpg', alt: 'Microblading brow artistry proof' },
 ];
 
 const DECK_IMAGES = [
-  '/images/hero-clinic.png',
-  '/images/service-skin.webp',
-  '/images/about-care.jpg',
-  '/images/service-antiaging.webp',
   '/images/clinic-interior.jpeg',
-  '/images/service-makeup.webp',
+  '/images/proof/hair/09-hair-restoration-4000-maddy.jpg',
+  '/images/proof/skin/01-acne-blemish-clearance.jpg',
+  '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
+  '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
+  '/images/proof/skin/07-facial-radiance-skin-polish.jpg',
 ] as const;
 
 function T({ s }: { s: string }) {
@@ -307,21 +307,21 @@ export function AboutPage() {
                     storyTab === 'story'
                       ? '/images/clinic-interior.jpeg'
                       : storyTab === 'mission'
-                        ? '/images/about-care.jpg'
-                        : '/images/hero-clinic.png'
+                        ? '/images/proof/skin/07-facial-radiance-skin-polish.jpg'
+                        : '/images/proof/hair/09-hair-restoration-4000-maddy.jpg'
                   }
                   alt={
                     storyTab === 'story'
                       ? 'Seira Wellness Clinic interior'
                       : storyTab === 'mission'
-                        ? 'Personalized aesthetic care'
-                        : 'Advanced aesthetic consultation'
+                        ? 'Verified skin radiance outcome'
+                        : 'Verified hair restoration outcome'
                   }
                   initial={{ opacity: 0, scale: 1.04 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover"
                 />
               </AnimatePresence>
               <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[var(--color-gold)] backdrop-blur-md">
@@ -414,11 +414,13 @@ export function AboutPage() {
                 getLabel={(item) => `${item.number} ${item.title}`}
                 renderCard={(item) => (
                   <div className="flex h-full flex-col overflow-hidden bg-white">
-                    <div className="h-48 shrink-0 overflow-hidden">
+                    <div className="h-48 shrink-0 overflow-hidden bg-[#F7F3EA]">
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-full w-full object-cover"
+                        className={`h-full w-full ${
+                          item.image.includes('/proof/') ? 'object-contain p-1.5' : 'object-cover'
+                        }`}
                       />
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-6">
@@ -468,9 +470,11 @@ export function AboutPage() {
               </p>
             </div>
 
-            <div data-b="reveal" data-label="Standards Showcase" className="flex h-[460px] w-full gap-3">
+            <div data-b="reveal" data-label="Standards Showcase" className="flex h-[500px] w-full gap-3">
               {WHY_CHOOSE_ITEMS.map((item, idx) => {
                 const active = idx === activeStandardIdx;
+                const cardImage = DECK_IMAGES[idx % DECK_IMAGES.length];
+                const isProof = cardImage.includes('/proof/');
                 return (
                   <button
                     key={item.number}
@@ -478,20 +482,12 @@ export function AboutPage() {
                     onClick={() => setActiveStandardIdx(idx)}
                     onMouseEnter={() => setActiveStandardIdx(idx)}
                     aria-expanded={active}
-                    className={`group relative cursor-pointer overflow-hidden rounded-3xl border text-left transition-[flex-grow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`group relative cursor-pointer overflow-hidden rounded-3xl border text-left transition-[flex-grow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                       active
-                        ? 'flex-[4] border-[var(--color-gold)] bg-white shadow-[0_20px_60px_rgba(24,21,18,0.08)]'
-                        : 'flex-[0.7] border-[var(--color-border)] bg-[var(--color-cream)]/60 hover:border-[var(--color-gold)]/50'
+                        ? 'flex-[5] border-[var(--color-gold)] bg-[#FAF7F2] shadow-[0_20px_60px_rgba(24,21,18,0.08)]'
+                        : 'flex-[0.6] border-[var(--color-border)] bg-[var(--color-cream)]/75 hover:border-[var(--color-gold)]/60 hover:bg-[var(--color-cream)]'
                     }`}
                   >
-                    <img
-                      src={DECK_IMAGES[idx % DECK_IMAGES.length]}
-                      alt={item.title}
-                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-                        active ? 'opacity-100' : 'opacity-20 group-hover:opacity-35'
-                      }`}
-                    />
-
                     {!active && (
                       <div className="relative z-10 flex h-full flex-col items-center justify-between py-6">
                         <span className="font-[var(--font-display)] text-lg text-[var(--color-gold)]">
@@ -507,15 +503,24 @@ export function AboutPage() {
                     )}
 
                     {active && (
-                      <div className="relative z-10 flex h-full flex-col justify-end p-6">
-                        <div className="rounded-2xl border border-white/60 bg-white/88 p-6 backdrop-blur-xl">
+                      <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5">
+                        <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-[#B8862D]/20 bg-[#F7F3EA]">
+                          <img
+                            src={cardImage}
+                            alt={item.title}
+                            className={`h-full w-full ${
+                              isProof ? 'object-contain p-1.5' : 'object-cover'
+                            }`}
+                          />
+                        </div>
+                        <div className="shrink-0 rounded-2xl border border-[var(--color-border)] bg-white/95 p-5">
                           <div className="flex items-baseline justify-between gap-4">
                             <h3 className="text-2xl text-[var(--color-ink)]">{item.title}</h3>
                             <span className="font-[var(--font-display)] text-xl text-[var(--color-gold)]">
                               {item.number} / 06
                             </span>
                           </div>
-                          <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                          <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
                             {item.description}
                           </p>
                         </div>

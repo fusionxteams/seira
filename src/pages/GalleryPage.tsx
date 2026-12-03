@@ -211,14 +211,18 @@ export function GalleryPage() {
             return (
               <figure
                 key={item.id}
-                className={`rw-figure${front ? ' is-front' : ''}${behind ? ' is-behind' : ''}`}
+                className={`rw-figure${front ? ' is-front cursor-zoom-in' : ''}${behind ? ' is-behind' : ''}`}
                 aria-hidden={!front || undefined}
                 onClick={
-                  behind
+                  front
                     ? () => {
-                        if (!swiped.current) go(i);
+                        if (!swiped.current) setViewerIndex(cur);
                       }
-                    : undefined
+                    : behind
+                      ? () => {
+                          if (!swiped.current) go(i);
+                        }
+                      : undefined
                 }
                 style={
                   {

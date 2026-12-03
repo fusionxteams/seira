@@ -49,13 +49,13 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
           </Link>
         </div>
 
-        <div className="grid auto-rows-[220px] grid-cols-2 gap-3 md:auto-rows-[260px] md:grid-cols-4 md:gap-4">
+        <div className="grid auto-rows-[250px] grid-cols-1 gap-4 sm:grid-cols-2 md:auto-rows-[280px] md:grid-cols-4">
           {cards.map((service) => {
             const isHovered = hovered === service.id;
             const colSpan = service.big
-              ? 'col-span-2 row-span-2'
+              ? 'sm:col-span-2 sm:row-span-2'
               : service.wide
-              ? 'col-span-2'
+              ? 'sm:col-span-2'
               : 'col-span-1';
             return (
               <motion.button
@@ -64,51 +64,41 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                 onClick={() => onOpenBooking(service.title)}
                 onHoverStart={() => setHovered(service.id)}
                 onHoverEnd={() => setHovered(null)}
-                className={`group relative overflow-hidden rounded-2xl bg-[var(--color-cream-soft)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-3xl ${colSpan}`}
+                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#F7F3EA] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-3xl ${colSpan}`}
                 whileTap={{ scale: 0.98 }}
               >
-                <motion.img
-                  src={service.image}
-                  alt={service.title}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  animate={{ scale: isHovered ? 1.06 : 1 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                />
+                <div className="relative flex-1 w-full overflow-hidden bg-[#F7F3EA]">
+                  <motion.img
+                    src={service.image}
+                    alt={service.title}
+                    className="h-full w-full object-contain p-1.5 md:p-2"
+                    animate={{ scale: isHovered ? 1.03 : 1 }}
+                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#181512]/80 px-2.5 py-0.5 text-[11px] font-medium tracking-wider text-white backdrop-blur-sm md:left-4 md:top-4">
+                    {service.number}
+                  </span>
+                  <motion.span
+                    className="absolute right-3 top-3 rounded-full bg-[var(--color-gold)] px-3 py-1 text-[11px] font-semibold text-[#181512] shadow md:right-4 md:top-4"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -6 }}
+                    transition={{ duration: 0.22 }}
+                  >
+                    Book →
+                  </motion.span>
+                </div>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#181512]/90 via-[#181512]/30 to-transparent" />
-
-                <span className="absolute left-3 top-3 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium tracking-wider text-white/90 backdrop-blur-sm md:left-4 md:top-4">
-                  {service.number}
-                </span>
-
-                <motion.span
-                  className="absolute right-3 top-3 rounded-full bg-[var(--color-gold)] px-3 py-1 text-[11px] font-semibold text-[#181512] md:right-4 md:top-4"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -6 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  Book →
-                </motion.span>
-
-                <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5">
+                <div className="border-t border-[#D4A64A]/25 bg-[#181512] px-4 py-3 md:px-5 md:py-3.5">
                   <h3
                     className={`font-medium leading-tight text-white ${
-                      service.big ? 'text-xl md:text-2xl' : 'text-sm md:text-base'
+                      service.big ? 'text-lg md:text-xl' : 'text-sm md:text-base'
                     }`}
                   >
                     {service.title}
                   </h3>
-                  <motion.p
-                    className="mt-1 text-xs leading-relaxed text-white/70"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{
-                      opacity: isHovered ? 1 : 0,
-                      height: isHovered ? 'auto' : 0,
-                    }}
-                    transition={{ duration: 0.3 }}
-                  >
+                  <p className="mt-1 line-clamp-1 text-xs text-white/70">
                     {service.summary}
-                  </motion.p>
+                  </p>
                 </div>
               </motion.button>
             );

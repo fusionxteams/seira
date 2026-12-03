@@ -5,6 +5,7 @@ export interface ServiceItem {
   summary: string;
   details: string;
   image: string;
+  proofGallery?: string[];
   focusAreas: string[];
 }
 
@@ -29,7 +30,7 @@ export interface BlogArticle {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Clinic Space' | 'Treatments';
+  category: 'Clinic Space' | 'Hair Results' | 'Skin & Body';
   image: string;
   caption: string;
 }
@@ -60,7 +61,12 @@ export const SERVICES: ServiceItem[] = [
       "Restore your skin's natural glow and improve concerns such as pigmentation, acne, scars, uneven tone, and skin texture.",
     details:
       'Every skin journey begins with a detailed clinical assessment of your skin barrier, tone, and underlying triggers so each protocol is tailored to restore clarity and balance.',
-    image: '/images/about-care.jpg',
+    image: '/images/proof/skin/01-acne-blemish-clearance.jpg',
+    proofGallery: [
+      '/images/proof/skin/01-acne-blemish-clearance.jpg',
+      '/images/proof/skin/07-facial-radiance-skin-polish.jpg',
+      '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
+    ],
     focusAreas: ['Pigmentation & Melasma', 'Acne & Scar Revision', 'Texture & Tone Renewal'],
   },
   {
@@ -71,7 +77,12 @@ export const SERVICES: ServiceItem[] = [
       'Advanced aesthetic solutions designed to address visible signs of aging, including fine lines, wrinkles, loss of firmness, and skin rejuvenation.',
     details:
       'Focused on subtle, natural-looking rejuvenation that supports collagen renewal, facial harmony, and long-term skin vitality without overdone results.',
-    image: '/images/service-skin.webp',
+    image: '/images/proof/skin/04-facial-rejuvenation-vitality.jpg',
+    proofGallery: [
+      '/images/proof/skin/04-facial-rejuvenation-vitality.jpg',
+      '/images/proof/skin/07-facial-radiance-skin-polish.jpg',
+      '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
+    ],
     focusAreas: ['Fine Lines & Wrinkles', 'Firmness & Lift', 'Collagen Rejuvenation'],
   },
   {
@@ -81,9 +92,20 @@ export const SERVICES: ServiceItem[] = [
     summary:
       'Personalized solutions for hair fall, thinning, hair loss, scalp concerns, and hair restoration, based on your individual requirements.',
     details:
-      'Root-cause scalp diagnostics paired with targeted hair restoration therapies designed to strengthen follicles and support healthy density.',
-    image: '/images/service-antiaging.webp',
-    focusAreas: ['Hair Fall & Thinning', 'Scalp Health', 'Hair Restoration'],
+      'Root-cause scalp diagnostics paired with targeted hair restoration therapies and FUE transplantation designed to strengthen follicles and support natural density.',
+    image: '/images/proof/hair/01-hair-restoration-2000-grafts.jpg',
+    proofGallery: [
+      '/images/proof/hair/01-hair-restoration-2000-grafts.jpg',
+      '/images/proof/hair/02-hair-restoration-5500-grafts.jpg',
+      '/images/proof/hair/03-hair-restoration-4500-grafts.jpg',
+      '/images/proof/hair/04-hair-restoration-4000-grafts.jpg',
+      '/images/proof/hair/05-hair-restoration-5000-grafts.jpg',
+      '/images/proof/hair/06-hair-restoration-3000-grafts.jpg',
+      '/images/proof/hair/07-hair-restoration-5500-abhishek.jpg',
+      '/images/proof/hair/08-hair-restoration-5000-anuj.jpg',
+      '/images/proof/hair/09-hair-restoration-4000-maddy.jpg',
+    ],
+    focusAreas: ['FUE Hair Restoration', 'Scalp Density Support', 'Hairline Architecture'],
   },
   {
     id: 'cosmetic-surgery',
@@ -93,7 +115,12 @@ export const SERVICES: ServiceItem[] = [
       'A range of cosmetic procedures designed to enhance selected facial and body features while taking your individual goals and expectations into consideration.',
     details:
       'Guided by ethical consultation, safety standards, and proportional aesthetics to deliver balanced, refined outcomes.',
-    image: '/images/service-hair.webp',
+    image: '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
+    proofGallery: [
+      '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
+      '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
+      '/images/proof/skin/06-wellness-facial-sculpting.jpg',
+    ],
     focusAreas: ['Facial Contouring', 'Body Refinement', 'Individualized Planning'],
   },
   {
@@ -104,8 +131,12 @@ export const SERVICES: ServiceItem[] = [
       'Enhance and define your natural features with carefully designed semi-permanent makeup solutions for a polished and refined appearance.',
     details:
       'Precision pigment work crafted to complement your natural bone structure and skin undertone for effortless everyday polish.',
-    image: '/images/service-cosmetic.webp',
-    focusAreas: ['Natural Feature Definition', 'Custom Pigment Matching', 'Refined Finish'],
+    image: '/images/proof/skin/02-semi-permanent-brow-artistry.jpg',
+    proofGallery: [
+      '/images/proof/skin/02-semi-permanent-brow-artistry.jpg',
+      '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
+    ],
+    focusAreas: ['Brow Microblading', 'Natural Lip Tint', 'Custom Pigment Matching'],
   },
   {
     id: 'laser-treatments',
@@ -115,7 +146,11 @@ export const SERVICES: ServiceItem[] = [
       'Modern laser-based treatments designed to address selected skin, hair, and aesthetic concerns with precision and professional guidance.',
     details:
       'Calibrated medical-grade laser protocols performed under professional supervision for targeted, predictable care.',
-    image: '/images/service-makeup.webp',
+    image: '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
+    proofGallery: [
+      '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
+      '/images/proof/skin/01-acne-blemish-clearance.jpg',
+    ],
     focusAreas: ['Targeted Skin Resurfacing', 'Laser Hair Reduction', 'Precision Pigment Care'],
   },
   {
@@ -126,8 +161,13 @@ export const SERVICES: ServiceItem[] = [
       'Personalized obesity and weight-management solutions focused on understanding individual needs and supporting healthier lifestyle and wellness goals.',
     details:
       'Structured, supportive wellness planning tailored to metabolic health, sustainable habits, and whole-body confidence.',
-    image: '/images/service-laser.webp',
-    focusAreas: ['Individualized Assessment', 'Metabolic Support', 'Sustainable Wellness'],
+    image: '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
+    proofGallery: [
+      '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
+      '/images/proof/skin/06-wellness-facial-sculpting.jpg',
+      '/images/proof/skin/09-bridal-wellness-contour.jpg',
+    ],
+    focusAreas: ['Inch-Loss Transformation', 'Metabolic Support', 'Sustainable Wellness'],
   },
 ];
 
@@ -191,42 +231,84 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Seira Wellness Clinic Interior',
     category: 'Clinic Space',
     image: '/images/clinic-interior.jpeg',
-    caption: 'A calm, welcoming clinical environment in Villivakkam, Chennai.',
+    caption: 'A calm, welcoming clinical sanctuary in Villivakkam, Chennai.',
   },
   {
     id: 'g-2',
-    title: 'Consultation & Aesthetic Suite',
-    category: 'Clinic Space',
-    image: '/images/hero-clinic.png',
-    caption: 'Designed for private, unhurried consultations and personalized care.',
+    title: 'Hairline & Temple FUE (2,000 Grafts)',
+    category: 'Hair Results',
+    image: '/images/proof/hair/01-hair-restoration-2000-grafts.jpg',
+    caption: 'Stage-3 receding hairline restored with dense, natural temple framing.',
   },
   {
     id: 'g-3',
-    title: 'Skin Rejuvenation & Glow Care',
-    category: 'Treatments',
-    image: '/images/about-care.jpg',
-    caption: 'Targeted protocols for pigmentation, texture, and skin clarity.',
+    title: 'Active Acne & Post-Inflammatory Clearance',
+    category: 'Skin & Body',
+    image: '/images/proof/skin/01-acne-blemish-clearance.jpg',
+    caption: 'Multi-visit medical peel and laser protocol clearing cheek breakouts.',
   },
   {
     id: 'g-4',
-    title: 'Precision Laser Solutions',
-    category: 'Treatments',
-    image: '/images/service-makeup.webp',
-    caption: 'Modern laser-based aesthetic care with professional guidance.',
+    title: 'Full Scalp & Crown Density (5,500 Grafts)',
+    category: 'Hair Results',
+    image: '/images/proof/hair/02-hair-restoration-5500-grafts.jpg',
+    caption: 'Grade-V thinning rebuilt across frontal zone, mid-scalp, and crown.',
   },
   {
     id: 'g-5',
-    title: 'Hair & Scalp Restoration',
-    category: 'Treatments',
-    image: '/images/service-antiaging.webp',
-    caption: 'Individualized therapies addressing thinning and scalp health.',
+    title: 'Microblading & Precision Brow Architecture',
+    category: 'Skin & Body',
+    image: '/images/proof/skin/02-semi-permanent-brow-artistry.jpg',
+    caption: 'Hair-stroke pigment mapping transforming sparse brows into balanced arches.',
   },
   {
     id: 'g-6',
-    title: 'Anti-Aging & Facial Harmony',
-    category: 'Treatments',
-    image: '/images/service-skin.webp',
-    caption: 'Balanced rejuvenation focused on natural expression and firmness.',
+    title: 'Architectural Hairline & Style Volume (4,000 Grafts)',
+    category: 'Hair Results',
+    image: '/images/proof/hair/09-hair-restoration-4000-maddy.jpg',
+    caption: 'High-definition hairline design restoring full styling volume and density.',
+  },
+  {
+    id: 'g-7',
+    title: 'Under-Eye Renewal & Facial Tightening',
+    category: 'Skin & Body',
+    image: '/images/proof/skin/04-facial-rejuvenation-vitality.jpg',
+    caption: 'Non-surgical rejuvenation softening fatigue and restoring facial firmness.',
+  },
+  {
+    id: 'g-8',
+    title: 'Dermal Pigment & Laser Spot Clearance',
+    category: 'Skin & Body',
+    image: '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
+    caption: 'Precision Q-switched laser clearance of localized periorbital pigmentation.',
+  },
+  {
+    id: 'g-9',
+    title: 'Vertex & Frontal Density (5,500 Grafts)',
+    category: 'Hair Results',
+    image: '/images/proof/hair/07-hair-restoration-5500-abhishek.jpg',
+    caption: 'Extensive frontal and crown reconstruction with natural directional flow.',
+  },
+  {
+    id: 'g-10',
+    title: "Cupid's Bow Lift & Lip Hydration",
+    category: 'Skin & Body',
+    image: '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
+    caption: 'Subtle border definition and hydration restoring balanced lip contour.',
+  },
+  {
+    id: 'g-11',
+    title: 'Guided Inch Loss (80 kg to 63 kg)',
+    category: 'Skin & Body',
+    image: '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
+    caption: 'Doctor-guided metabolic & contour program delivering a 17 kg transformation.',
+  },
+  {
+    id: 'g-12',
+    title: 'Precision Hairline Thickening (4,000 Grafts)',
+    category: 'Hair Results',
+    image: '/images/proof/hair/04-hair-restoration-4000-grafts.jpg',
+    caption: 'Balanced frontal density design with natural facial framing.',
   },
 ];
 
@@ -239,7 +321,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Skin & Anti-Aging',
     excerpt:
       'Practical, evidence-informed ways to protect collagen, support your skin barrier, and choose clinical anti-aging treatments tailored to your skin.',
-    image: '/images/service-skin.webp',
+    image: '/images/proof/skin/04-facial-rejuvenation-vitality.jpg',
     takeaways: [
       'Daily broad-spectrum sun protection preserves existing collagen fibers.',
       'Barrier-first hydration prevents irritation before introducing clinical actives.',
@@ -259,7 +341,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Hair & Scalp Care',
     excerpt:
       'Learn how to distinguish normal daily shedding from persistent hair thinning and why early scalp evaluation leads to better restoration outcomes.',
-    image: '/images/service-hair.webp',
+    image: '/images/proof/hair/01-hair-restoration-2000-grafts.jpg',
     takeaways: [
       'Distinguish seasonal shedding from progressive follicle miniaturization.',
       'Early scalp evaluation identifies nutritional, stress, and hormonal triggers.',
@@ -279,7 +361,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Laser & Aesthetics',
     excerpt:
       'How modern clinical laser systems target stubborn pigmentation, uneven tone, and unwanted hair while keeping surrounding skin calm and protected.',
-    image: '/images/service-laser.webp',
+    image: '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
     takeaways: [
       'Modern wavelengths calibrate to individual skin tones for safer outcomes.',
       'Pre- and post-care hydration minimizes redness and accelerates recovery.',
@@ -299,7 +381,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Laser & Aesthetics',
     excerpt:
       'Why modern aesthetic medicine focuses on subtle facial proportions, refreshed contours, and preserving natural expression.',
-    image: '/images/service-cosmetic.webp',
+    image: '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
     takeaways: [
       'Subtle structural support enhances natural proportions without stiffness.',
       'Conservative pacing lets your features settle naturally between visits.',
