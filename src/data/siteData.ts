@@ -1,3 +1,16 @@
+export type RevealMode = 'slider' | 'fade';
+
+export interface ProofCase {
+  id: string;
+  title: string;
+  beforeImage: string;
+  afterImage: string;
+  revealMode: RevealMode;
+  beforeLabel?: string;
+  afterLabel?: string;
+  aspectRatio?: number;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;
@@ -5,7 +18,8 @@ export interface ServiceItem {
   summary: string;
   details: string;
   image: string;
-  proofGallery?: string[];
+  aspectRatio?: number;
+  proofGallery?: ProofCase[];
   focusAreas: string[];
 }
 
@@ -23,6 +37,11 @@ export interface BlogArticle {
   category: string;
   excerpt: string;
   image: string;
+  beforeImage?: string;
+  revealMode?: RevealMode;
+  beforeLabel?: string;
+  afterLabel?: string;
+  aspectRatio?: number;
   takeaways: string[];
   body: string[];
 }
@@ -32,8 +51,196 @@ export interface GalleryItem {
   title: string;
   category: 'Clinic Space' | 'Hair Results' | 'Skin & Body';
   image: string;
+  beforeImage?: string;
+  revealMode?: RevealMode;
+  beforeLabel?: string;
+  afterLabel?: string;
+  aspectRatio?: number;
   caption: string;
 }
+
+export const PROOF_CASES: Record<string, ProofCase> = {
+  hair01: {
+    id: 'hair-01',
+    title: 'Hairline & Temple FUE (2,000 Grafts)',
+    beforeImage: '/images/proof/hair/01-hair-restoration-2000-grafts-before.jpg',
+    afterImage: '/images/proof/hair/01-hair-restoration-2000-grafts-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · 2,000 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  hair02: {
+    id: 'hair-02',
+    title: 'Full Scalp & Crown Density (5,500 Grafts)',
+    beforeImage: '/images/proof/hair/02-hair-restoration-5500-grafts-before.jpg',
+    afterImage: '/images/proof/hair/02-hair-restoration-5500-grafts-after.jpg',
+    revealMode: 'slider',
+    beforeLabel: 'Before',
+    afterLabel: 'After · 5,500 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  hair03: {
+    id: 'hair-03',
+    title: 'Vertex & Hairline Revival (4,500 Grafts)',
+    beforeImage: '/images/proof/hair/03-hair-restoration-4500-grafts-before.jpg',
+    afterImage: '/images/proof/hair/03-hair-restoration-4500-grafts-after.jpg',
+    revealMode: 'slider',
+    beforeLabel: 'Before',
+    afterLabel: 'After · 4,500 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  hair04: {
+    id: 'hair-04',
+    title: 'Precision Hairline Thickening (4,000 Grafts)',
+    beforeImage: '/images/proof/hair/04-hair-restoration-4000-grafts-before.jpg',
+    afterImage: '/images/proof/hair/04-hair-restoration-4000-grafts-after.jpg',
+    revealMode: 'slider',
+    beforeLabel: 'Before · Marking',
+    afterLabel: 'After · 4,000 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  hair05: {
+    id: 'hair-05',
+    title: 'High-Volume Frontal & Mid-Scalp (5,000 Grafts)',
+    beforeImage: '/images/proof/hair/05-hair-restoration-5000-grafts-before.jpg',
+    afterImage: '/images/proof/hair/05-hair-restoration-5000-grafts-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · 5,000 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  hair06: {
+    id: 'hair-06',
+    title: 'Temporal & Frontal Fill (3,000 Grafts)',
+    beforeImage: '/images/proof/hair/06-hair-restoration-3000-grafts-before.jpg',
+    afterImage: '/images/proof/hair/06-hair-restoration-3000-grafts-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before · Session',
+    afterLabel: 'After · 3,000 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  hair07: {
+    id: 'hair-07',
+    title: 'Vertex & Frontal Transformation (5,500 Grafts)',
+    beforeImage: '/images/proof/hair/07-hair-restoration-5500-abhishek-before.jpg',
+    afterImage: '/images/proof/hair/07-hair-restoration-5500-abhishek-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · 5,500 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  hair08: {
+    id: 'hair-08',
+    title: 'Dense Frontal Restoration (5,000 Grafts)',
+    beforeImage: '/images/proof/hair/08-hair-restoration-5000-anuj-before.jpg',
+    afterImage: '/images/proof/hair/08-hair-restoration-5000-anuj-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · 5,000 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  hair09: {
+    id: 'hair-09',
+    title: 'Architectural Hairline & Style Volume (4,000 Grafts)',
+    beforeImage: '/images/proof/hair/09-hair-restoration-4000-maddy-before.jpg',
+    afterImage: '/images/proof/hair/09-hair-restoration-4000-maddy-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · 4,000 Grafts',
+    aspectRatio: 960 / 860,
+  },
+  skin01: {
+    id: 'skin-01',
+    title: 'Active Acne & Post-Inflammatory Clearance',
+    beforeImage: '/images/proof/skin/01-acne-blemish-clearance-before.jpg',
+    afterImage: '/images/proof/skin/01-acne-blemish-clearance-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before · Breakouts',
+    afterLabel: 'After · Clear Skin',
+    aspectRatio: 1080 / 810,
+  },
+  skin02: {
+    id: 'skin-02',
+    title: 'Microblading & Precision Brow Architecture',
+    beforeImage: '/images/proof/skin/02-semi-permanent-brow-artistry-before.jpg',
+    afterImage: '/images/proof/skin/02-semi-permanent-brow-artistry-after.jpg',
+    revealMode: 'slider',
+    beforeLabel: 'Before · Sparse',
+    afterLabel: 'After · Microbladed',
+    aspectRatio: 1200 / 320,
+  },
+  skin03: {
+    id: 'skin-03',
+    title: "Cupid's Bow Lift & Lip Hydration",
+    beforeImage: '/images/proof/skin/03-lip-contour-rejuvenation-before.jpg',
+    afterImage: '/images/proof/skin/03-lip-contour-rejuvenation-after.jpg',
+    revealMode: 'slider',
+    beforeLabel: 'Before',
+    afterLabel: 'After · Hydrated',
+    aspectRatio: 1100 / 400,
+  },
+  skin04: {
+    id: 'skin-04',
+    title: 'Under-Eye Renewal & Facial Tightening',
+    beforeImage: '/images/proof/skin/04-facial-rejuvenation-vitality-before.jpg',
+    afterImage: '/images/proof/skin/04-facial-rejuvenation-vitality-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · Renewed',
+    aspectRatio: 960 / 860,
+  },
+  skin05: {
+    id: 'skin-05',
+    title: 'Dermal Pigment & Laser Spot Clearance',
+    beforeImage: '/images/proof/skin/05-pigmentation-laser-clearance-before.jpg',
+    afterImage: '/images/proof/skin/05-pigmentation-laser-clearance-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before · Pigment',
+    afterLabel: 'After · Cleared',
+    aspectRatio: 1200 / 900,
+  },
+  skin06: {
+    id: 'skin-06',
+    title: 'Guided Weight Wellness & Jawline Definition',
+    beforeImage: '/images/proof/skin/06-wellness-facial-sculpting-before.jpg',
+    afterImage: '/images/proof/skin/06-wellness-facial-sculpting-after.jpg',
+    revealMode: 'slider',
+    beforeLabel: 'Before',
+    afterLabel: 'After · Sculpted',
+    aspectRatio: 900 / 960,
+  },
+  skin07: {
+    id: 'skin-07',
+    title: 'Under-Eye Brightening & Cheek Radiance',
+    beforeImage: '/images/proof/skin/07-facial-radiance-skin-polish-before.jpg',
+    afterImage: '/images/proof/skin/07-facial-radiance-skin-polish-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · Radiant',
+    aspectRatio: 960 / 960,
+  },
+  skin08: {
+    id: 'skin-08',
+    title: 'Guided Inch Loss (80 kg to 63 kg)',
+    beforeImage: '/images/proof/skin/08-body-contouring-80kg-to-63kg-before.jpg',
+    afterImage: '/images/proof/skin/08-body-contouring-80kg-to-63kg-after.jpg',
+    revealMode: 'slider',
+    beforeLabel: 'Before · 80 kg',
+    afterLabel: 'After · 63 kg',
+    aspectRatio: 640 / 1020,
+  },
+  skin09: {
+    id: 'skin-09',
+    title: 'Post-Program Silhouette & Radiance Renewal',
+    beforeImage: '/images/proof/skin/09-bridal-wellness-contour-before.jpg',
+    afterImage: '/images/proof/skin/09-bridal-wellness-contour-after.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · Renewal',
+    aspectRatio: 720 / 1020,
+  },
+};
 
 export const CLINIC_INFO = {
   name: 'Seira Wellness',
@@ -61,12 +268,9 @@ export const SERVICES: ServiceItem[] = [
       "Restore your skin's natural glow and improve concerns such as pigmentation, acne, scars, uneven tone, and skin texture.",
     details:
       'Every skin journey begins with a detailed clinical assessment of your skin barrier, tone, and underlying triggers so each protocol is tailored to restore clarity and balance.',
-    image: '/images/proof/skin/01-acne-blemish-clearance.jpg',
-    proofGallery: [
-      '/images/proof/skin/01-acne-blemish-clearance.jpg',
-      '/images/proof/skin/07-facial-radiance-skin-polish.jpg',
-      '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
-    ],
+    image: PROOF_CASES.skin01.afterImage,
+    aspectRatio: PROOF_CASES.skin01.aspectRatio,
+    proofGallery: [PROOF_CASES.skin01, PROOF_CASES.skin07, PROOF_CASES.skin05],
     focusAreas: ['Pigmentation & Melasma', 'Acne & Scar Revision', 'Texture & Tone Renewal'],
   },
   {
@@ -77,12 +281,9 @@ export const SERVICES: ServiceItem[] = [
       'Advanced aesthetic solutions designed to address visible signs of aging, including fine lines, wrinkles, loss of firmness, and skin rejuvenation.',
     details:
       'Focused on subtle, natural-looking rejuvenation that supports collagen renewal, facial harmony, and long-term skin vitality without overdone results.',
-    image: '/images/proof/skin/04-facial-rejuvenation-vitality.jpg',
-    proofGallery: [
-      '/images/proof/skin/04-facial-rejuvenation-vitality.jpg',
-      '/images/proof/skin/07-facial-radiance-skin-polish.jpg',
-      '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
-    ],
+    image: PROOF_CASES.skin04.afterImage,
+    aspectRatio: PROOF_CASES.skin04.aspectRatio,
+    proofGallery: [PROOF_CASES.skin04, PROOF_CASES.skin07, PROOF_CASES.skin03],
     focusAreas: ['Fine Lines & Wrinkles', 'Firmness & Lift', 'Collagen Rejuvenation'],
   },
   {
@@ -93,17 +294,18 @@ export const SERVICES: ServiceItem[] = [
       'Personalized solutions for hair fall, thinning, hair loss, scalp concerns, and hair restoration, based on your individual requirements.',
     details:
       'Root-cause scalp diagnostics paired with targeted hair restoration therapies and FUE transplantation designed to strengthen follicles and support natural density.',
-    image: '/images/proof/hair/01-hair-restoration-2000-grafts.jpg',
+    image: PROOF_CASES.hair04.afterImage,
+    aspectRatio: PROOF_CASES.hair04.aspectRatio,
     proofGallery: [
-      '/images/proof/hair/01-hair-restoration-2000-grafts.jpg',
-      '/images/proof/hair/02-hair-restoration-5500-grafts.jpg',
-      '/images/proof/hair/03-hair-restoration-4500-grafts.jpg',
-      '/images/proof/hair/04-hair-restoration-4000-grafts.jpg',
-      '/images/proof/hair/05-hair-restoration-5000-grafts.jpg',
-      '/images/proof/hair/06-hair-restoration-3000-grafts.jpg',
-      '/images/proof/hair/07-hair-restoration-5500-abhishek.jpg',
-      '/images/proof/hair/08-hair-restoration-5000-anuj.jpg',
-      '/images/proof/hair/09-hair-restoration-4000-maddy.jpg',
+      PROOF_CASES.hair04,
+      PROOF_CASES.hair02,
+      PROOF_CASES.hair03,
+      PROOF_CASES.hair01,
+      PROOF_CASES.hair05,
+      PROOF_CASES.hair06,
+      PROOF_CASES.hair07,
+      PROOF_CASES.hair08,
+      PROOF_CASES.hair09,
     ],
     focusAreas: ['FUE Hair Restoration', 'Scalp Density Support', 'Hairline Architecture'],
   },
@@ -115,12 +317,9 @@ export const SERVICES: ServiceItem[] = [
       'A range of cosmetic procedures designed to enhance selected facial and body features while taking your individual goals and expectations into consideration.',
     details:
       'Guided by ethical consultation, safety standards, and proportional aesthetics to deliver balanced, refined outcomes.',
-    image: '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
-    proofGallery: [
-      '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
-      '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
-      '/images/proof/skin/06-wellness-facial-sculpting.jpg',
-    ],
+    image: PROOF_CASES.skin06.afterImage,
+    aspectRatio: PROOF_CASES.skin06.aspectRatio,
+    proofGallery: [PROOF_CASES.skin03, PROOF_CASES.skin08, PROOF_CASES.skin06],
     focusAreas: ['Facial Contouring', 'Body Refinement', 'Individualized Planning'],
   },
   {
@@ -131,11 +330,9 @@ export const SERVICES: ServiceItem[] = [
       'Enhance and define your natural features with carefully designed semi-permanent makeup solutions for a polished and refined appearance.',
     details:
       'Precision pigment work crafted to complement your natural bone structure and skin undertone for effortless everyday polish.',
-    image: '/images/proof/skin/02-semi-permanent-brow-artistry.jpg',
-    proofGallery: [
-      '/images/proof/skin/02-semi-permanent-brow-artistry.jpg',
-      '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
-    ],
+    image: PROOF_CASES.skin02.afterImage,
+    aspectRatio: PROOF_CASES.skin02.aspectRatio,
+    proofGallery: [PROOF_CASES.skin02, PROOF_CASES.skin03],
     focusAreas: ['Brow Microblading', 'Natural Lip Tint', 'Custom Pigment Matching'],
   },
   {
@@ -146,11 +343,9 @@ export const SERVICES: ServiceItem[] = [
       'Modern laser-based treatments designed to address selected skin, hair, and aesthetic concerns with precision and professional guidance.',
     details:
       'Calibrated medical-grade laser protocols performed under professional supervision for targeted, predictable care.',
-    image: '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
-    proofGallery: [
-      '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
-      '/images/proof/skin/01-acne-blemish-clearance.jpg',
-    ],
+    image: PROOF_CASES.skin05.afterImage,
+    aspectRatio: PROOF_CASES.skin05.aspectRatio,
+    proofGallery: [PROOF_CASES.skin05, PROOF_CASES.skin01],
     focusAreas: ['Targeted Skin Resurfacing', 'Laser Hair Reduction', 'Precision Pigment Care'],
   },
   {
@@ -161,12 +356,9 @@ export const SERVICES: ServiceItem[] = [
       'Personalized obesity and weight-management solutions focused on understanding individual needs and supporting healthier lifestyle and wellness goals.',
     details:
       'Structured, supportive wellness planning tailored to metabolic health, sustainable habits, and whole-body confidence.',
-    image: '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
-    proofGallery: [
-      '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
-      '/images/proof/skin/06-wellness-facial-sculpting.jpg',
-      '/images/proof/skin/09-bridal-wellness-contour.jpg',
-    ],
+    image: PROOF_CASES.skin08.afterImage,
+    aspectRatio: PROOF_CASES.skin08.aspectRatio,
+    proofGallery: [PROOF_CASES.skin08, PROOF_CASES.skin06, PROOF_CASES.skin09],
     focusAreas: ['Inch-Loss Transformation', 'Metabolic Support', 'Sustainable Wellness'],
   },
 ];
@@ -237,77 +429,132 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g-2',
     title: 'Hairline & Temple FUE (2,000 Grafts)',
     category: 'Hair Results',
-    image: '/images/proof/hair/01-hair-restoration-2000-grafts.jpg',
+    image: PROOF_CASES.hair01.afterImage,
+    beforeImage: PROOF_CASES.hair01.beforeImage,
+    revealMode: PROOF_CASES.hair01.revealMode,
+    beforeLabel: PROOF_CASES.hair01.beforeLabel,
+    afterLabel: PROOF_CASES.hair01.afterLabel,
+    aspectRatio: PROOF_CASES.hair01.aspectRatio,
     caption: 'Stage-3 receding hairline restored with dense, natural temple framing.',
   },
   {
     id: 'g-3',
     title: 'Active Acne & Post-Inflammatory Clearance',
     category: 'Skin & Body',
-    image: '/images/proof/skin/01-acne-blemish-clearance.jpg',
+    image: PROOF_CASES.skin01.afterImage,
+    beforeImage: PROOF_CASES.skin01.beforeImage,
+    revealMode: PROOF_CASES.skin01.revealMode,
+    beforeLabel: PROOF_CASES.skin01.beforeLabel,
+    afterLabel: PROOF_CASES.skin01.afterLabel,
+    aspectRatio: PROOF_CASES.skin01.aspectRatio,
     caption: 'Multi-visit medical peel and laser protocol clearing cheek breakouts.',
   },
   {
     id: 'g-4',
     title: 'Full Scalp & Crown Density (5,500 Grafts)',
     category: 'Hair Results',
-    image: '/images/proof/hair/02-hair-restoration-5500-grafts.jpg',
+    image: PROOF_CASES.hair02.afterImage,
+    beforeImage: PROOF_CASES.hair02.beforeImage,
+    revealMode: PROOF_CASES.hair02.revealMode,
+    beforeLabel: PROOF_CASES.hair02.beforeLabel,
+    afterLabel: PROOF_CASES.hair02.afterLabel,
+    aspectRatio: PROOF_CASES.hair02.aspectRatio,
     caption: 'Grade-V thinning rebuilt across frontal zone, mid-scalp, and crown.',
   },
   {
     id: 'g-5',
     title: 'Microblading & Precision Brow Architecture',
     category: 'Skin & Body',
-    image: '/images/proof/skin/02-semi-permanent-brow-artistry.jpg',
+    image: PROOF_CASES.skin02.afterImage,
+    beforeImage: PROOF_CASES.skin02.beforeImage,
+    revealMode: PROOF_CASES.skin02.revealMode,
+    beforeLabel: PROOF_CASES.skin02.beforeLabel,
+    afterLabel: PROOF_CASES.skin02.afterLabel,
+    aspectRatio: PROOF_CASES.skin02.aspectRatio,
     caption: 'Hair-stroke pigment mapping transforming sparse brows into balanced arches.',
   },
   {
     id: 'g-6',
     title: 'Architectural Hairline & Style Volume (4,000 Grafts)',
     category: 'Hair Results',
-    image: '/images/proof/hair/09-hair-restoration-4000-maddy.jpg',
+    image: PROOF_CASES.hair09.afterImage,
+    beforeImage: PROOF_CASES.hair09.beforeImage,
+    revealMode: PROOF_CASES.hair09.revealMode,
+    beforeLabel: PROOF_CASES.hair09.beforeLabel,
+    afterLabel: PROOF_CASES.hair09.afterLabel,
+    aspectRatio: PROOF_CASES.hair09.aspectRatio,
     caption: 'High-definition hairline design restoring full styling volume and density.',
   },
   {
     id: 'g-7',
     title: 'Under-Eye Renewal & Facial Tightening',
     category: 'Skin & Body',
-    image: '/images/proof/skin/04-facial-rejuvenation-vitality.jpg',
+    image: PROOF_CASES.skin04.afterImage,
+    beforeImage: PROOF_CASES.skin04.beforeImage,
+    revealMode: PROOF_CASES.skin04.revealMode,
+    beforeLabel: PROOF_CASES.skin04.beforeLabel,
+    afterLabel: PROOF_CASES.skin04.afterLabel,
+    aspectRatio: PROOF_CASES.skin04.aspectRatio,
     caption: 'Non-surgical rejuvenation softening fatigue and restoring facial firmness.',
   },
   {
     id: 'g-8',
     title: 'Dermal Pigment & Laser Spot Clearance',
     category: 'Skin & Body',
-    image: '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
+    image: PROOF_CASES.skin05.afterImage,
+    beforeImage: PROOF_CASES.skin05.beforeImage,
+    revealMode: PROOF_CASES.skin05.revealMode,
+    beforeLabel: PROOF_CASES.skin05.beforeLabel,
+    afterLabel: PROOF_CASES.skin05.afterLabel,
+    aspectRatio: PROOF_CASES.skin05.aspectRatio,
     caption: 'Precision Q-switched laser clearance of localized periorbital pigmentation.',
   },
   {
     id: 'g-9',
     title: 'Vertex & Frontal Density (5,500 Grafts)',
     category: 'Hair Results',
-    image: '/images/proof/hair/07-hair-restoration-5500-abhishek.jpg',
+    image: PROOF_CASES.hair07.afterImage,
+    beforeImage: PROOF_CASES.hair07.beforeImage,
+    revealMode: PROOF_CASES.hair07.revealMode,
+    beforeLabel: PROOF_CASES.hair07.beforeLabel,
+    afterLabel: PROOF_CASES.hair07.afterLabel,
+    aspectRatio: PROOF_CASES.hair07.aspectRatio,
     caption: 'Extensive frontal and crown reconstruction with natural directional flow.',
   },
   {
     id: 'g-10',
     title: "Cupid's Bow Lift & Lip Hydration",
     category: 'Skin & Body',
-    image: '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
+    image: PROOF_CASES.skin03.afterImage,
+    beforeImage: PROOF_CASES.skin03.beforeImage,
+    revealMode: PROOF_CASES.skin03.revealMode,
+    beforeLabel: PROOF_CASES.skin03.beforeLabel,
+    afterLabel: PROOF_CASES.skin03.afterLabel,
+    aspectRatio: PROOF_CASES.skin03.aspectRatio,
     caption: 'Subtle border definition and hydration restoring balanced lip contour.',
   },
   {
     id: 'g-11',
     title: 'Guided Inch Loss (80 kg to 63 kg)',
     category: 'Skin & Body',
-    image: '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
+    image: PROOF_CASES.skin08.afterImage,
+    beforeImage: PROOF_CASES.skin08.beforeImage,
+    revealMode: PROOF_CASES.skin08.revealMode,
+    beforeLabel: PROOF_CASES.skin08.beforeLabel,
+    afterLabel: PROOF_CASES.skin08.afterLabel,
+    aspectRatio: PROOF_CASES.skin08.aspectRatio,
     caption: 'Doctor-guided metabolic & contour program delivering a 17 kg transformation.',
   },
   {
     id: 'g-12',
     title: 'Precision Hairline Thickening (4,000 Grafts)',
     category: 'Hair Results',
-    image: '/images/proof/hair/04-hair-restoration-4000-grafts.jpg',
+    image: PROOF_CASES.hair04.afterImage,
+    beforeImage: PROOF_CASES.hair04.beforeImage,
+    revealMode: PROOF_CASES.hair04.revealMode,
+    beforeLabel: PROOF_CASES.hair04.beforeLabel,
+    afterLabel: PROOF_CASES.hair04.afterLabel,
+    aspectRatio: PROOF_CASES.hair04.aspectRatio,
     caption: 'Balanced frontal density design with natural facial framing.',
   },
 ];
@@ -321,7 +568,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Skin & Anti-Aging',
     excerpt:
       'Practical, evidence-informed ways to protect collagen, support your skin barrier, and choose clinical anti-aging treatments tailored to your skin.',
-    image: '/images/proof/skin/04-facial-rejuvenation-vitality.jpg',
+    image: PROOF_CASES.skin04.afterImage,
+    beforeImage: PROOF_CASES.skin04.beforeImage,
+    revealMode: PROOF_CASES.skin04.revealMode,
+    beforeLabel: PROOF_CASES.skin04.beforeLabel,
+    afterLabel: PROOF_CASES.skin04.afterLabel,
+    aspectRatio: PROOF_CASES.skin04.aspectRatio,
     takeaways: [
       'Daily broad-spectrum sun protection preserves existing collagen fibers.',
       'Barrier-first hydration prevents irritation before introducing clinical actives.',
@@ -341,7 +593,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Hair & Scalp Care',
     excerpt:
       'Learn how to distinguish normal daily shedding from persistent hair thinning and why early scalp evaluation leads to better restoration outcomes.',
-    image: '/images/proof/hair/01-hair-restoration-2000-grafts.jpg',
+    image: PROOF_CASES.hair04.afterImage,
+    beforeImage: PROOF_CASES.hair04.beforeImage,
+    revealMode: PROOF_CASES.hair04.revealMode,
+    beforeLabel: PROOF_CASES.hair04.beforeLabel,
+    afterLabel: PROOF_CASES.hair04.afterLabel,
+    aspectRatio: PROOF_CASES.hair04.aspectRatio,
     takeaways: [
       'Distinguish seasonal shedding from progressive follicle miniaturization.',
       'Early scalp evaluation identifies nutritional, stress, and hormonal triggers.',
@@ -361,7 +618,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Laser & Aesthetics',
     excerpt:
       'How modern clinical laser systems target stubborn pigmentation, uneven tone, and unwanted hair while keeping surrounding skin calm and protected.',
-    image: '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
+    image: PROOF_CASES.skin05.afterImage,
+    beforeImage: PROOF_CASES.skin05.beforeImage,
+    revealMode: PROOF_CASES.skin05.revealMode,
+    beforeLabel: PROOF_CASES.skin05.beforeLabel,
+    afterLabel: PROOF_CASES.skin05.afterLabel,
+    aspectRatio: PROOF_CASES.skin05.aspectRatio,
     takeaways: [
       'Modern wavelengths calibrate to individual skin tones for safer outcomes.',
       'Pre- and post-care hydration minimizes redness and accelerates recovery.',
@@ -381,7 +643,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Laser & Aesthetics',
     excerpt:
       'Why modern aesthetic medicine focuses on subtle facial proportions, refreshed contours, and preserving natural expression.',
-    image: '/images/proof/skin/03-lip-contour-rejuvenation.jpg',
+    image: PROOF_CASES.skin03.afterImage,
+    beforeImage: PROOF_CASES.skin03.beforeImage,
+    revealMode: PROOF_CASES.skin03.revealMode,
+    beforeLabel: PROOF_CASES.skin03.beforeLabel,
+    afterLabel: PROOF_CASES.skin03.afterLabel,
+    aspectRatio: PROOF_CASES.skin03.aspectRatio,
     takeaways: [
       'Subtle structural support enhances natural proportions without stiffness.',
       'Conservative pacing lets your features settle naturally between visits.',

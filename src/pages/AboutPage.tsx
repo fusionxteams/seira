@@ -8,7 +8,14 @@ import { CardDeck } from '@/components/card-deck';
 import { ImageViewer } from '@/components/image-viewer';
 import { LiquidTabs } from '@/components/liquid-tabs';
 import { NumberRoll } from '@/components/number-roll';
-import { ABOUT_CONTENT, CLINIC_INFO, WHY_CHOOSE_ITEMS } from '../data/siteData';
+import { ProofReveal } from '@/components/ProofReveal';
+import {
+  ABOUT_CONTENT,
+  CLINIC_INFO,
+  PROOF_CASES,
+  WHY_CHOOSE_ITEMS,
+  type RevealMode,
+} from '../data/siteData';
 import { buildScene, prepare } from '../lib/crew/build';
 import '../lib/crew/scaffold.css';
 
@@ -18,20 +25,64 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const FILMSTRIP_IMAGES = [
   { src: '/images/clinic-interior.jpeg', alt: 'Seira Wellness reception' },
-  { src: '/images/proof/hair/01-hair-restoration-2000-grafts.jpg', alt: 'Hairline FUE restoration proof' },
-  { src: '/images/proof/skin/01-acne-blemish-clearance.jpg', alt: 'Acne & skin clarity proof' },
-  { src: '/images/proof/skin/04-facial-rejuvenation-vitality.jpg', alt: 'Anti-aging facial tightening proof' },
-  { src: '/images/proof/skin/02-semi-permanent-brow-artistry.jpg', alt: 'Microblading brow artistry proof' },
+  { src: PROOF_CASES.hair04.afterImage, alt: PROOF_CASES.hair04.title },
+  { src: PROOF_CASES.skin01.afterImage, alt: PROOF_CASES.skin01.title },
+  { src: PROOF_CASES.skin04.afterImage, alt: PROOF_CASES.skin04.title },
+  { src: PROOF_CASES.skin05.afterImage, alt: PROOF_CASES.skin05.title },
 ];
 
-const DECK_IMAGES = [
-  '/images/clinic-interior.jpeg',
-  '/images/proof/hair/09-hair-restoration-4000-maddy.jpg',
-  '/images/proof/skin/01-acne-blemish-clearance.jpg',
-  '/images/proof/skin/05-pigmentation-laser-clearance.jpg',
-  '/images/proof/skin/08-body-contouring-80kg-to-63kg.jpg',
-  '/images/proof/skin/07-facial-radiance-skin-polish.jpg',
-] as const;
+interface StandardMedia {
+  afterImage: string;
+  beforeImage?: string;
+  revealMode?: RevealMode;
+  beforeLabel?: string;
+  afterLabel?: string;
+  aspectRatio?: number;
+}
+
+const STANDARDS_MEDIA: StandardMedia[] = [
+  { afterImage: '/images/clinic-interior.jpeg', aspectRatio: 1.5 },
+  {
+    afterImage: PROOF_CASES.hair09.afterImage,
+    beforeImage: PROOF_CASES.hair09.beforeImage,
+    revealMode: PROOF_CASES.hair09.revealMode,
+    beforeLabel: PROOF_CASES.hair09.beforeLabel,
+    afterLabel: PROOF_CASES.hair09.afterLabel,
+    aspectRatio: PROOF_CASES.hair09.aspectRatio,
+  },
+  {
+    afterImage: PROOF_CASES.skin01.afterImage,
+    beforeImage: PROOF_CASES.skin01.beforeImage,
+    revealMode: PROOF_CASES.skin01.revealMode,
+    beforeLabel: PROOF_CASES.skin01.beforeLabel,
+    afterLabel: PROOF_CASES.skin01.afterLabel,
+    aspectRatio: PROOF_CASES.skin01.aspectRatio,
+  },
+  {
+    afterImage: PROOF_CASES.skin05.afterImage,
+    beforeImage: PROOF_CASES.skin05.beforeImage,
+    revealMode: PROOF_CASES.skin05.revealMode,
+    beforeLabel: PROOF_CASES.skin05.beforeLabel,
+    afterLabel: PROOF_CASES.skin05.afterLabel,
+    aspectRatio: PROOF_CASES.skin05.aspectRatio,
+  },
+  {
+    afterImage: PROOF_CASES.skin08.afterImage,
+    beforeImage: PROOF_CASES.skin08.beforeImage,
+    revealMode: PROOF_CASES.skin08.revealMode,
+    beforeLabel: PROOF_CASES.skin08.beforeLabel,
+    afterLabel: PROOF_CASES.skin08.afterLabel,
+    aspectRatio: PROOF_CASES.skin08.aspectRatio,
+  },
+  {
+    afterImage: PROOF_CASES.skin07.afterImage,
+    beforeImage: PROOF_CASES.skin07.beforeImage,
+    revealMode: PROOF_CASES.skin07.revealMode,
+    beforeLabel: PROOF_CASES.skin07.beforeLabel,
+    afterLabel: PROOF_CASES.skin07.afterLabel,
+    aspectRatio: PROOF_CASES.skin07.aspectRatio,
+  },
+];
 
 function T({ s }: { s: string }) {
   return (
@@ -199,7 +250,7 @@ export function AboutPage() {
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="aspect-[4/3] w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.04] md:aspect-[16/10]"
+                    className="aspect-[4/3] w-full cursor-zoom-in object-cover object-[50%_22%] transition-transform duration-500 hover:scale-[1.04] md:aspect-[16/10]"
                   />
                 </div>
               ))}
@@ -301,30 +352,51 @@ export function AboutPage() {
           >
             <div className="relative overflow-hidden rounded-2xl md:col-span-5">
               <AnimatePresence mode="wait">
-                <motion.img
+                <motion.div
                   key={storyTab}
-                  src={
-                    storyTab === 'story'
-                      ? '/images/clinic-interior.jpeg'
-                      : storyTab === 'mission'
-                        ? '/images/proof/skin/07-facial-radiance-skin-polish.jpg'
-                        : '/images/proof/hair/09-hair-restoration-4000-maddy.jpg'
-                  }
-                  alt={
-                    storyTab === 'story'
-                      ? 'Seira Wellness Clinic interior'
-                      : storyTab === 'mission'
-                        ? 'Verified skin radiance outcome'
-                        : 'Verified hair restoration outcome'
-                  }
-                  initial={{ opacity: 0, scale: 1.04 }}
+                  initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="aspect-[16/10] w-full object-cover"
-                />
+                  className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#181512]"
+                >
+                  {storyTab === 'story' ? (
+                    <ProofReveal
+                      afterSrc="/images/clinic-interior.jpeg"
+                      alt="Seira Wellness Clinic interior"
+                      aspectRatio={1.5}
+                      compact
+                    />
+                  ) : storyTab === 'mission' ? (
+                    <ProofReveal
+                      beforeSrc={PROOF_CASES.skin07.beforeImage}
+                      afterSrc={PROOF_CASES.skin07.afterImage}
+                      alt="Verified skin radiance outcome"
+                      mode={PROOF_CASES.skin07.revealMode}
+                      beforeLabel={PROOF_CASES.skin07.beforeLabel}
+                      afterLabel={PROOF_CASES.skin07.afterLabel}
+                      aspectRatio={PROOF_CASES.skin07.aspectRatio}
+                      interactive
+                      autoPlay
+                      compact
+                    />
+                  ) : (
+                    <ProofReveal
+                      beforeSrc={PROOF_CASES.hair04.beforeImage}
+                      afterSrc={PROOF_CASES.hair04.afterImage}
+                      alt="Verified hair restoration outcome"
+                      mode={PROOF_CASES.hair04.revealMode}
+                      beforeLabel={PROOF_CASES.hair04.beforeLabel}
+                      afterLabel={PROOF_CASES.hair04.afterLabel}
+                      aspectRatio={PROOF_CASES.hair04.aspectRatio}
+                      interactive
+                      autoPlay
+                      compact
+                    />
+                  )}
+                </motion.div>
               </AnimatePresence>
-              <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[var(--color-gold)] backdrop-blur-md">
+              <span className="pointer-events-none absolute right-3 top-3 z-20 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[var(--color-gold)] backdrop-blur-md">
                 {storyTab === 'story' ? '01 / 03' : storyTab === 'mission' ? '02 / 03' : '03 / 03'}
               </span>
             </div>
@@ -409,18 +481,19 @@ export function AboutPage() {
                   number: item.number,
                   title: item.title,
                   description: item.description,
-                  image: DECK_IMAGES[idx % DECK_IMAGES.length],
+                  media: STANDARDS_MEDIA[idx % STANDARDS_MEDIA.length],
                 }))}
                 getLabel={(item) => `${item.number} ${item.title}`}
                 renderCard={(item) => (
                   <div className="flex h-full flex-col overflow-hidden bg-white">
-                    <div className="h-48 shrink-0 overflow-hidden bg-[#F7F3EA]">
-                      <img
-                        src={item.image}
+                    <div className="h-48 shrink-0 overflow-hidden bg-[#181512]">
+                      <ProofReveal
+                        afterSrc={item.media.afterImage}
                         alt={item.title}
-                        className={`h-full w-full ${
-                          item.image.includes('/proof/') ? 'object-contain p-1.5' : 'object-cover'
-                        }`}
+                        aspectRatio={item.media.aspectRatio}
+                        interactive={false}
+                        autoPlay={false}
+                        compact
                       />
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-6">
@@ -473,16 +546,22 @@ export function AboutPage() {
             <div data-b="reveal" data-label="Standards Showcase" className="flex h-[500px] w-full gap-3">
               {WHY_CHOOSE_ITEMS.map((item, idx) => {
                 const active = idx === activeStandardIdx;
-                const cardImage = DECK_IMAGES[idx % DECK_IMAGES.length];
-                const isProof = cardImage.includes('/proof/');
+                const media = STANDARDS_MEDIA[idx % STANDARDS_MEDIA.length];
                 return (
-                  <button
+                  <div
                     key={item.number}
-                    type="button"
+                    role="button"
+                    tabIndex={0}
                     onClick={() => setActiveStandardIdx(idx)}
                     onMouseEnter={() => setActiveStandardIdx(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveStandardIdx(idx);
+                      }
+                    }}
                     aria-expanded={active}
-                    className={`group relative cursor-pointer overflow-hidden rounded-3xl border text-left transition-[flex-grow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`group relative cursor-pointer overflow-hidden rounded-3xl border text-left transition-[flex-grow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${
                       active
                         ? 'flex-[5] border-[var(--color-gold)] bg-[#FAF7F2] shadow-[0_20px_60px_rgba(24,21,18,0.08)]'
                         : 'flex-[0.6] border-[var(--color-border)] bg-[var(--color-cream)]/75 hover:border-[var(--color-gold)]/60 hover:bg-[var(--color-cream)]'
@@ -504,13 +583,19 @@ export function AboutPage() {
 
                     {active && (
                       <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5">
-                        <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-[#B8862D]/20 bg-[#F7F3EA]">
-                          <img
-                            src={cardImage}
+                        <div className="min-h-0 flex-1 overflow-hidden rounded-2xl border border-[#B8862D]/25 bg-[#181512]">
+                          <ProofReveal
+                            key={`std-${item.number}`}
+                            beforeSrc={media.beforeImage}
+                            afterSrc={media.afterImage}
                             alt={item.title}
-                            className={`h-full w-full ${
-                              isProof ? 'object-contain p-1.5' : 'object-cover'
-                            }`}
+                            mode={media.revealMode ?? 'fade'}
+                            beforeLabel={media.beforeLabel}
+                            afterLabel={media.afterLabel}
+                            aspectRatio={media.aspectRatio}
+                            interactive
+                            autoPlay
+                            compact
                           />
                         </div>
                         <div className="shrink-0 rounded-2xl border border-[var(--color-border)] bg-white/95 p-5">
@@ -526,7 +611,7 @@ export function AboutPage() {
                         </div>
                       </div>
                     )}
-                  </button>
+                  </div>
                 );
               })}
             </div>

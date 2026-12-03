@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, BookOpen, Check, Clock, X } from 'lucide-react';
 import { LiquidTabs } from '@/components/liquid-tabs';
+import { ProofReveal } from '@/components/ProofReveal';
 import { BLOG_ARTICLES, type BlogArticle } from '../data/siteData';
 
 const CATEGORIES = ['All', 'Skin & Anti-Aging', 'Hair & Scalp Care', 'Laser & Aesthetics'] as const;
@@ -90,11 +91,12 @@ export function BlogsPage() {
                 className="group relative flex cursor-pointer flex-col gap-6 py-8 transition-opacity duration-300 group-hover/journal:opacity-30 hover:!opacity-100 md:flex-row md:items-center md:justify-between md:py-11"
               >
                 {/* Mobile cover image */}
-                <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] md:hidden">
-                  <img
-                    src={article.image}
+                <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] md:hidden">
+                  <ProofReveal
+                    afterSrc={article.image}
                     alt={article.title}
-                    className="aspect-[16/9] w-full object-cover"
+                    aspectRatio={article.aspectRatio}
+                    compact
                   />
                 </div>
 
@@ -137,12 +139,13 @@ export function BlogsPage() {
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         exit={{ opacity: 0, scale: 0.94, x: 16 }}
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className="hidden overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] shadow-[0_20px_50px_rgba(24,21,18,0.12)] lg:block"
+                        className="hidden h-36 w-60 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] shadow-[0_20px_50px_rgba(24,21,18,0.12)] lg:block"
                       >
-                        <img
-                          src={article.image}
+                        <ProofReveal
+                          afterSrc={article.image}
                           alt={article.title}
-                          className="h-36 w-60 object-cover"
+                          aspectRatio={article.aspectRatio}
+                          compact
                         />
                       </motion.div>
                     )}
@@ -218,11 +221,20 @@ export function BlogsPage() {
                   Published {drawerArticle.date}
                 </p>
 
-                <img
-                  src={drawerArticle.image}
-                  alt={drawerArticle.title}
-                  className="mt-6 aspect-[16/10] w-full rounded-2xl border border-[var(--color-border)] bg-[#F7F3EA] object-cover"
-                />
+                <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512]">
+                  <ProofReveal
+                    key={drawerArticle.id}
+                    beforeSrc={drawerArticle.beforeImage}
+                    afterSrc={drawerArticle.image}
+                    alt={drawerArticle.title}
+                    mode={drawerArticle.revealMode ?? 'fade'}
+                    beforeLabel={drawerArticle.beforeLabel}
+                    afterLabel={drawerArticle.afterLabel}
+                    aspectRatio={drawerArticle.aspectRatio}
+                    interactive
+                    autoPlay
+                  />
+                </div>
 
                 <div className="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-5">
                   <p className="text-xs font-medium text-[var(--color-gold)]">Key Takeaways</p>

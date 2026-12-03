@@ -3,7 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Calendar, Check } from 'lucide-react';
 import { LiquidTabs } from '@/components/liquid-tabs';
-import { SERVICES, type ServiceItem } from '../data/siteData';
+import { ProofReveal } from '@/components/ProofReveal';
+import { SERVICES, type ProofCase, type ServiceItem } from '../data/siteData';
 import '../lib/magnetic/magnetic.css';
 
 interface ServicesPageProps {
@@ -217,12 +218,21 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const previewService = SERVICES[hoveredIdx] ?? SERVICES[0];
   const previewCat = getCategoryOf(previewService.id);
 
-  const activeProofs =
+  const activeProofs: ProofCase[] =
     currentService.proofGallery && currentService.proofGallery.length > 0
       ? currentService.proofGallery
-      : [currentService.image];
+      : [
+          {
+            id: currentService.id,
+            title: currentService.title,
+            beforeImage: currentService.image,
+            afterImage: currentService.image,
+            revealMode: 'fade',
+            aspectRatio: currentService.aspectRatio,
+          },
+        ];
   const safeProofIdx = proofIdx % activeProofs.length;
-  const activeProofImage = activeProofs[safeProofIdx];
+  const activeProof = activeProofs[safeProofIdx];
 
   // Clicking any treatment syncs LiquidTabs to that treatment's concern category!
   const focusTreatment = (serviceId: string) => {
@@ -314,7 +324,12 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
             >
               <div className="mg-spec" aria-hidden="true" />
               <div className="mg-preview-media">
-                <img src={imgUrl(previewService.image)} alt={previewService.title} />
+                <ProofReveal
+                  afterSrc={previewService.image}
+                  alt={previewService.title}
+                  aspectRatio={previewService.aspectRatio}
+                  compact
+                />
               </div>
               <div className="mg-preview-info">
                 <div className="mg-preview-kicker">
@@ -396,36 +411,33 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
             <div className="mg-spot-grid">
               <div>
-                <div
-                  className="mg-spot-visual"
-                  onPointerMove={(e) => {
-                    const r = e.currentTarget.getBoundingClientRect();
-                    const nx = (e.clientX - r.left) / Math.max(1, r.width);
-                    const ny = (e.clientY - r.top) / Math.max(1, r.height);
-                    e.currentTarget.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
-                    e.currentTarget.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
-                    e.currentTarget.style.transform = `perspective(1000px) rotateX(${(
-                      (0.5 - ny) *
-                      7
-                    ).toFixed(2)}deg) rotateY(${((nx - 0.5) * 8).toFixed(2)}deg)`;
-                  }}
-                  onPointerLeave={(e) => {
-                    e.currentTarget.style.transform = '';
-                  }}
-                >
-                  <img
-                    src={imgUrl(activeProofImage)}
-                    alt={`${currentService.title} clinical proof ${safeProofIdx + 1}`}
+                <div className="mg-spot-visual">
+                  <ProofReveal
+                    key={activeProof.id}
+                    beforeSrc={activeProof.beforeImage}
+                    afterSrc={activeProof.afterImage}
+                    alt={`${currentService.title} — ${activeProof.title}`}
+                    mode={activeProof.revealMode}
+                    beforeLabel={activeProof.beforeLabel}
+                    afterLabel={activeProof.afterLabel}
+                    aspectRatio={activeProof.aspectRatio}
+                    interactive
+                    autoPlay
                   />
-                  <div className="mg-spec" aria-hidden="true" />
                 </div>
 
-                {activeProofs.length > 1 && (
-                  <div className="mt-4 flex items-center justify-between gap-4 px-1">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                  <div className="min-w-0">
                     <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#b8862d]">
-                      Verified Proof {String(safeProofIdx + 1).padStart(2, '0')} /{' '}
-                      {String(activeProofs.length).padStart(2, '0')}
+                      {activeProofs.length > 1
+                        ? `Verified Proof ${String(safeProofIdx + 1).padStart(2, '0')} / ${String(activeProofs.length).padStart(2, '0')}`
+                        : 'Verified Outcome'}{' '}
+                      &middot;{' '}
+                      {activeProof.revealMode === 'slider' ? 'Drag Slider to Compare' : 'Fade & Slide Reveal'}
                     </span>
+                    <p className="mt-0.5 truncate text-xs text-[#181512]/70">{activeProof.title}</p>
+                  </div>
+                  {activeProofs.length > 1 && (
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -446,8 +458,8 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
               <div>

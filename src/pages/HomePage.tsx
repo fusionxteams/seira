@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Calendar, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
 import { PendulumHero } from '@/components/PendulumHero';
+import { ProofReveal } from '@/components/ProofReveal';
 import { ABOUT_CONTENT, SERVICES } from '../data/siteData';
 
 interface HomePageProps {
@@ -67,19 +68,24 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                 className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#F7F3EA] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-3xl ${colSpan}`}
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="relative flex-1 w-full overflow-hidden bg-[#F7F3EA]">
-                  <motion.img
-                    src={service.image}
-                    alt={service.title}
-                    className="h-full w-full object-contain p-1.5 md:p-2"
-                    animate={{ scale: isHovered ? 1.03 : 1 }}
+                <div className="relative flex-1 w-full overflow-hidden bg-[#181512]">
+                  <motion.div
+                    className="h-full w-full"
+                    animate={{ scale: isHovered ? 1.04 : 1 }}
                     transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#181512]/80 px-2.5 py-0.5 text-[11px] font-medium tracking-wider text-white backdrop-blur-sm md:left-4 md:top-4">
+                  >
+                    <ProofReveal
+                      afterSrc={service.image}
+                      alt={service.title}
+                      aspectRatio={service.aspectRatio}
+                      compact
+                    />
+                  </motion.div>
+                  <span className="absolute left-3 top-3 z-20 rounded-full bg-[#181512]/80 px-2.5 py-0.5 text-[11px] font-medium tracking-wider text-white backdrop-blur-sm md:left-4 md:top-4">
                     {service.number}
                   </span>
                   <motion.span
-                    className="absolute right-3 top-3 rounded-full bg-[var(--color-gold)] px-3 py-1 text-[11px] font-semibold text-[#181512] shadow md:right-4 md:top-4"
+                    className="absolute right-3 top-3 z-20 rounded-full bg-[var(--color-gold)] px-3 py-1 text-[11px] font-semibold text-[#181512] shadow md:right-4 md:top-4"
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -6 }}
                     transition={{ duration: 0.22 }}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ProofReveal } from '@/components/ProofReveal';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/siteData';
 import '../lib/runway/runway.css';
 
@@ -240,11 +241,17 @@ export function GalleryPage() {
               >
                 <div className="rw-body">
                   <div className="rw-frame">
-                    <img
-                      className="rw-img"
-                      src={item.image}
+                    <ProofReveal
+                      beforeSrc={front ? item.beforeImage : undefined}
+                      afterSrc={item.image}
                       alt={item.title}
-                      draggable={false}
+                      mode="fade"
+                      beforeLabel={item.beforeLabel}
+                      afterLabel={item.afterLabel}
+                      aspectRatio={item.aspectRatio}
+                      interactive={false}
+                      autoPlay={front}
+                      compact
                     />
                   </div>
                   {front &&
@@ -391,18 +398,36 @@ export function GalleryPage() {
           </button>
 
           <div
-            className="relative max-h-[85vh] max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#181512] shadow-2xl"
+            className="relative max-h-[90vh] w-[min(92vw,880px)] overflow-hidden rounded-2xl border border-white/15 bg-[#181512] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={viewerItem.image}
-              alt={viewerItem.title}
-              className="max-h-[72vh] w-auto object-contain"
-            />
+            <div className="aspect-[16/10] w-full bg-[#181512]">
+              <ProofReveal
+                key={viewerItem.id}
+                beforeSrc={viewerItem.beforeImage}
+                afterSrc={viewerItem.image}
+                alt={viewerItem.title}
+                mode={viewerItem.revealMode ?? 'fade'}
+                beforeLabel={viewerItem.beforeLabel}
+                afterLabel={viewerItem.afterLabel}
+                aspectRatio={viewerItem.aspectRatio}
+                interactive
+                autoPlay
+              />
+            </div>
             <div className="border-t border-white/10 px-6 py-4 text-white">
               <p className="text-[11px] uppercase tracking-[0.18em] text-[#d4a64a]">
                 {viewerItem.category} &middot; {String((viewerIndex ?? 0) + 1).padStart(2, '0')} /{' '}
                 {String(count).padStart(2, '0')}
+                {viewerItem.beforeImage && (
+                  <>
+                    {' '}
+                    &middot;{' '}
+                    {viewerItem.revealMode === 'slider'
+                      ? 'Drag Slider to Compare'
+                      : 'Fade & Slide Reveal'}
+                  </>
+                )}
               </p>
               <h3 className="mt-1 font-serif text-2xl">{viewerItem.title}</h3>
               <p className="mt-1 text-sm text-white/75">{viewerItem.caption}</p>
