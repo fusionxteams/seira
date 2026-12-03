@@ -396,9 +396,6 @@ export function AboutPage() {
                   )}
                 </motion.div>
               </AnimatePresence>
-              <span className="pointer-events-none absolute right-3 top-3 z-20 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[var(--color-gold)] backdrop-blur-md">
-                {storyTab === 'story' ? '01 / 03' : storyTab === 'mission' ? '02 / 03' : '03 / 03'}
-              </span>
             </div>
 
             <div className="md:col-span-7 md:pl-4">

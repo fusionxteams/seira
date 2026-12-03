@@ -44,38 +44,47 @@ const TONES = [
   '#F5EFE6',
 ];
 
-const HIGHLIGHTS: { label: string; detail: string; x: number; y: number; side?: 'left' }[][] = [
-  [
-    { label: 'Serene Reception', detail: 'Calm sanctuary', x: 50, y: 28 },
-    { label: 'Private Lounges', detail: 'Discreet comfort', x: 34, y: 52, side: 'left' },
-    { label: 'Sterile Standards', detail: 'Clinical grade', x: 64, y: 74 },
+const HIGHLIGHTS_BY_CATEGORY: Record<
+  GalleryItem['category'],
+  { label: string; detail: string; x: number; y: number; side?: 'left' }[][]
+> = {
+  'Clinic Space': [
+    [
+      { label: 'Serene Reception', detail: 'Calm sanctuary', x: 50, y: 28 },
+      { label: 'Private Lounges', detail: 'Discreet comfort', x: 34, y: 52, side: 'left' },
+      { label: 'Sterile Standards', detail: 'Clinical grade', x: 64, y: 74 },
+    ],
   ],
-  [
-    { label: '1-on-1 Mapping', detail: 'Doctor consultation', x: 48, y: 26 },
-    { label: 'Digital Analysis', detail: 'Skin & scalp diagnostics', x: 62, y: 50 },
-    { label: 'Bespoke Planning', detail: 'Tailored roadmap', x: 38, y: 74, side: 'left' },
+  'Hair Results': [
+    [
+      { label: 'Follicle Vitality', detail: 'Root stimulation', x: 50, y: 24 },
+      { label: 'Scalp Micro-Care', detail: 'Density support', x: 36, y: 52, side: 'left' },
+      { label: 'Natural Growth', detail: 'Progressive results', x: 60, y: 76 },
+    ],
+    [
+      { label: '1-on-1 Mapping', detail: 'Hairline design', x: 48, y: 26 },
+      { label: 'Graft Precision', detail: 'Natural angle flow', x: 62, y: 50 },
+      { label: 'Dense Recovery', detail: 'Long-term fullness', x: 38, y: 74, side: 'left' },
+    ],
   ],
-  [
-    { label: 'Barrier Renewal', detail: 'Cellular hydration', x: 52, y: 26 },
-    { label: 'Tone Clarity', detail: 'Pigment balance', x: 36, y: 50, side: 'left' },
-    { label: 'Luminous Finish', detail: 'Even radiance', x: 58, y: 76 },
+  'Skin & Body': [
+    [
+      { label: 'Barrier Renewal', detail: 'Cellular hydration', x: 52, y: 26 },
+      { label: 'Tone Clarity', detail: 'Pigment balance', x: 36, y: 50, side: 'left' },
+      { label: 'Luminous Finish', detail: 'Even radiance', x: 58, y: 76 },
+    ],
+    [
+      { label: 'Targeted Precision', detail: 'Calibrated protocol', x: 48, y: 26 },
+      { label: 'Natural Balance', detail: 'Proportional harmony', x: 64, y: 50 },
+      { label: 'Gentle Recovery', detail: 'Minimal downtime', x: 40, y: 74, side: 'left' },
+    ],
   ],
-  [
-    { label: 'Targeted Energy', detail: 'Precision optics', x: 48, y: 26 },
-    { label: 'Cooling Comfort', detail: 'Gentle calibration', x: 64, y: 50 },
-    { label: 'Minimal Downtime', detail: 'Rapid recovery', x: 40, y: 74, side: 'left' },
-  ],
-  [
-    { label: 'Follicle Vitality', detail: 'Root stimulation', x: 50, y: 24 },
-    { label: 'Scalp Micro-Care', detail: 'Density support', x: 36, y: 52, side: 'left' },
-    { label: 'Natural Growth', detail: 'Progressive results', x: 60, y: 76 },
-  ],
-  [
-    { label: 'Collagen Support', detail: 'Structural lift', x: 50, y: 28 },
-    { label: 'Soft Contours', detail: 'Natural expression', x: 64, y: 52 },
-    { label: 'Timeless Poise', detail: 'Balanced firmness', x: 38, y: 74, side: 'left' },
-  ],
-];
+};
+
+function highlightsFor(item: GalleryItem, idx: number) {
+  const pool = HIGHLIGHTS_BY_CATEGORY[item.category];
+  return pool[idx % pool.length];
+}
 
 const useNarrow = () => {
   const [n, setN] = useState(false);
@@ -151,7 +160,7 @@ export function GalleryPage() {
 
   const activeItem = GALLERY_ITEMS[cur];
   const activeTone = TONES[cur % TONES.length];
-  const activeHighlights = HIGHLIGHTS[cur % HIGHLIGHTS.length];
+  const activeHighlights = highlightsFor(activeItem, cur);
   const viewerItem: GalleryItem | null = viewerIndex !== null ? GALLERY_ITEMS[viewerIndex] : null;
 
   return (
@@ -207,7 +216,7 @@ export function GalleryPage() {
             const p = at(narrow ? NARROW : WIDE, slot);
             const front = slot === 0;
             const behind = slot > 0 && slot < 4;
-            const spots = HIGHLIGHTS[i % HIGHLIGHTS.length];
+            const spots = highlightsFor(item, i);
 
             return (
               <figure
@@ -255,6 +264,7 @@ export function GalleryPage() {
                     />
                   </div>
                   {front &&
+                    !item.beforeImage &&
                     spots.map((spot, k) => (
                       <button
                         key={spot.label}
