@@ -44,12 +44,12 @@ interface StandardMedia {
 const STANDARDS_MEDIA: StandardMedia[] = [
   { afterImage: '/images/proof/4x3/clinic-interior-after.jpg', aspectRatio: 4 / 3 },
   {
-    afterImage: PROOF_CASES.hair06.afterImage,
-    beforeImage: PROOF_CASES.hair06.beforeImage,
-    revealMode: PROOF_CASES.hair06.revealMode,
-    beforeLabel: PROOF_CASES.hair06.beforeLabel,
-    afterLabel: PROOF_CASES.hair06.afterLabel,
-    aspectRatio: PROOF_CASES.hair06.aspectRatio,
+    afterImage: PROOF_CASES.hair02.afterImage,
+    beforeImage: PROOF_CASES.hair02.beforeImage,
+    revealMode: PROOF_CASES.hair02.revealMode,
+    beforeLabel: PROOF_CASES.hair02.beforeLabel,
+    afterLabel: PROOF_CASES.hair02.afterLabel,
+    aspectRatio: PROOF_CASES.hair02.aspectRatio,
   },
   {
     afterImage: PROOF_CASES.skin01.afterImage,
@@ -473,7 +473,7 @@ export function AboutPage() {
             <div data-b="reveal" data-label="Standards Deck">
               <CardDeck
                 label="Why choose Seira Wellness"
-                height={470}
+                height={530}
                 items={WHY_CHOOSE_ITEMS.map((item, idx) => ({
                   id: item.number,
                   number: item.number,
@@ -484,12 +484,20 @@ export function AboutPage() {
                 getLabel={(item) => `${item.number} ${item.title}`}
                 renderCard={(item) => (
                   <div className="flex h-full flex-col overflow-hidden bg-white">
-                    <div className="h-60 shrink-0 overflow-hidden bg-[#181512]">
+                    <div
+                      style={{ aspectRatio: String(item.media.aspectRatio ?? 1) }}
+                      className="w-full shrink-0 overflow-hidden bg-[#181512]"
+                    >
                       <ProofReveal
+                        beforeSrc={item.media.beforeImage}
                         afterSrc={item.media.afterImage}
                         alt={item.title}
+                        mode={item.media.revealMode ?? 'fade'}
+                        beforeLabel={item.media.beforeLabel}
+                        afterLabel={item.media.afterLabel}
                         aspectRatio={item.media.aspectRatio}
-                        interactive={false}
+                        objectPosition="50% 6%"
+                        interactive
                         autoPlay={false}
                         compact
                       />
@@ -541,7 +549,7 @@ export function AboutPage() {
               </p>
             </div>
 
-            <div data-b="reveal" data-label="Standards Showcase" className="flex h-[520px] w-full gap-3 lg:h-[430px]">
+            <div data-b="reveal" data-label="Standards Showcase" className="flex min-h-[430px] w-full gap-3 lg:h-[430px]">
               {WHY_CHOOSE_ITEMS.map((item, idx) => {
                 const active = idx === activeStandardIdx;
                 const media = STANDARDS_MEDIA[idx % STANDARDS_MEDIA.length];
@@ -583,7 +591,7 @@ export function AboutPage() {
                       <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5 lg:flex-row lg:items-center">
                         <div
                           style={{ aspectRatio: String(media.aspectRatio ?? 1) }}
-                          className="w-full overflow-hidden rounded-2xl border border-[#B8862D]/25 bg-[#181512] lg:w-[390px] lg:flex-none"
+                          className="mx-auto w-full max-w-[340px] shrink-0 overflow-hidden rounded-2xl border border-[#B8862D]/25 bg-[#181512] lg:mx-0 lg:w-[380px] lg:max-w-none"
                         >
                           <ProofReveal
                             key={`std-${item.number}`}
@@ -594,6 +602,7 @@ export function AboutPage() {
                             beforeLabel={media.beforeLabel}
                             afterLabel={media.afterLabel}
                             aspectRatio={media.aspectRatio}
+                            objectPosition="50% 6%"
                             interactive
                             autoPlay
                             compact

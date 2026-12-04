@@ -206,6 +206,13 @@
   pointer-events: none;
 }
 
+.rw-frame span {
+  left: 50% !important;
+  right: auto !important;
+  top: 14px !important;
+  transform: translateX(-50%);
+}
+
 /* Interactive marker dots on the front frame */
 .rw-spot {
   position: absolute;

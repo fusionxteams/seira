@@ -114,12 +114,12 @@ export const PROOF_CASES: Record<string, ProofCase> = {
   },
   hair06: {
     id: 'hair-06',
-    title: 'Crown & Frontal Reconstruction (5,500 Grafts)',
+    title: 'Frontal & Temporal FUE (4,500 Grafts)',
     beforeImage: '/images/proof/1x1/hair/06-hair-restoration-3000-grafts-before.jpg',
     afterImage: '/images/proof/1x1/hair/06-hair-restoration-3000-grafts-after.jpg',
     revealMode: 'fade',
     beforeLabel: 'Before',
-    afterLabel: 'After · 5,500 Grafts',
+    afterLabel: 'After · 4,500 Grafts',
     aspectRatio: 1,
   },
   hair07: {
@@ -502,15 +502,15 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-8',
-    title: 'Crown & Frontal Reconstruction (5,500 Grafts)',
+    title: 'Frontal & Temporal FUE (4,500 Grafts)',
     category: 'Hair Results',
     image: '/images/proof/4x5/hair/06-hair-restoration-3000-grafts-after.jpg',
     beforeImage: '/images/proof/4x5/hair/06-hair-restoration-3000-grafts-before.jpg',
     revealMode: 'fade',
     beforeLabel: 'Before',
-    afterLabel: 'After · 5,500 Grafts',
+    afterLabel: 'After · 4,500 Grafts',
     aspectRatio: 0.8,
-    caption: 'Natural frontal whorl and thick crown growth tailored to facial framing.',
+    caption: 'Sharp natural hairline restoration closing deep temporal recession.',
   },
   {
     id: 'g-9',

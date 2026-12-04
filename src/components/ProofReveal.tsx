@@ -36,7 +36,7 @@ export function ProofReveal({
   beforeLabel = 'Before',
   afterLabel = 'After',
   aspectRatio,
-  objectPosition = '50% 12%',
+  objectPosition = '50% 6%',
   interactive = true,
   autoPlay = true,
   compact = false,
@@ -316,6 +316,7 @@ export function ProofReveal({
           {interactive && !compact && (
             <div
               className="absolute bottom-2.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-white/20 bg-[#181512]/84 p-1 backdrop-blur-md"
+              onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => e.stopPropagation()}
             >
               <button
