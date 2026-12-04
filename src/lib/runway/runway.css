@@ -508,8 +508,8 @@
 
 @media (max-width: 820px) {
   .rw {
-    --fh: min(30svh, 54vw);
-    --fx: 42%;
+    --fh: min(29svh, 50vw);
+    --fx: 46%;
     --fy: 48svh;
     min-height: 740px;
   }
