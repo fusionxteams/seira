@@ -24,11 +24,12 @@ gsap.registerPlugin(ScrollTrigger);
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const FILMSTRIP_IMAGES = [
-  { src: '/images/clinic-interior.jpeg', alt: 'Seira Wellness reception' },
-  { src: PROOF_CASES.hair04.afterImage, alt: PROOF_CASES.hair04.title },
-  { src: PROOF_CASES.skin01.afterImage, alt: PROOF_CASES.skin01.title },
-  { src: PROOF_CASES.skin04.afterImage, alt: PROOF_CASES.skin04.title },
-  { src: PROOF_CASES.skin05.afterImage, alt: PROOF_CASES.skin05.title },
+  { src: '/images/proof/16x10/clinic-interior-after.jpg', alt: 'Seira Wellness reception' },
+  { src: '/images/proof/16x10/07-qswitch-laser-resurfacing-after.jpg', alt: 'Q-Switch laser skin suite' },
+  { src: '/images/proof/16x10/02-semi-permanent-brow-artistry-after.jpg', alt: 'Precision brow architecture' },
+  { src: '/images/proof/16x10/05-pigmentation-laser-clearance-after.jpg', alt: 'Laser pigmentation clearance' },
+  { src: '/images/proof/16x10/08-body-contouring-80kg-to-63kg-after.jpg', alt: 'Body contouring results' },
+  { src: '/images/proof/16x10/03-lip-contour-rejuvenation-after.jpg', alt: 'Lip contour rejuvenation' },
 ];
 
 interface StandardMedia {
@@ -41,14 +42,14 @@ interface StandardMedia {
 }
 
 const STANDARDS_MEDIA: StandardMedia[] = [
-  { afterImage: '/images/clinic-interior.jpeg', aspectRatio: 1 },
+  { afterImage: '/images/proof/4x3/clinic-interior-after.jpg', aspectRatio: 4 / 3 },
   {
-    afterImage: PROOF_CASES.hair09.afterImage,
-    beforeImage: PROOF_CASES.hair09.beforeImage,
-    revealMode: PROOF_CASES.hair09.revealMode,
-    beforeLabel: PROOF_CASES.hair09.beforeLabel,
-    afterLabel: PROOF_CASES.hair09.afterLabel,
-    aspectRatio: PROOF_CASES.hair09.aspectRatio,
+    afterImage: PROOF_CASES.hair06.afterImage,
+    beforeImage: PROOF_CASES.hair06.beforeImage,
+    revealMode: PROOF_CASES.hair06.revealMode,
+    beforeLabel: PROOF_CASES.hair06.beforeLabel,
+    afterLabel: PROOF_CASES.hair06.afterLabel,
+    aspectRatio: PROOF_CASES.hair06.aspectRatio,
   },
   {
     afterImage: PROOF_CASES.skin01.afterImage,
@@ -245,12 +246,12 @@ export function AboutPage() {
               {FILMSTRIP_IMAGES.map((img) => (
                 <div
                   key={img.src}
-                  className="w-[68vw] shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-64 md:w-[320px]"
+                  className="w-[78vw] shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-80 md:w-[400px]"
                 >
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="aspect-square w-full cursor-zoom-in object-cover object-[50%_20%] transition-transform duration-500 hover:scale-[1.04]"
+                    className="aspect-[16/10] w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.04]"
                   />
                 </div>
               ))}
@@ -350,7 +351,7 @@ export function AboutPage() {
             data-label="Philosophy Panel"
             className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6 md:grid-cols-12 md:p-8"
           >
-            <div className="relative mx-auto w-full max-w-[380px] overflow-hidden rounded-2xl md:col-span-5">
+            <div className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-2xl md:col-span-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={storyTab}
@@ -358,37 +359,37 @@ export function AboutPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="aspect-square w-full overflow-hidden rounded-2xl bg-[#181512]"
+                  className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#181512]"
                 >
                   {storyTab === 'story' ? (
                     <ProofReveal
-                      afterSrc="/images/clinic-interior.jpeg"
+                      afterSrc="/images/proof/4x3/clinic-interior-after.jpg"
                       alt="Seira Wellness Clinic interior"
-                      aspectRatio={1}
+                      aspectRatio={4 / 3}
                       compact
                     />
                   ) : storyTab === 'mission' ? (
                     <ProofReveal
-                      beforeSrc={PROOF_CASES.skin07.beforeImage}
-                      afterSrc={PROOF_CASES.skin07.afterImage}
-                      alt="Verified skin radiance outcome"
-                      mode={PROOF_CASES.skin07.revealMode}
-                      beforeLabel={PROOF_CASES.skin07.beforeLabel}
-                      afterLabel={PROOF_CASES.skin07.afterLabel}
-                      aspectRatio={PROOF_CASES.skin07.aspectRatio}
+                      beforeSrc={PROOF_CASES.skin05.beforeImage}
+                      afterSrc={PROOF_CASES.skin05.afterImage}
+                      alt="Verified skin clarity outcome"
+                      mode={PROOF_CASES.skin05.revealMode}
+                      beforeLabel={PROOF_CASES.skin05.beforeLabel}
+                      afterLabel={PROOF_CASES.skin05.afterLabel}
+                      aspectRatio={PROOF_CASES.skin05.aspectRatio}
                       interactive
                       autoPlay
                       compact
                     />
                   ) : (
                     <ProofReveal
-                      beforeSrc={PROOF_CASES.hair04.beforeImage}
-                      afterSrc={PROOF_CASES.hair04.afterImage}
-                      alt="Verified hair restoration outcome"
-                      mode={PROOF_CASES.hair04.revealMode}
-                      beforeLabel={PROOF_CASES.hair04.beforeLabel}
-                      afterLabel={PROOF_CASES.hair04.afterLabel}
-                      aspectRatio={PROOF_CASES.hair04.aspectRatio}
+                      beforeSrc={PROOF_CASES.skin08.beforeImage}
+                      afterSrc={PROOF_CASES.skin08.afterImage}
+                      alt="Verified body contour transformation"
+                      mode={PROOF_CASES.skin08.revealMode}
+                      beforeLabel={PROOF_CASES.skin08.beforeLabel}
+                      afterLabel={PROOF_CASES.skin08.afterLabel}
+                      aspectRatio={PROOF_CASES.skin08.aspectRatio}
                       interactive
                       autoPlay
                       compact
@@ -483,7 +484,7 @@ export function AboutPage() {
                 getLabel={(item) => `${item.number} ${item.title}`}
                 renderCard={(item) => (
                   <div className="flex h-full flex-col overflow-hidden bg-white">
-                    <div className="h-64 shrink-0 overflow-hidden bg-[#181512]">
+                    <div className="h-60 shrink-0 overflow-hidden bg-[#181512]">
                       <ProofReveal
                         afterSrc={item.media.afterImage}
                         alt={item.title}
@@ -579,8 +580,11 @@ export function AboutPage() {
                     )}
 
                     {active && (
-                      <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5 lg:flex-row lg:items-stretch">
-                        <div className="min-h-0 flex-1 overflow-hidden rounded-2xl border border-[#B8862D]/25 bg-[#181512] lg:aspect-square lg:h-full lg:flex-none">
+                      <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5 lg:flex-row lg:items-center">
+                        <div
+                          style={{ aspectRatio: String(media.aspectRatio ?? 1) }}
+                          className="w-full overflow-hidden rounded-2xl border border-[#B8862D]/25 bg-[#181512] lg:w-[390px] lg:flex-none"
+                        >
                           <ProofReveal
                             key={`std-${item.number}`}
                             beforeSrc={media.beforeImage}

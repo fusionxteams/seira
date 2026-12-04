@@ -323,9 +323,12 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               }}
             >
               <div className="mg-spec" aria-hidden="true" />
-              <div className="mg-preview-media">
+              <div
+                className="mg-preview-media"
+                style={{ aspectRatio: String(previewService.aspectRatio ?? 1) }}
+              >
                 <ProofReveal
-                  afterSrc={previewService.image}
+                  afterSrc={previewService.previewImage ?? previewService.image}
                   alt={previewService.title}
                   aspectRatio={previewService.aspectRatio}
                   compact
@@ -411,7 +414,13 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
             <div className="mg-spot-grid">
               <div>
-                <div className="mg-spot-visual">
+                <div
+                  className="mg-spot-visual"
+                  style={{
+                    aspectRatio: String(activeProof.aspectRatio ?? 1),
+                    maxWidth: (activeProof.aspectRatio ?? 1) > 1.15 ? '540px' : '460px',
+                  }}
+                >
                   <ProofReveal
                     key={activeProof.id}
                     beforeSrc={activeProof.beforeImage}

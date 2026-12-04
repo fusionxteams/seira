@@ -50,14 +50,63 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:auto-rows-[320px] sm:grid-cols-2 md:auto-rows-[330px] md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:auto-rows-[300px] sm:grid-cols-2 md:auto-rows-[320px] md:grid-cols-4">
           {cards.map((service) => {
             const isHovered = hovered === service.id;
             const colSpan = service.big
               ? 'sm:col-span-2 sm:row-span-2'
               : service.wide
-              ? 'sm:col-span-2 sm:flex-row'
+              ? 'sm:col-span-2'
               : 'col-span-1';
+
+            if (service.wide) {
+              return (
+                <motion.button
+                  key={service.id}
+                  type="button"
+                  onClick={() => onOpenBooking(service.title)}
+                  onHoverStart={() => setHovered(service.id)}
+                  onHoverEnd={() => setHovered(null)}
+                  className={`group relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] sm:aspect-auto sm:h-full md:rounded-3xl ${colSpan}`}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <motion.div
+                    className="h-full w-full"
+                    animate={{ scale: isHovered ? 1.04 : 1 }}
+                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <ProofReveal
+                      afterSrc={service.wideImage ?? service.image}
+                      alt={service.title}
+                      aspectRatio={16 / 9}
+                      objectPosition="50% 8%"
+                      compact
+                    />
+                  </motion.div>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181512]/90 via-[#181512]/25 to-transparent" />
+                  <span className="absolute left-3 top-3 z-20 rounded-full bg-[#181512]/80 px-2.5 py-0.5 text-[11px] font-medium tracking-wider text-white backdrop-blur-sm md:left-4 md:top-4">
+                    {service.number}
+                  </span>
+                  <motion.span
+                    className="absolute right-3 top-3 z-20 rounded-full bg-[var(--color-gold)] px-3 py-1 text-[11px] font-semibold text-[#181512] shadow md:right-4 md:top-4"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -6 }}
+                    transition={{ duration: 0.22 }}
+                  >
+                    Book →
+                  </motion.span>
+                  <div className="absolute bottom-0 left-0 right-0 z-10 p-4 md:p-5">
+                    <h3 className="text-base font-medium leading-tight text-white md:text-lg">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-1 max-w-lg text-xs text-white/75">
+                      {service.summary}
+                    </p>
+                  </div>
+                </motion.button>
+              );
+            }
+
             return (
               <motion.button
                 key={service.id}
@@ -68,13 +117,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                 className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-3xl ${colSpan}`}
                 whileTap={{ scale: 0.98 }}
               >
-                <div
-                  className={`relative overflow-hidden bg-[#181512] ${
-                    service.wide
-                      ? 'aspect-square w-full sm:aspect-auto sm:h-full sm:w-[280px] sm:flex-none md:w-[330px]'
-                      : 'aspect-square w-full sm:aspect-auto sm:flex-1'
-                  }`}
-                >
+                <div className="relative aspect-square w-full overflow-hidden bg-[#181512] sm:aspect-auto sm:flex-1">
                   <motion.div
                     className="h-full w-full"
                     animate={{ scale: isHovered ? 1.04 : 1 }}
@@ -83,7 +126,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                     <ProofReveal
                       afterSrc={service.image}
                       alt={service.title}
-                      aspectRatio={service.aspectRatio}
+                      aspectRatio={1}
                       compact
                     />
                   </motion.div>
@@ -100,25 +143,15 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   </motion.span>
                 </div>
 
-                <div
-                  className={`bg-[#181512] ${
-                    service.wide
-                      ? 'flex flex-col justify-center border-t border-[#D4A64A]/25 px-4 py-3 sm:flex-1 sm:border-l sm:border-t-0 sm:px-6 sm:py-5'
-                      : 'border-t border-[#D4A64A]/25 px-4 py-3 md:px-5 md:py-3.5'
-                  }`}
-                >
+                <div className="border-t border-[#D4A64A]/25 bg-[#181512] px-4 py-3 md:px-5 md:py-3.5">
                   <h3
                     className={`font-medium leading-tight text-white ${
-                      service.big ? 'text-lg md:text-xl' : service.wide ? 'text-base md:text-lg' : 'text-sm md:text-base'
+                      service.big ? 'text-lg md:text-xl' : 'text-sm md:text-base'
                     }`}
                   >
                     {service.title}
                   </h3>
-                  <p
-                    className={`mt-1.5 text-xs text-white/70 ${
-                      service.wide ? 'line-clamp-1 sm:line-clamp-3 sm:leading-relaxed' : 'line-clamp-1'
-                    }`}
-                  >
+                  <p className="mt-1.5 line-clamp-1 text-xs text-white/70">
                     {service.summary}
                   </p>
                 </div>

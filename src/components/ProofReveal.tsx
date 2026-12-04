@@ -87,7 +87,7 @@ export function ProofReveal({
   const effectiveRatio = naturalRatio;
   // Wide macros (>1.85) or full-body vertical portraits (<0.86) render inside a
   // proportional inner stage so anatomy is never cropped edge-out.
-  const isUnusualRatio = Boolean(effectiveRatio && (effectiveRatio > 1.85 || effectiveRatio < 0.86));
+  const isUnusualRatio = Boolean(effectiveRatio && (effectiveRatio > 1.85 || effectiveRatio < 0.72));
 
   // Subtle initial sweep for slider mode so visitors see the wipe motion once
   useEffect(() => {

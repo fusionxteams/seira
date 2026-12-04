@@ -408,10 +408,10 @@ export function GalleryPage() {
           </button>
 
           <div
-            className="relative max-h-[90vh] w-[min(90vw,540px)] overflow-hidden rounded-2xl border border-white/15 bg-[#181512] shadow-2xl"
+            className="relative max-h-[90vh] w-[min(88vw,440px)] overflow-hidden rounded-2xl border border-white/15 bg-[#181512] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="aspect-square w-full bg-[#181512]">
+            <div className="aspect-[4/5] w-full bg-[#181512]">
               <ProofReveal
                 key={viewerItem.id}
                 beforeSrc={viewerItem.beforeImage}

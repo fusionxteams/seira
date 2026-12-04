@@ -101,7 +101,7 @@
   cursor: pointer;
   text-align: left;
   width: 100%;
-  max-width: 390px;
+  max-width: 420px;
   margin-inline: auto;
   padding: 0;
   transform-style: preserve-3d;
@@ -116,7 +116,7 @@
 .mg-preview-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   background: #181512;
   overflow: hidden;
 }
@@ -372,9 +372,9 @@
 
 .mg-spot-visual {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   width: 100%;
-  max-width: 480px;
+  max-width: 540px;
   margin-inline: auto;
   background: #181512;
   border-radius: 24px;

@@ -91,7 +91,12 @@ export function BlogsPage() {
                 className="group relative flex cursor-pointer flex-col gap-6 py-8 transition-opacity duration-300 group-hover/journal:opacity-30 hover:!opacity-100 md:flex-row md:items-center md:justify-between md:py-11"
               >
                 {/* Mobile cover image */}
-                <div className="mx-auto aspect-square w-full max-w-[340px] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] md:hidden">
+                <div
+                  style={{ aspectRatio: String(article.aspectRatio ?? 16 / 9) }}
+                  className={`mx-auto w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] md:hidden ${
+                    (article.aspectRatio ?? 16 / 9) > 1.2 ? 'max-w-full' : 'max-w-[340px]'
+                  }`}
+                >
                   <ProofReveal
                     afterSrc={article.image}
                     alt={article.title}
@@ -139,7 +144,9 @@ export function BlogsPage() {
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         exit={{ opacity: 0, scale: 0.94, x: 16 }}
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className="hidden h-48 w-48 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] shadow-[0_20px_50px_rgba(24,21,18,0.12)] lg:block"
+                        className={`hidden overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] shadow-[0_20px_50px_rgba(24,21,18,0.12)] lg:block ${
+                          (article.aspectRatio ?? 16 / 9) > 1.2 ? 'h-36 w-64' : 'h-48 w-48'
+                        }`}
                       >
                         <ProofReveal
                           afterSrc={article.image}
@@ -221,7 +228,12 @@ export function BlogsPage() {
                   Published {drawerArticle.date}
                 </p>
 
-                <div className="mx-auto mt-6 aspect-square w-full max-w-[440px] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512]">
+                <div
+                  style={{ aspectRatio: String(drawerArticle.aspectRatio ?? 16 / 9) }}
+                  className={`mx-auto mt-6 w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] ${
+                    (drawerArticle.aspectRatio ?? 16 / 9) > 1.2 ? '' : 'max-w-[420px]'
+                  }`}
+                >
                   <ProofReveal
                     key={drawerArticle.id}
                     beforeSrc={drawerArticle.beforeImage}
