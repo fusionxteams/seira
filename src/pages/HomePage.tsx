@@ -27,7 +27,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
   const cards = SERVICES.map((s, i) => ({
     ...s,
     big: i === 0,
-    wide: i === 3 || i === 5,
+    wide: i === 5 || i === 6,
   }));
 
   return (
@@ -50,13 +50,13 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
           </Link>
         </div>
 
-        <div className="grid auto-rows-[250px] grid-cols-1 gap-4 sm:grid-cols-2 md:auto-rows-[280px] md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:auto-rows-[320px] sm:grid-cols-2 md:auto-rows-[330px] md:grid-cols-4">
           {cards.map((service) => {
             const isHovered = hovered === service.id;
             const colSpan = service.big
               ? 'sm:col-span-2 sm:row-span-2'
               : service.wide
-              ? 'sm:col-span-2'
+              ? 'sm:col-span-2 sm:flex-row'
               : 'col-span-1';
             return (
               <motion.button
@@ -65,10 +65,16 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                 onClick={() => onOpenBooking(service.title)}
                 onHoverStart={() => setHovered(service.id)}
                 onHoverEnd={() => setHovered(null)}
-                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#F7F3EA] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-3xl ${colSpan}`}
+                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-3xl ${colSpan}`}
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="relative flex-1 w-full overflow-hidden bg-[#181512]">
+                <div
+                  className={`relative overflow-hidden bg-[#181512] ${
+                    service.wide
+                      ? 'aspect-square w-full sm:aspect-auto sm:h-full sm:w-[280px] sm:flex-none md:w-[330px]'
+                      : 'aspect-square w-full sm:aspect-auto sm:flex-1'
+                  }`}
+                >
                   <motion.div
                     className="h-full w-full"
                     animate={{ scale: isHovered ? 1.04 : 1 }}
@@ -94,15 +100,25 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   </motion.span>
                 </div>
 
-                <div className="border-t border-[#D4A64A]/25 bg-[#181512] px-4 py-3 md:px-5 md:py-3.5">
+                <div
+                  className={`bg-[#181512] ${
+                    service.wide
+                      ? 'flex flex-col justify-center border-t border-[#D4A64A]/25 px-4 py-3 sm:flex-1 sm:border-l sm:border-t-0 sm:px-6 sm:py-5'
+                      : 'border-t border-[#D4A64A]/25 px-4 py-3 md:px-5 md:py-3.5'
+                  }`}
+                >
                   <h3
                     className={`font-medium leading-tight text-white ${
-                      service.big ? 'text-lg md:text-xl' : 'text-sm md:text-base'
+                      service.big ? 'text-lg md:text-xl' : service.wide ? 'text-base md:text-lg' : 'text-sm md:text-base'
                     }`}
                   >
                     {service.title}
                   </h3>
-                  <p className="mt-1 line-clamp-1 text-xs text-white/70">
+                  <p
+                    className={`mt-1.5 text-xs text-white/70 ${
+                      service.wide ? 'line-clamp-1 sm:line-clamp-3 sm:leading-relaxed' : 'line-clamp-1'
+                    }`}
+                  >
                     {service.summary}
                   </p>
                 </div>

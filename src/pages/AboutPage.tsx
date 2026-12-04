@@ -41,7 +41,7 @@ interface StandardMedia {
 }
 
 const STANDARDS_MEDIA: StandardMedia[] = [
-  { afterImage: '/images/clinic-interior.jpeg', aspectRatio: 1.5 },
+  { afterImage: '/images/clinic-interior.jpeg', aspectRatio: 1 },
   {
     afterImage: PROOF_CASES.hair09.afterImage,
     beforeImage: PROOF_CASES.hair09.beforeImage,
@@ -245,12 +245,12 @@ export function AboutPage() {
               {FILMSTRIP_IMAGES.map((img) => (
                 <div
                   key={img.src}
-                  className="w-[74vw] shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-72 md:w-[400px]"
+                  className="w-[68vw] shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-64 md:w-[320px]"
                 >
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="aspect-[4/3] w-full cursor-zoom-in object-cover object-[50%_22%] transition-transform duration-500 hover:scale-[1.04] md:aspect-[16/10]"
+                    className="aspect-square w-full cursor-zoom-in object-cover object-[50%_20%] transition-transform duration-500 hover:scale-[1.04]"
                   />
                 </div>
               ))}
@@ -350,7 +350,7 @@ export function AboutPage() {
             data-label="Philosophy Panel"
             className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6 md:grid-cols-12 md:p-8"
           >
-            <div className="relative overflow-hidden rounded-2xl md:col-span-5">
+            <div className="relative mx-auto w-full max-w-[380px] overflow-hidden rounded-2xl md:col-span-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={storyTab}
@@ -358,13 +358,13 @@ export function AboutPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#181512]"
+                  className="aspect-square w-full overflow-hidden rounded-2xl bg-[#181512]"
                 >
                   {storyTab === 'story' ? (
                     <ProofReveal
                       afterSrc="/images/clinic-interior.jpeg"
                       alt="Seira Wellness Clinic interior"
-                      aspectRatio={1.5}
+                      aspectRatio={1}
                       compact
                     />
                   ) : storyTab === 'mission' ? (
@@ -472,7 +472,7 @@ export function AboutPage() {
             <div data-b="reveal" data-label="Standards Deck">
               <CardDeck
                 label="Why choose Seira Wellness"
-                height={420}
+                height={470}
                 items={WHY_CHOOSE_ITEMS.map((item, idx) => ({
                   id: item.number,
                   number: item.number,
@@ -483,7 +483,7 @@ export function AboutPage() {
                 getLabel={(item) => `${item.number} ${item.title}`}
                 renderCard={(item) => (
                   <div className="flex h-full flex-col overflow-hidden bg-white">
-                    <div className="h-48 shrink-0 overflow-hidden bg-[#181512]">
+                    <div className="h-64 shrink-0 overflow-hidden bg-[#181512]">
                       <ProofReveal
                         afterSrc={item.media.afterImage}
                         alt={item.title}
@@ -540,7 +540,7 @@ export function AboutPage() {
               </p>
             </div>
 
-            <div data-b="reveal" data-label="Standards Showcase" className="flex h-[500px] w-full gap-3">
+            <div data-b="reveal" data-label="Standards Showcase" className="flex h-[520px] w-full gap-3 lg:h-[430px]">
               {WHY_CHOOSE_ITEMS.map((item, idx) => {
                 const active = idx === activeStandardIdx;
                 const media = STANDARDS_MEDIA[idx % STANDARDS_MEDIA.length];
@@ -560,8 +560,8 @@ export function AboutPage() {
                     aria-expanded={active}
                     className={`group relative cursor-pointer overflow-hidden rounded-3xl border text-left transition-[flex-grow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${
                       active
-                        ? 'flex-[5] border-[var(--color-gold)] bg-[#FAF7F2] shadow-[0_20px_60px_rgba(24,21,18,0.08)]'
-                        : 'flex-[0.6] border-[var(--color-border)] bg-[var(--color-cream)]/75 hover:border-[var(--color-gold)]/60 hover:bg-[var(--color-cream)]'
+                        ? 'flex-[6.2] border-[var(--color-gold)] bg-[#FAF7F2] shadow-[0_20px_60px_rgba(24,21,18,0.08)]'
+                        : 'flex-[0.52] border-[var(--color-border)] bg-[var(--color-cream)]/75 hover:border-[var(--color-gold)]/60 hover:bg-[var(--color-cream)]'
                     }`}
                   >
                     {!active && (
@@ -579,8 +579,8 @@ export function AboutPage() {
                     )}
 
                     {active && (
-                      <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5">
-                        <div className="min-h-0 flex-1 overflow-hidden rounded-2xl border border-[#B8862D]/25 bg-[#181512]">
+                      <div className="relative z-10 flex h-full flex-col justify-between gap-4 p-5 lg:flex-row lg:items-stretch">
+                        <div className="min-h-0 flex-1 overflow-hidden rounded-2xl border border-[#B8862D]/25 bg-[#181512] lg:aspect-square lg:h-full lg:flex-none">
                           <ProofReveal
                             key={`std-${item.number}`}
                             beforeSrc={media.beforeImage}
@@ -595,14 +595,14 @@ export function AboutPage() {
                             compact
                           />
                         </div>
-                        <div className="shrink-0 rounded-2xl border border-[var(--color-border)] bg-white/95 p-5">
-                          <div className="flex items-baseline justify-between gap-4">
-                            <h3 className="text-2xl text-[var(--color-ink)]">{item.title}</h3>
-                            <span className="font-[var(--font-display)] text-xl text-[var(--color-gold)]">
+                        <div className="flex shrink-0 flex-col justify-center rounded-2xl border border-[var(--color-border)] bg-white/95 p-5 lg:flex-1 lg:p-6">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="text-xl leading-snug text-[var(--color-ink)] xl:text-2xl">{item.title}</h3>
+                            <span className="shrink-0 whitespace-nowrap font-[var(--font-display)] text-lg text-[var(--color-gold)]">
                               {item.number} / 06
                             </span>
                           </div>
-                          <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                          <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
                             {item.description}
                           </p>
                         </div>

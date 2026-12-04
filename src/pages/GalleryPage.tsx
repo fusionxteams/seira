@@ -25,10 +25,10 @@ const WIDE: Record<number, Stop> = {
 const NARROW: Record<number, Stop> = {
   [-1]: { x: -72, y: -18, s: 1.44, b: 12, o: 0 },
   0: { x: 0, y: 0, s: 1, b: 0, o: 1 },
-  1: { x: 32, y: 5, s: 0.7, b: 2.4, o: 0.88 },
-  2: { x: 52, y: 9, s: 0.48, b: 6, o: 0.62 },
-  3: { x: 65, y: 12, s: 0.34, b: 10, o: 0 },
-  4: { x: 72, y: 14, s: 0.26, b: 14, o: 0 },
+  1: { x: 26, y: -5, s: 0.68, b: 2.4, o: 0.82 },
+  2: { x: 44, y: -9, s: 0.46, b: 6, o: 0.52 },
+  3: { x: 56, y: -12, s: 0.34, b: 10, o: 0 },
+  4: { x: 64, y: -14, s: 0.26, b: 14, o: 0 },
 };
 
 function at(stops: Record<number, Stop>, v: number): Stop {
@@ -408,10 +408,10 @@ export function GalleryPage() {
           </button>
 
           <div
-            className="relative max-h-[90vh] w-[min(92vw,880px)] overflow-hidden rounded-2xl border border-white/15 bg-[#181512] shadow-2xl"
+            className="relative max-h-[90vh] w-[min(90vw,540px)] overflow-hidden rounded-2xl border border-white/15 bg-[#181512] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="aspect-[16/10] w-full bg-[#181512]">
+            <div className="aspect-square w-full bg-[#181512]">
               <ProofReveal
                 key={viewerItem.id}
                 beforeSrc={viewerItem.beforeImage}

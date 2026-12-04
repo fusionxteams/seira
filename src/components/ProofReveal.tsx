@@ -36,7 +36,7 @@ export function ProofReveal({
   beforeLabel = 'Before',
   afterLabel = 'After',
   aspectRatio,
-  objectPosition = '50% 34%',
+  objectPosition = '50% 12%',
   interactive = true,
   autoPlay = true,
   compact = false,

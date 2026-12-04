@@ -68,7 +68,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before',
     afterLabel: 'After · 2,000 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   hair02: {
     id: 'hair-02',
@@ -78,7 +78,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'slider',
     beforeLabel: 'Before',
     afterLabel: 'After · 5,500 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   hair03: {
     id: 'hair-03',
@@ -88,7 +88,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'slider',
     beforeLabel: 'Before',
     afterLabel: 'After · 4,500 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   hair04: {
     id: 'hair-04',
@@ -98,7 +98,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'slider',
     beforeLabel: 'Before · Marking',
     afterLabel: 'After · 4,000 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   hair05: {
     id: 'hair-05',
@@ -108,7 +108,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before',
     afterLabel: 'After · 5,000 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   hair06: {
     id: 'hair-06',
@@ -118,7 +118,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before · Session',
     afterLabel: 'After · 3,000 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   hair07: {
     id: 'hair-07',
@@ -128,7 +128,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before',
     afterLabel: 'After · 5,500 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   hair08: {
     id: 'hair-08',
@@ -138,7 +138,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before',
     afterLabel: 'After · 5,000 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   hair09: {
     id: 'hair-09',
@@ -148,7 +148,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before',
     afterLabel: 'After · 4,000 Grafts',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin01: {
     id: 'skin-01',
@@ -158,7 +158,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before · Breakouts',
     afterLabel: 'After · Clear Skin',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin02: {
     id: 'skin-02',
@@ -168,7 +168,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'slider',
     beforeLabel: 'Before · Sparse',
     afterLabel: 'After · Microbladed',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin03: {
     id: 'skin-03',
@@ -178,7 +178,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'slider',
     beforeLabel: 'Before',
     afterLabel: 'After · Hydrated',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin04: {
     id: 'skin-04',
@@ -188,7 +188,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before',
     afterLabel: 'After · Renewed',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin05: {
     id: 'skin-05',
@@ -198,7 +198,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before · Pigment',
     afterLabel: 'After · Cleared',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin06: {
     id: 'skin-06',
@@ -208,7 +208,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'slider',
     beforeLabel: 'Before',
     afterLabel: 'After · Sculpted',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin07: {
     id: 'skin-07',
@@ -218,7 +218,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before',
     afterLabel: 'After · Radiant',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin08: {
     id: 'skin-08',
@@ -228,7 +228,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'slider',
     beforeLabel: 'Before · 80 kg',
     afterLabel: 'After · 63 kg',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
   skin09: {
     id: 'skin-09',
@@ -238,7 +238,7 @@ export const PROOF_CASES: Record<string, ProofCase> = {
     revealMode: 'fade',
     beforeLabel: 'Before',
     afterLabel: 'After · Renewal',
-    aspectRatio: 16 / 10,
+    aspectRatio: 1,
   },
 };
 

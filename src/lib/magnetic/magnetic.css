@@ -101,6 +101,8 @@
   cursor: pointer;
   text-align: left;
   width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
   padding: 0;
   transform-style: preserve-3d;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -113,7 +115,8 @@
 
 .mg-preview-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1 / 1;
+  max-height: 360px;
   background: #181512;
   overflow: hidden;
 }
@@ -247,9 +250,9 @@
 }
 
 .mg-capsule-orb {
-  width: 68px;
-  height: 44px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   padding: 2px;
   background: linear-gradient(135deg, #c99018, #f4ede0);
   flex-shrink: 0;
@@ -259,9 +262,9 @@
 .mg-capsule-orb img {
   width: 100%;
   height: 100%;
-  border-radius: 8px;
+  border-radius: 10px;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 24%;
   display: block;
 }
 
@@ -369,7 +372,10 @@
 
 .mg-spot-visual {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
   background: #181512;
   border-radius: 24px;
   overflow: hidden;
