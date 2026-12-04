@@ -17,8 +17,6 @@ const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ];
 
-const SPRING = { type: 'spring', stiffness: 420, damping: 34, mass: 0.8 } as const;
-
 /**
  * 21st.dev Floating Glassmorphic Navbar with Morphing Pill Indicator (id: 45733)
  * Adapted to Seira Wellness router & palette.
@@ -30,6 +28,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   const { pathname } = useLocation();
   const reduceMotion = useReducedMotion() ?? false;
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const navRef = useRef<HTMLElement | null>(null);
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
   useEffect(() => {
@@ -46,9 +45,33 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   const highlighted = hovered ?? active;
 
   useLayoutEffect(() => {
-    const el = linkRefs.current[highlighted];
-    if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth });
-  }, [highlighted]);
+    const measure = () => {
+      const el = linkRefs.current[highlighted];
+      if (el) {
+        setPill({ left: el.offsetLeft, width: el.offsetWidth });
+      }
+    };
+    measure();
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro) {
+      if (navRef.current) ro.observe(navRef.current);
+      const activeEl = linkRefs.current[highlighted];
+      if (activeEl) ro.observe(activeEl);
+    }
+
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measure();
+    });
+
+    window.addEventListener('resize', measure);
+    return () => {
+      cancelled = true;
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [highlighted, active]);
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
@@ -77,14 +100,19 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             />
           </Link>
 
-          <nav className="relative hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav ref={navRef} className="relative hidden items-center gap-1 md:flex" aria-label="Primary">
             {pill && (
-              <motion.span
+              <span
                 aria-hidden="true"
-                initial={false}
-                animate={{ x: pill.left, width: pill.width }}
-                transition={reduceMotion ? { duration: 0 } : SPRING}
-                className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[var(--color-espresso)]"
+                style={{
+                  transform: `translate3d(${pill.left}px, 0, 0)`,
+                  width: `${pill.width}px`,
+                }}
+                className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[var(--color-espresso)] ${
+                  reduceMotion
+                    ? ''
+                    : 'transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                }`}
               />
             )}
             {NAV_LINKS.map((item) => {
@@ -102,7 +130,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                   onPointerLeave={() => setHovered(null)}
                   onFocus={() => setHovered(item.to)}
                   onBlur={() => setHovered(null)}
-                  className={`relative z-10 flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative z-10 inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium leading-none transition-colors duration-200 ${
                     isHighlighted
                       ? 'text-[var(--color-cream)]'
                       : 'text-[var(--color-ink)] hover:text-[var(--color-espresso)]'
@@ -112,7 +140,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="ml-1.5 h-1.5 w-1.5 rounded-full bg-[var(--color-gold-light)]"
+                      className="pointer-events-none absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[var(--color-gold-light)]"
                     />
                   )}
                 </Link>
