@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Calendar,
@@ -52,6 +52,7 @@ const SERVICE_CARD_META: Record<
 
 function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => void }) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const reduceMotion = useReducedMotion() ?? false;
   const [isDesktop, setIsDesktop] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches,
   );
@@ -94,7 +95,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
         </div>
 
         <div className="grid auto-rows-[132px] grid-cols-2 gap-2.5 sm:auto-rows-[138px] md:auto-rows-[146px] md:grid-cols-4 md:gap-3 lg:auto-rows-[154px]">
-          {cards.map((service) => {
+          {cards.map((service, idx) => {
             const isActive = activeId === service.id;
             const { Icon, tag } = service.meta;
             const colSpan = service.big
@@ -104,18 +105,35 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
               : 'col-span-1';
 
             return (
-              <article
+              <motion.article
                 key={service.id}
+                initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                transition={{
+                  duration: 0.5,
+                  delay: reduceMotion ? 0 : idx * 0.055,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 onMouseEnter={() => isDesktop && setActiveId(service.id)}
                 onMouseLeave={() => isDesktop && setActiveId(null)}
                 className={`group relative h-full w-full overflow-hidden rounded-xl border transition-colors duration-300 md:rounded-2xl ${colSpan} ${
                   service.big
-                    ? 'border-[#C99018]/35 bg-[#181512] text-[#FAF7F2] shadow-md'
+                    ? 'border-[#C99018]/35 bg-[#181512] text-[#FAF7F2] shadow-md hover:border-[#E5C158]/60 hover:shadow-xl'
                     : isActive
-                    ? 'border-[#C99018] bg-[#181512] text-[#FAF7F2] shadow-md'
-                    : 'border-[var(--color-border)] bg-white text-[var(--color-ink)] shadow-sm hover:border-[#C99018]/60 hover:shadow-md'
+                    ? 'border-[#C99018] bg-[#181512] text-[#FAF7F2] shadow-lg'
+                    : 'border-[var(--color-border)] bg-white text-[var(--color-ink)] shadow-sm hover:border-[#C99018]/65 hover:shadow-md'
                 }`}
               >
+                {/* Specular champagne-gold sheen sweep on hover */}
+                {!reduceMotion && (
+                  <motion.div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10 -translate-x-full bg-gradient-to-r from-transparent via-[#E5C158]/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                  />
+                )}
+
                 {/* Resting Icon Surface (clicks open details on mobile or open booking on desktop) */}
                 <button
                   type="button"
@@ -134,10 +152,9 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   {/* Subtle decorative watermark for depth without imagery */}
                   <Icon
                     aria-hidden="true"
-                    strokeWidth={1}
-                    className={`pointer-events-none absolute -bottom-3 -right-3 transition-transform duration-500 group-hover:scale-110 ${
+                    className={`pointer-events-none absolute -bottom-3 -right-3 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
                       service.big
-                        ? 'h-28 w-28 text-[#C99018]/[0.08] md:h-40 md:w-40'
+                        ? 'h-32 w-32 text-[#C99018]/[0.09] md:h-44 md:w-44'
                         : 'h-20 w-20 text-[var(--color-gold)]/[0.08] md:h-24 md:w-24'
                     }`}
                   />
@@ -155,15 +172,14 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                     </span>
 
                     <span
-                      className={`flex shrink-0 items-center justify-center rounded-xl border ${
+                      className={`flex shrink-0 items-center justify-center rounded-xl border shadow-xs transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
                         service.big
-                          ? 'h-10 w-10 border-[#C99018]/35 bg-[#C99018]/15 text-[#E5C158] md:h-12 md:w-12 md:rounded-2xl'
-                          : 'h-9 w-9 border-[#E7DCC8] bg-[#FAF5EB] text-[#B88214] md:h-10 md:w-10'
+                          ? 'h-11 w-11 border-[#C99018]/40 bg-gradient-to-br from-[#C99018]/25 to-[#C99018]/5 text-[#E5C158] md:h-14 md:w-14 md:rounded-2xl'
+                          : 'h-10 w-10 border-[#E5D5B5] bg-gradient-to-br from-[#FDF8EE] to-[#F5EBD6] text-[#B27B10] md:h-11 md:w-11'
                       }`}
                     >
                       <Icon
-                        className={service.big ? 'h-5 w-5 md:h-6 md:w-6' : 'h-[18px] w-[18px] md:h-5 md:w-5'}
-                        strokeWidth={1.65}
+                        className={service.big ? 'h-6 w-6 md:h-7 md:w-7' : 'h-5 w-5 md:h-6 md:w-6'}
                         aria-hidden="true"
                       />
                     </span>
@@ -294,7 +310,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </article>
+              </motion.article>
             );
           })}
         </div>
