@@ -1,22 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  Activity,
   ArrowRight,
   Calendar,
-  Droplets,
-  PenTool,
-  ScanFace,
   ShieldCheck,
   Sparkles,
-  Sprout,
   UserCheck,
   X,
-  Zap,
-  type LucideIcon,
 } from 'lucide-react';
 import { PendulumHero } from '@/components/PendulumHero';
+import {
+  AntiAgingIcon,
+  CosmeticSurgeryIcon,
+  HairTransplantIcon,
+  LaserTreatmentIcon,
+  ObesityContourIcon,
+  SemiPermanentMakeupIcon,
+  SkinTreatmentIcon,
+  type TreatmentIconProps,
+} from '@/components/TreatmentIcons';
 import { ABOUT_CONTENT, SERVICES } from '../data/siteData';
 
 interface HomePageProps {
@@ -33,15 +36,18 @@ const PENDULUM_QUESTIONS = [
   { text: 'Struggling with weight?', answer: 'Guided medical wellness.', link: '#services-bento' },
 ];
 
-/* ─── Bento Grid: Icon-Led Services Showcase with Hover Details ─── */
-const SERVICE_CARD_META: Record<string, { Icon: LucideIcon; tag: string }> = {
-  'skin-treatments': { Icon: Droplets, tag: 'Clinical Dermatology' },
-  'anti-aging-solutions': { Icon: Sparkles, tag: 'Collagen & Lift' },
-  'hair-treatments': { Icon: Sprout, tag: 'Follicle Regrowth' },
-  'cosmetic-surgery': { Icon: ScanFace, tag: 'Sculpted Harmony' },
-  'semi-permanent-makeup': { Icon: PenTool, tag: 'Microblading & Tint' },
-  'laser-treatments': { Icon: Zap, tag: 'Precision Laser' },
-  'obesity-treatment': { Icon: Activity, tag: 'Metabolic Wellness' },
+/* ─── Bento Grid: Bespoke Clinical Symbols & Hover Details ─── */
+const SERVICE_CARD_META: Record<
+  string,
+  { Icon: ComponentType<TreatmentIconProps>; tag: string }
+> = {
+  'skin-treatments': { Icon: SkinTreatmentIcon, tag: 'Clinical Dermatology' },
+  'anti-aging-solutions': { Icon: AntiAgingIcon, tag: 'Collagen & Lift' },
+  'hair-treatments': { Icon: HairTransplantIcon, tag: 'Hair Restoration · FUE' },
+  'cosmetic-surgery': { Icon: CosmeticSurgeryIcon, tag: 'Sculpted Harmony' },
+  'semi-permanent-makeup': { Icon: SemiPermanentMakeupIcon, tag: 'Microblading & Tint' },
+  'laser-treatments': { Icon: LaserTreatmentIcon, tag: 'Precision Laser' },
+  'obesity-treatment': { Icon: ObesityContourIcon, tag: 'Inch-Loss & Wellness' },
 };
 
 function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => void }) {
@@ -151,12 +157,12 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                     <span
                       className={`flex shrink-0 items-center justify-center rounded-xl border ${
                         service.big
-                          ? 'h-9 w-9 border-[#C99018]/35 bg-[#C99018]/15 text-[#E5C158] md:h-11 md:w-11 md:rounded-2xl'
-                          : 'h-8 w-8 border-[#E7DCC8] bg-[#FAF5EB] text-[#B88214] md:h-9 md:w-9'
+                          ? 'h-10 w-10 border-[#C99018]/35 bg-[#C99018]/15 text-[#E5C158] md:h-12 md:w-12 md:rounded-2xl'
+                          : 'h-9 w-9 border-[#E7DCC8] bg-[#FAF5EB] text-[#B88214] md:h-10 md:w-10'
                       }`}
                     >
                       <Icon
-                        className={service.big ? 'h-4 w-4 md:h-5 md:w-5' : 'h-4 w-4'}
+                        className={service.big ? 'h-5 w-5 md:h-6 md:w-6' : 'h-[18px] w-[18px] md:h-5 md:w-5'}
                         strokeWidth={1.65}
                         aria-hidden="true"
                       />
