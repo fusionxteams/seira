@@ -139,7 +139,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   </h3>
                   {(service.big || service.wide) && (
                     <p
-                      className={`mt-0.5 line-clamp-1 max-w-md text-[11px] text-white/75 ${
+                      className={`mt-0.5 max-w-md truncate text-[11px] text-white/75 ${
                         service.wide ? 'hidden md:block' : ''
                       }`}
                     >
