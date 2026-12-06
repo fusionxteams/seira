@@ -187,7 +187,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
           bg2: '#F5EFE6',
         }}
       >
-        <div className="pointer-events-auto absolute inset-x-0 bottom-7 z-20 flex flex-col items-center gap-3 px-4 text-center">
+        <div className="pointer-events-auto relative z-20 flex flex-col items-center gap-3 px-4 text-center">
           <p className="text-[10px] font-medium tracking-[0.22em] text-[#181512]/60 uppercase">
             Doctor-Guided · 5,000+ Patients · Villivakkam, Chennai
           </p>

@@ -2,7 +2,9 @@
 .pd {
   --pd-font: "Prata", Georgia, serif;
   position: relative; display: block; overflow: hidden; isolation: isolate;
-  height: clamp(440px, 68svh, 580px);
+  height: 100svh;
+  height: 100dvh;
+  min-height: 440px;
   background: var(--pd-bg, #FAF7F2); color: var(--pd-paper, #181512);
 }
 .pd-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -20,7 +22,7 @@
 .pd.pd-on .pd-cord,
 .pd.pd-on .pd-shadow { opacity: 1; transition: opacity 0.24s ease; }
 .pd-line { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center;
-  padding: 56px 5% 15vh;
+  padding: 84px 5% 18vh;
   font-family: var(--pd-font); font-weight: 400; line-height: .96; letter-spacing: var(--pd-track, -.03em);
   font-size: calc(clamp(56px, 9.8vw, 164px) * var(--pd-shrink, 1)); will-change: clip-path; }
 .pd-upper .pd-line { text-transform: uppercase; }
@@ -47,7 +49,7 @@
   padding: 0 20px clamp(24px, 5vh, 46px); text-align: center; }
 
 @media (max-width: 700px) {
-  .pd { height: clamp(410px, 60svh, 500px); }
-  .pd-line { font-size: calc(clamp(30px, 9vw, 56px) * var(--pd-shrink, 1)); padding-top: 64px; padding-bottom: 20vh; }
+  .pd { height: 100svh; height: 100dvh; min-height: 480px; }
+  .pd-line { font-size: calc(clamp(30px, 9vw, 56px) * var(--pd-shrink, 1)); padding-top: 88px; padding-bottom: 22vh; }
   .pd-line > span { max-width: 15ch; }
 }
