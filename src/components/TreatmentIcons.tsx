@@ -3,217 +3,314 @@ import type { SVGProps } from 'react';
 export type TreatmentIconProps = SVGProps<SVGSVGElement>;
 
 /**
- * Premium duotone clinical & aesthetic vector icons sourced from Iconify:
- * - Skin Treatments: icon-park-twotone:facial-mask
- * - Anti-Aging Solutions: solar:hourglass-bold-duotone
- * - Hair Treatments: healthicons:hair
- * - Cosmetic Surgery: solar:syringe-bold-duotone
- * - Semi-Permanent Makeup: icon-park-twotone:eyebrow
- * - Laser Treatments: kineticons:laser-duotone
- * - Obesity Treatment: solar:body-bold-duotone
+ * Full-color illustrated clinic & aesthetic SVGs sourced from
+ * Streamline Ultimate Color (`streamline-ultimate-color` via Iconify).
  */
 
-/** 01 · Skin Treatments (`icon-park-twotone:facial-mask`) */
-export function SkinTreatmentIcon({
-  strokeWidth: _strokeWidth,
-  ...props
-}: TreatmentIconProps) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" {...props}>
-      <path
-        fill="currentColor"
-        fillOpacity={0.22}
-        stroke="currentColor"
-        strokeWidth={3.4}
-        strokeLinejoin="round"
-        d="M10 15.114a3 3 0 0 1 1.991-2.825l11-3.929a3 3 0 0 1 2.018 0l11 3.929A3 3 0 0 1 38 15.114v16.49c0 .885-.39 1.725-1.092 2.264C34.468 35.742 28.434 40 24 40s-10.467-4.257-12.908-6.132A2.84 2.84 0 0 1 10 31.604z"
-      />
-      <path
-        stroke="currentColor"
-        strokeWidth={3.4}
-        strokeLinecap="round"
-        d="M10 28c-3.314 0-6-3.11-6-6.947S6.686 16 10 16m28 12c3.314 0 6-3.11 6-6.947S41.314 16 38 16"
-      />
-      <path
-        stroke="currentColor"
-        strokeWidth={3.4}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="m16 25l8-4l8 4m-13 6l5-2l5 2"
-      />
-    </svg>
-  );
-}
-
-/** 02 · Anti-Aging Solutions (`solar:hourglass-bold-duotone`) */
-export function AntiAgingIcon({
-  strokeWidth: _strokeWidth,
-  ...props
-}: TreatmentIconProps) {
+/** 01 · Skin Treatments (`streamline-ultimate-color:retouch-face`) */
+export function SkinTreatmentIcon(props: TreatmentIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
       <path
-        fill="currentColor"
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 2C7.86697 2 5.80046 2 5.19825 3.29918C5.14649 3.41086 5.10282 3.52686 5.06765 3.6461C4.65857 5.0333 6.11981 6.64111 9.0423 9.85674L11 12H13L14.9577 9.85674C17.8802 6.64111 19.3414 5.0333 18.9323 3.6461C18.8972 3.52686 18.8535 3.41086 18.8017 3.29918C18.1995 2 16.133 2 12 2Z"
+        fill="#c77f67"
+        d="M12 22.857c4.404.058 8.774-.753 10.669-2.397a.966.966 0 0 0 .153-1.287c-2.618-3.692-2.618-9.143-2.618-9.143A8.376 8.376 0 0 0 12 1.622a8.375 8.375 0 0 0-8.204 8.407s0 5.451-2.618 9.143a.965.965 0 0 0 .154 1.287C3.225 22.1 7.596 22.915 12 22.857"
       />
       <path
-        fill="currentColor"
-        fillOpacity={0.45}
-        d="M5.19825 20.7008C5.80046 22 7.86697 22 12 22C16.133 22 18.1995 22 18.8017 20.7008C18.8535 20.5891 18.8972 20.4731 18.9323 20.3539C19.3414 18.9667 17.8802 17.3589 14.9577 14.1433L13 12H11L9.0423 14.1433C6.11981 17.3589 4.65857 18.9667 5.06765 20.3539C5.10282 20.4731 5.14649 20.5891 5.19825 20.7008Z"
-      />
-    </svg>
-  );
-}
-
-/** 03 · Hair Treatments (`healthicons:hair`) */
-export function HairTransplantIcon({
-  strokeWidth: _strokeWidth,
-  ...props
-}: TreatmentIconProps) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" {...props}>
-      <g fill="currentColor">
-        <path
-          fillOpacity={0.65}
-          d="M11.588 27.977a7.79 7.79 0 0 1 7.119 4.625c2.04 4.583 8.546 4.583 10.586 0a7.79 7.79 0 0 1 7.12-4.625H44v2h-7.588a5.79 5.79 0 0 0-5.292 3.437c-2.744 6.166-11.496 6.166-14.24 0a5.79 5.79 0 0 0-5.292-3.437H4v-2zm-3.839 6.992a1 1 0 1 1 0 1.998a1 1 0 0 1 0-1.998m3.502 0a1 1 0 1 1 0 1.998a1 1 0 0 1 0-1.998m25.498 0a.999.999 0 1 1 0 1.998a.999.999 0 0 1 0-1.998m3.502 0a1 1 0 1 1 0 1.998a1 1 0 0 1 0-1.998M5.999 31.973a1 1 0 1 1 0 2a1 1 0 0 1 0-2m3.501 0a.999.999 0 1 1 0 1.998a.999.999 0 0 1 0-1.998m3.501 0A1 1 0 1 1 13 33.972a1 1 0 0 1 .001-2m21.998.001a1 1 0 1 1 0 2a1 1 0 0 1 0-2m3.501 0a.999.999 0 1 1 0 1.998a.999.999 0 0 1 0-1.998m3.501 0A1 1 0 1 1 42 33.972a1 1 0 0 1 .001-2"
-        />
-        <path d="M30.74 10.164a1.01 1.01 0 0 1 1.405 1.303c-.113.246-.851 1.862-1.595 3.535a161 161 0 0 0-1.04 2.382c-.308.725-.501 1.215-.55 1.382l-.006.023c-.306 1.066-1.589 5.589-.727 9.47c.605 2.732.01 4.517-1.16 5.578c-1.09.986-2.453 1.133-3 1.133c-.532 0-2.033-.131-3.172-1.28c-1.21-1.22-1.72-3.271-.86-6.471c2.92-10.888 9.997-16.524 10.575-16.97z" />
-      </g>
-    </svg>
-  );
-}
-
-/** 04 · Cosmetic Surgery (`solar:syringe-bold-duotone`) */
-export function CosmeticSurgeryIcon({
-  strokeWidth: _strokeWidth,
-  ...props
-}: TreatmentIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" {...props}>
-      <g fill="currentColor" fillOpacity={0.45}>
-        <path d="M17.8044 9.10999L14.8901 6.19562C14.0906 5.39614 13.6908 4.9964 13.2363 4.83096C12.7542 4.6555 12.2258 4.6555 11.7437 4.83096C11.2891 4.9964 10.8894 5.39614 10.0899 6.19562L5.54694 10.7386C3.41664 12.8689 3.41664 16.3228 5.54694 18.4531C7.67724 20.5834 11.1311 20.5834 13.2614 18.4531L17.8044 13.9101C18.6039 13.1107 19.0036 12.7109 19.1691 12.2563C19.3445 11.7743 19.3445 11.2458 19.1691 10.7638C19.0036 10.3092 18.6039 9.90946 17.8044 9.10999Z" />
-        <path
-          fillRule="evenodd"
-          clipRule="evenodd"
-          d="M16.5561 3.23301C16.8667 2.92233 17.3705 2.92233 17.6811 3.23301L20.7669 6.31881C21.0776 6.6295 21.0776 7.13322 20.7669 7.4439C20.4563 7.75459 19.9525 7.75459 19.6418 7.4439L16.5561 4.3581C16.2454 4.04742 16.2454 3.5437 16.5561 3.23301Z"
-        />
-      </g>
-      <path
-        fill="currentColor"
-        d="M5.02501 17.8496C5.18183 18.0601 5.35636 18.262 5.54747 18.4531C5.73836 18.644 5.93976 18.8179 6.15001 18.9746L4.35801 20.7676C4.04744 21.0782 3.54373 21.0779 3.23301 20.7676C2.92232 20.4569 2.92234 19.9533 3.23301 19.6426L5.02501 17.8496Z"
+        fill="#e3bfb3"
+        d="M4.024 8.121A13.06 13.06 0 0 1 12 5.55a13.06 13.06 0 0 1 7.976 2.573A8.32 8.32 0 0 0 12 1.624A8.32 8.32 0 0 0 4.024 8.12"
       />
       <path
-        fill="currentColor"
-        d="M10.7604 16.3379C11.071 16.0273 11.5747 16.0272 11.8854 16.3379L13.6315 18.084L13.2613 18.4531C13.0029 18.7116 12.725 18.939 12.4322 19.1348L10.7604 17.4629C10.4497 17.1522 10.4497 16.6486 10.7604 16.3379Z"
+        fill="#ffdda1"
+        d="M17.687 10.408a6.5 6.5 0 0 1-5.688-3.305a6.5 6.5 0 0 1-6.273 3.276v3.444a6.467 6.467 0 0 0 6.273 6.139a6.467 6.467 0 0 0 6.274-6.14V10.38q-.29.03-.587.029"
       />
       <path
-        fill="currentColor"
-        d="M11.1813 13.2871C11.492 12.9766 11.9956 12.9765 12.3063 13.2871L15.3668 16.3477L14.2418 17.4727L11.1813 14.4121C10.8706 14.1014 10.8706 13.5978 11.1813 13.2871Z"
-      />
-      <path
-        fill="currentColor"
-        d="M17.7291 13.9854L16.6041 15.1104L8.88926 7.39551L10.0143 6.27051L17.7291 13.9854Z"
-      />
-      <path
-        fill="currentColor"
-        d="M18.6607 6.46289L16.9088 8.21484L15.7838 7.08984L17.5357 5.33789L18.6607 6.46289Z"
-      />
-    </svg>
-  );
-}
-
-/** 05 · Semi-Permanent Makeup (`icon-park-twotone:eyebrow`) */
-export function SemiPermanentMakeupIcon({
-  strokeWidth: _strokeWidth,
-  ...props
-}: TreatmentIconProps) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" {...props}>
-      <path
-        fill="currentColor"
-        fillOpacity={0.22}
-        stroke="currentColor"
-        strokeWidth={3.4}
-        strokeLinejoin="round"
-        d="M24 40c9.941 0 18-10 18-10s-8.059-10-18-10S6 30 6 30s8.059 10 18 10Z"
-      />
-      <path
-        fill="currentColor"
-        fillOpacity={0.35}
-        stroke="currentColor"
-        strokeWidth={3.4}
-        strokeLinejoin="round"
-        d="M24 34a4 4 0 1 0 0-8a4 4 0 0 0 0 8Zm4-28c-7 0-18 3.5-21 6s-1 7 1 6s15.2-5.8 20-7s11.667.833 14 2c-2.333-2-7-7-14-7Z"
-      />
-    </svg>
-  );
-}
-
-/** 06 · Laser Treatments (`kineticons:laser-duotone`) */
-export function LaserTreatmentIcon({
-  strokeWidth: _strokeWidth,
-  ...props
-}: TreatmentIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" {...props}>
-      <g
-        fill="none"
-        stroke="currentColor"
+        stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeOpacity={0.22}
-        strokeWidth={5.25}
-      >
-        <path d="m13 8 .95-.95" />
-        <path d="M13.95 16.95 13 16" />
-        <path d="M22 12h-9" />
-        <path d="M4 12H2" />
-        <path d="M4.05 16.95 5 16" />
-        <path d="m5 8-.95-.95" />
-        <path d="M9 12h.01" />
-        <path d="M9 19v-2" />
-        <path d="M9 7V5" />
-      </g>
-      <g
-        fill="none"
-        stroke="currentColor"
+        d="M17.687 10.408a6.5 6.5 0 0 1-5.688-3.305a6.5 6.5 0 0 1-6.273 3.276v3.444a6.467 6.467 0 0 0 6.273 6.139a6.467 6.467 0 0 0 6.274-6.14V10.38q-.29.03-.587.029"
+      />
+      <path
+        stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth={1.85}
-      >
-        <path d="m13 8 .95-.95" />
-        <path d="M13.95 16.95 13 16" />
-        <path d="M22 12h-9" />
-        <path d="M4 12H2" />
-        <path d="M4.05 16.95 5 16" />
-        <path d="m5 8-.95-.95" />
-        <path d="M9 12h.01" />
-        <path d="M9 19v-2" />
-        <path d="M9 7V5" />
-      </g>
+        d="M13.822 15.515a2.935 2.935 0 0 1-3.52 0"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M15.378 2.383A7.9 7.9 0 0 0 12 1.623a8.375 8.375 0 0 0-8.204 8.407s0 5.451-2.618 9.143a.965.965 0 0 0 .154 1.287c1.893 1.64 6.263 2.455 10.667 2.397c4.404.058 8.774-.753 10.668-2.397a.965.965 0 0 0 .154-1.287c-2.617-3.692-2.617-9.143-2.617-9.143c0-.722-.092-1.439-.276-2.136m-4.55-2.411h3.86m-1.93-1.93v3.86m2.414-4.825h2.895M21.17 1.14v2.896"
+      />
     </svg>
   );
 }
 
-/** 07 · Obesity Treatment (`solar:body-bold-duotone`) */
-export function ObesityContourIcon({
-  strokeWidth: _strokeWidth,
-  ...props
-}: TreatmentIconProps) {
+/** 02 · Anti-Aging Solutions (`streamline-ultimate-color:body-care-cream`) */
+export function AntiAgingIcon(props: TreatmentIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
       <path
-        fill="currentColor"
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M7.04634 18.0611L9.42782 20.8641L15.584 2.15357L15.32 2.27785C15.2507 2.31047 15.1916 2.35956 15.1487 2.42026C13.6508 4.53585 10.3492 4.53585 8.85134 2.42026C8.80836 2.35956 8.74931 2.31047 8.68001 2.27785L8.41603 2.15357C7.97468 1.94578 7.45452 1.94644 7.02213 2.1703C6.43826 2.47259 5.60851 2.92561 5.03581 3.33647C4.88401 3.44537 4.7268 3.56815 4.56811 3.6994C3.51976 4.5665 2.99558 5.00004 3.00003 5.69048C3.00447 6.38092 3.59546 6.85789 4.77744 7.81185L4.98478 7.97919C5.53703 8.4249 5.81316 8.64776 5.96019 8.94876C6.10722 9.24977 6.10722 9.59221 6.10722 10.2771V15.5403C6.10722 16.2412 6.10722 16.5917 6.22802 16.9159C6.34881 17.2402 6.58132 17.5138 7.04634 18.0611Z"
+        fill="#e3e3e3"
+        d="M5.304 10.857s0-5.261 6.696-5.261c3.252 0 4.431-1.382 5.3-2.753a.478.478 0 0 1 .834.049c1.508 3.129 1.376 5.751-.395 7.965z"
       />
       <path
-        fill="currentColor"
-        fillOpacity={0.45}
-        d="M11.9376 22H12.0622C12.8212 22 13.2008 22 13.5308 21.8506C13.8608 21.7013 14.0979 21.4222 14.5721 20.8641L16.9536 18.0611C17.4186 17.5138 17.6511 17.2402 17.7719 16.9159C17.8927 16.5917 17.8927 16.2412 17.8927 15.5403V10.2771C17.8927 9.59221 17.8927 9.24977 18.0397 8.94876C18.1868 8.64776 18.4629 8.4249 19.0151 7.97919L19.2225 7.81185C20.4044 6.85789 20.9954 6.38092 20.9999 5.69048C21.0043 5.00004 20.4802 4.5665 19.4318 3.6994C19.2731 3.56815 19.1159 3.44537 18.9641 3.33647C18.3914 2.92561 17.5617 2.47259 16.9778 2.1703C16.5454 1.94644 16.0252 1.94578 15.5839 2.15357L9.42773 20.8641C9.90191 21.4222 10.139 21.7013 10.469 21.8506C10.7991 22 11.1786 22 11.9376 22Z"
+        fill="#ffbfc5"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M21.087 13.726v-.956a1.913 1.913 0 0 0-1.913-1.913H4.826a1.913 1.913 0 0 0-1.913 1.913v.956z"
+      />
+      <path
+        fill="#ff808c"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M23 19.465a1.913 1.913 0 0 1-1.913 1.913H2.913A1.913 1.913 0 0 1 1 19.466v-5.26a.48.48 0 0 1 .478-.479h21.044a.48.48 0 0 1 .478.478z"
+      />
+      <path
+        fill="#fff"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M19.174 15.64H4.826v3.825h14.348z"
+      />
+      <path
+        fill="#fff"
+        d="M11.93 8.401c4.199 0 5.72-1.785 6.84-3.552c.02-.03.053-.044.077-.07q-.273-.975-.713-1.887a.478.478 0 0 0-.834-.049c-.868 1.37-2.048 2.753-5.3 2.753c-5.876 0-6.595 4.05-6.683 5.042C6.577 9.405 8.613 8.4 11.93 8.4"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M5.304 10.857s0-5.261 6.696-5.261c3.252 0 4.431-1.382 5.3-2.753a.478.478 0 0 1 .834.049c1.508 3.129 1.376 5.751-.395 7.965z"
+      />
+    </svg>
+  );
+}
+
+/** 03 · Hair Treatments (`streamline-ultimate-color:hair-skin`) */
+export function HairTransplantIcon(props: TreatmentIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        fill="gray"
+        d="M15.052 1.654a.476.476 0 0 0-.723-.56C12.056 2.78 8.044 6.161 8.667 10.8a3.525 3.525 0 0 0 3.357 3.332a3.296 3.296 0 0 0 3.3-3.332c0-2.6-2.814-2.886-.272-9.147"
+      />
+      <path
+        fill="#ffdda1"
+        d="M1.078 11.284h4.768a.49.49 0 0 1 .475.457a5.699 5.699 0 0 0 11.36 0a.49.49 0 0 1 .475-.457h4.766V21.1a1.9 1.9 0 0 1-1.9 1.9H2.979a1.9 1.9 0 0 1-1.9-1.9z"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M22.922 11.284h-4.768a.474.474 0 0 0-.474.438a5.698 5.698 0 0 1-11.363 0a.475.475 0 0 0-.475-.438H1.078"
+      />
+      <path
+        fill="#6b6b6b"
+        d="M12.81 11.47a3.525 3.525 0 0 1-3.357-3.333a7.2 7.2 0 0 1-.03-1.668a7.46 7.46 0 0 0-.76 4.332a3.526 3.526 0 0 0 3.357 3.332a3.3 3.3 0 0 0 3.304-3.332a3.4 3.4 0 0 0-.033-.475a3.25 3.25 0 0 1-2.482 1.143"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M15.052 1.654a.476.476 0 0 0-.723-.56C12.056 2.78 8.044 6.161 8.667 10.8a3.525 3.525 0 0 0 3.357 3.332a3.296 3.296 0 0 0 3.3-3.332c0-2.6-2.814-2.886-.272-9.147M1.315 21.263a.236.236 0 0 1 .238.235"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M1.078 21.499a.236.236 0 0 1 .238-.236m0 .471a.236.236 0 0 1-.238-.235"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M1.553 21.499a.236.236 0 0 1-.238.235m2.375-3.768a.236.236 0 0 1 .237.236m-.474-.005a.236.236 0 0 1 .237-.235m0 .471a.24.24 0 0 1-.219-.145a.2.2 0 0 1-.018-.09"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M3.927 18.197a.237.237 0 0 1-.237.236m3.324 2.83a.236.236 0 0 1 .238.235m-.476.001a.236.236 0 0 1 .238-.236m0 .471a.236.236 0 0 1-.238-.235m.476 0a.236.236 0 0 1-.238.235m2.374-3.768a.236.236 0 0 1 .238.236m-.476-.005a.236.236 0 0 1 .238-.235m0 .471a.24.24 0 0 1-.219-.145a.2.2 0 0 1-.018-.09"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M9.626 18.197a.237.237 0 0 1-.238.236m5.224 2.83a.237.237 0 0 1 .237.235m-.474.001a.237.237 0 0 1 .237-.236m0 .471a.237.237 0 0 1-.238-.235m.476 0a.236.236 0 0 1-.238.235m2.374-3.768a.236.236 0 0 1 .238.236m-.475-.005a.236.236 0 0 1 .237-.235m0 .471a.24.24 0 0 1-.22-.145a.2.2 0 0 1-.017-.09"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M17.224 18.197a.236.236 0 0 1-.238.236m3.324 2.83a.237.237 0 0 1 .237.235m-.474.001a.23.23 0 0 1 .147-.218a.2.2 0 0 1 .09-.018m0 .471a.237.237 0 0 1-.237-.235m.475 0a.24.24 0 0 1-.238.235M1.315 14.188a.237.237 0 0 1 .238.237"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M1.078 14.425a.237.237 0 0 1 .238-.237m0 .472a.236.236 0 0 1-.238-.235"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M1.553 14.425a.236.236 0 0 1-.238.235m18.995-.472a.237.237 0 0 1 .238.237m-.475 0a.237.237 0 0 1 .237-.237m0 .472a.237.237 0 0 1-.237-.235m.475 0a.24.24 0 0 1-.238.235m2.375 3.306a.237.237 0 0 1 .237.236m-.475-.005a.236.236 0 0 1 .238-.235m0 .471a.24.24 0 0 1-.22-.145a.2.2 0 0 1-.018-.09"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M22.922 18.197a.24.24 0 0 1-.147.218a.2.2 0 0 1-.09.018"
+      />
+    </svg>
+  );
+}
+
+/** 04 · Cosmetic Surgery (`streamline-ultimate-color:medical-instrument-scalpel`) */
+export function CosmeticSurgeryIcon(props: TreatmentIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        fill="#e3e3e3"
+        d="m8.544 14.115l-7.401 7.4a.478.478 0 0 0 .065.732c.886.617 3 1.614 5.306-.693A4.44 4.44 0 0 0 7.53 18.51c0-2.029 2.367-3.043 2.367-3.043"
+      />
+      <path
+        fill="#fff"
+        d="M1.143 21.516a.477.477 0 0 0 .065.731a4.07 4.07 0 0 0 2.122.75l2.831-6.503z"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m8.544 14.115l-7.401 7.4a.478.478 0 0 0 .065.732c.886.617 3 1.614 5.306-.693A4.44 4.44 0 0 0 7.53 18.51c0-2.029 2.367-3.043 2.367-3.043"
+      />
+      <path
+        fill="gray"
+        d="M22.438 1.565a1.913 1.913 0 0 1 0 2.704l-11.19 11.199a.956.956 0 0 1-1.352 0l-1.353-1.353a.957.957 0 0 1 0-1.352l11.19-11.198a1.91 1.91 0 0 1 2.705 0"
+      />
+      <path
+        fill="#b2b2b2"
+        d="M9.928 14.148L21.117 2.949a1.91 1.91 0 0 1 1.817-.496a1.903 1.903 0 0 0-3.2-.888L8.543 12.767a.957.957 0 0 0 0 1.353l1.352 1.348l.02.012a.956.956 0 0 1 .012-1.332"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M22.438 1.565a1.913 1.913 0 0 1 0 2.704l-11.19 11.199a.956.956 0 0 1-1.352 0l-1.353-1.353a.957.957 0 0 1 0-1.352l11.19-11.198a1.91 1.91 0 0 1 2.705 0"
+      />
+    </svg>
+  );
+}
+
+/** 05 · Semi-Permanent Makeup (`streamline-ultimate-color:make-up-lipstick`) */
+export function SemiPermanentMakeupIcon(props: TreatmentIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        fill="#b2b2b2"
+        d="m8.53 11.127l5.787 5.787a.51.51 0 0 1 0 .723L9.254 22.7a1.023 1.023 0 0 1-1.447 0l-5.063-5.063a1.023 1.023 0 0 1 0-1.447l5.063-5.063a.51.51 0 0 1 .724 0"
+      />
+      <path
+        fill="gray"
+        d="m11.623 14.22l-6.147 6.148l2.332 2.333a1.023 1.023 0 0 0 1.446 0l5.064-5.064a.51.51 0 0 0 0-.723z"
+      />
+      <path
+        fill="#b2b2b2"
+        d="m8.892 11.49l3.98-3.978a.51.51 0 0 1 .722 0l4.337 4.338a.51.51 0 0 1 0 .723l-3.978 3.98z"
+      />
+      <path
+        fill="gray"
+        d="m15.964 9.88l-4.34 4.34l2.332 2.332l3.975-3.979a.51.51 0 0 0 0-.723z"
+      />
+      <path
+        fill="#ffbfc5"
+        d="m13.956 7.872l6.721-6.722a.511.511 0 0 1 .874.362v5.58a1.02 1.02 0 0 1-.3.724l-3.682 3.682z"
+      />
+      <path
+        fill="#ff808c"
+        d="m15.964 9.88l1.609 1.61l3.683-3.682c.191-.192.3-.452.3-.724V4.293z"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m13.956 7.872l6.721-6.722a.511.511 0 0 1 .874.362v5.58a1.02 1.02 0 0 1-.3.724l-3.682 3.682zM8.53 11.127l5.787 5.787a.51.51 0 0 1 0 .723L9.254 22.7a1.023 1.023 0 0 1-1.447 0l-5.063-5.063a1.023 1.023 0 0 1 0-1.447l5.063-5.063a.51.51 0 0 1 .724 0"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m8.892 11.49l3.98-3.978a.51.51 0 0 1 .722 0l4.337 4.338a.51.51 0 0 1 0 .723l-3.978 3.98zm4.34-1.447l-1.446 1.446"
+      />
+    </svg>
+  );
+}
+
+/** 06 · Laser Treatments (`streamline-ultimate-color:photography-equipment-flash-light`) */
+export function LaserTreatmentIcon(props: TreatmentIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        fill="gray"
+        d="M16.888 18.223a1.095 1.095 0 0 1-1.062.95H8.174a1.095 1.095 0 0 1-1.062-.95l-.851-7.658h11.478z"
+      />
+      <path fill="#6b6b6b" d="m17.42 13.435l.319-2.87H6.261l.318 2.87z" />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M16.888 18.223a1.095 1.095 0 0 1-1.062.95H8.174a1.095 1.095 0 0 1-1.062-.95l-.851-7.658h11.478z"
+      />
+      <path
+        fill="#e3e3e3"
+        d="M18.696 1H5.304a1.913 1.913 0 0 0-1.913 1.913v5.74c0 1.056.857 1.912 1.913 1.912h13.391a1.913 1.913 0 0 0 1.913-1.913V2.913A1.913 1.913 0 0 0 18.696 1"
+      />
+      <path
+        fill="#6b6b6b"
+        d="M13.913 19.174h-3.827v2.87a.956.956 0 0 0 .957.956h1.913a.956.956 0 0 0 .957-.956z"
+      />
+      <path fill="#ffef5e" d="M17.739 3.87H6.261v3.826h11.478z" />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m17.739 3.87l2.309-2.31m-2.309 6.136l2.309 2.308M6.26 3.87L3.953 1.56M6.26 7.696l-2.307 2.308"
+      />
+      <path
+        fill="#ff808c"
+        d="M13.435 17.26a1.435 1.435 0 1 0 0-2.869a1.435 1.435 0 0 0 0 2.87"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M18.696 1H5.304a1.913 1.913 0 0 0-1.913 1.913v5.74c0 1.056.857 1.912 1.913 1.912h13.391a1.913 1.913 0 0 0 1.913-1.913V2.913A1.913 1.913 0 0 0 18.696 1m-4.783 18.174h-3.827v2.87a.956.956 0 0 0 .957.956h1.913a.956.956 0 0 0 .957-.956z"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M17.739 3.87H6.261v3.826h11.478zm-4.304 13.39a1.435 1.435 0 1 0 0-2.869a1.435 1.435 0 0 0 0 2.87"
+      />
+    </svg>
+  );
+}
+
+/** 07 · Obesity Treatment (`streamline-ultimate-color:scale-horizontal`) */
+export function ObesityContourIcon(props: TreatmentIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        fill="#c2f3ff"
+        d="M12 16.583A7.792 7.792 0 1 0 12 1a7.792 7.792 0 0 0 0 15.583"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M5.125 4.208V2.375a.917.917 0 0 1 .917-.917h11a.916.916 0 0 1 .916.917v1.833m-6.416-2.751v14.666m-3.208 0h6.416M1.459 19.79h20.166m-16.5 2.75L1.46 19.776l3.666-2.736m12.833 5.5l3.666-2.764l-3.667-2.736"
       />
     </svg>
   );

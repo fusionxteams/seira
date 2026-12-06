@@ -152,10 +152,10 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   {/* Subtle decorative watermark for depth without imagery */}
                   <Icon
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -bottom-3 -right-3 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
+                    className={`pointer-events-none absolute -bottom-3 -right-3 grayscale transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
                       service.big
-                        ? 'h-32 w-32 text-[#C99018]/[0.09] md:h-44 md:w-44'
-                        : 'h-20 w-20 text-[var(--color-gold)]/[0.08] md:h-24 md:w-24'
+                        ? 'h-32 w-32 opacity-[0.08] md:h-44 md:w-44'
+                        : 'h-20 w-20 opacity-[0.06] md:h-24 md:w-24'
                     }`}
                   />
 
@@ -174,12 +174,12 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                     <span
                       className={`flex shrink-0 items-center justify-center rounded-xl border shadow-xs transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
                         service.big
-                          ? 'h-11 w-11 border-[#C99018]/40 bg-gradient-to-br from-[#C99018]/25 to-[#C99018]/5 text-[#E5C158] md:h-14 md:w-14 md:rounded-2xl'
-                          : 'h-10 w-10 border-[#E5D5B5] bg-gradient-to-br from-[#FDF8EE] to-[#F5EBD6] text-[#B27B10] md:h-11 md:w-11'
+                          ? 'h-12 w-12 border-[#E5C158]/45 bg-[#FFFDF9] md:h-14 md:w-14 md:rounded-2xl'
+                          : 'h-11 w-11 border-[#EAE0CE] bg-[#FFFDF9] md:h-12 md:w-12'
                       }`}
                     >
                       <Icon
-                        className={service.big ? 'h-6 w-6 md:h-7 md:w-7' : 'h-5 w-5 md:h-6 md:w-6'}
+                        className={service.big ? 'h-7 w-7 md:h-8 md:w-8' : 'h-6 w-6 md:h-7 md:w-7'}
                         aria-hidden="true"
                       />
                     </span>
