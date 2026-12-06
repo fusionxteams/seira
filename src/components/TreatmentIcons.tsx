@@ -248,79 +248,84 @@ export function SemiPermanentMakeupIcon(props: TreatmentIconProps) {
   );
 }
 
-/** 06 · Laser Treatments (`streamline-ultimate-color:design-tool-magic-wand`) */
+/** 06 · Laser Treatments (`iconoven:laser-pointer` styled in Streamline palette) */
 export function LaserTreatmentIcon(props: TreatmentIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
       <path
+        fill="#e3e3e3"
         stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M1 22.958L16.493 7.561"
+        d="m5.1 20.1l-1.2-1.2q-1.06-1.06 0-2.12l4.88-4.88q1.06-1.06 2.12 0l1.2 1.2q1.06 1.06 0 2.12L7.22 20.1q-1.06 1.06-2.12 0"
       />
       <path
-        fill="#fff9bf"
-        d="M21.547 2.188c.25-.084.383.052.303.302l-.923 2.768a.85.85 0 0 0 .192.793l1.773 1.774c.186.185.125.315-.138.287L20.03 7.81a.78.78 0 0 0-.708.366l-1.577 2.837c-.128.23-.281.209-.34-.048l-.704-3.05a.84.84 0 0 0-.575-.575l-3.052-.702c-.257-.06-.279-.212-.048-.34l2.839-1.575a.78.78 0 0 0 .365-.708l-.305-2.728c-.028-.262.096-.324.288-.137l1.774 1.773a.85.85 0 0 0 .793.187z"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m6.5 17.5 2-2"
       />
       <path
+        stroke="#ff808c"
+        strokeWidth={1.35}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m13 11 3.75-3.75"
+      />
+      <circle
+        cx="19"
+        cy="5"
+        r="2.2"
         fill="#ffef5e"
-        d="m22.75 8.107l-2.719-.297a.78.78 0 0 0-.708.365l-1.578 2.834c-.125.24-.278.21-.345-.049l-.699-3.044a.66.66 0 0 0-.172-.307a.34.34 0 0 0-.096-.105l5.333-5.333c.01.01.03.02.039.03c.067.047.086.151.048.286l-.92 2.768a.83.83 0 0 0 .192.793l1.771 1.772c.18.192.123.317-.145.287"
+        stroke="#191919"
+        strokeWidth={1}
       />
       <path
-        stroke="#191919"
+        stroke="#ff808c"
+        strokeWidth={1.1}
         strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M21.547 2.188c.25-.084.383.052.303.302l-.923 2.768a.85.85 0 0 0 .192.793l1.773 1.774c.186.185.125.315-.138.287L20.03 7.81a.78.78 0 0 0-.708.366l-1.577 2.837c-.128.23-.281.209-.34-.048l-.704-3.05a.84.84 0 0 0-.575-.575l-3.052-.702c-.257-.06-.279-.212-.048-.34l2.839-1.575a.78.78 0 0 0 .365-.708l-.305-2.728c-.028-.262.096-.324.288-.137l1.774 1.773a.85.85 0 0 0 .793.187z"
+        d="M19 1.3v.9M22.7 5h-.9M15.3 5h.9"
       />
     </svg>
   );
 }
 
-/** 07 · Obesity Treatment (`streamline-ultimate-color:tools-kitchen-scale`) */
+/** 07 · Obesity Treatment (`icon-park:waistline` styled in Streamline palette) */
 export function ObesityContourIcon(props: TreatmentIconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" {...props}>
+    <svg viewBox="0 0 48 48" fill="none" {...props}>
       <path
-        fill="#fff9bf"
-        d="M5 10.903a.48.48 0 0 1 .458-.338h13.083a.48.48 0 0 1 .458.338l2.96 9.622A1.912 1.912 0 0 1 20.13 23H3.87a1.914 1.914 0 0 1-1.83-2.476z"
+        fill="#ffdda1"
+        d="M10 5C11.8558 8.27796 14.971 15.2575 15 22C15.0089 24.0646 14.6814 26.107 13.9995 28.0141C12.1815 33.0986 9.4545 36.0423 9 43H39C38.5455 36.0423 35.8185 33.0986 34.0005 28.0141C33.3186 26.107 32.9911 24.0646 33 22C33.029 15.2575 36.1442 8.27796 38 5Z"
       />
       <path
-        fill="#ffef5e"
-        d="M21.527 19.121a1.9 1.9 0 0 1-1.396.626H3.87a1.9 1.9 0 0 1-1.398-.626l-.43 1.404A1.913 1.913 0 0 0 3.87 23h16.26a1.913 1.913 0 0 0 1.83-2.475z"
+        stroke="#ff808c"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2.4}
+        d="M13 31C16.0556 32.5092 26.2 34.6222 35 31"
+      />
+      <circle cx="24" cy="25.412" r="2" fill="#191919" />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2.2}
+        d="M10 5C11.8558 8.27796 14.971 15.2575 15 22C15.0089 24.0646 14.6814 26.107 13.9995 28.0141C12.1815 33.0986 9.4545 36.0423 9 43"
       />
       <path
         stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M5 10.903a.48.48 0 0 1 .458-.338h13.083a.48.48 0 0 1 .458.338l2.96 9.622A1.912 1.912 0 0 1 20.13 23H3.87a1.914 1.914 0 0 1-1.83-2.476zm3.174-.338V7.457m7.652 3.108V7.457"
+        strokeWidth={2.2}
+        d="M38 5C36.1442 8.27796 33.029 15.2575 33 22C32.9911 24.0646 33.3186 26.107 34.0005 28.0141C35.8185 33.0986 38.5455 36.0423 39 43"
       />
       <path
-        fill="#fff"
-        d="M12 21.087a4.304 4.304 0 1 0 0-8.608a4.304 4.304 0 0 0 0 8.608"
-      />
-      <path
-        fill="#e3e3e3"
-        d="M12 14.669a4.295 4.295 0 0 1 4.147 3.21a4.305 4.305 0 1 0-8.374-1.964a4.3 4.3 0 0 0 .082 1.964A4.29 4.29 0 0 1 12 14.669"
-      />
-      <path
-        stroke="#191919"
+        stroke="#ff808c"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M12 21.087a4.304 4.304 0 1 0 0-8.608a4.304 4.304 0 0 0 0 8.608"
-      />
-      <path
-        fill="#e3e3e3"
-        d="M2.721 1a.478.478 0 0 0-.442.661A10.515 10.515 0 0 0 12 8.174a10.52 10.52 0 0 0 9.722-6.513a.478.478 0 0 0-.443-.661z"
-      />
-      <path
-        fill="#fff"
-        d="M12 1H2.72a.478.478 0 0 0-.442.661A10.515 10.515 0 0 0 12 8.174z"
-      />
-      <path
-        stroke="#191919"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M2.721 1a.478.478 0 0 0-.442.661A10.515 10.515 0 0 0 12 8.174a10.52 10.52 0 0 0 9.722-6.513a.478.478 0 0 0-.443-.661zM12 16.783V14.39"
+        strokeWidth={2.2}
+        d="M8 18C8 18 9 20 9 22C9 23.6102 8 26 8 26M40 18C40 18 39 20 39 22C39 23.6102 40 26 40 26"
       />
     </svg>
   );
