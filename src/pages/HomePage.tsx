@@ -107,33 +107,24 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
             return (
               <motion.article
                 key={service.id}
-                initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
-                whileHover={reduceMotion ? undefined : { y: -4 }}
                 transition={{
-                  duration: 0.5,
-                  delay: reduceMotion ? 0 : idx * 0.055,
+                  duration: 0.45,
+                  delay: reduceMotion ? 0 : idx * 0.045,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onMouseEnter={() => isDesktop && setActiveId(service.id)}
                 onMouseLeave={() => isDesktop && setActiveId(null)}
                 className={`group relative h-full w-full overflow-hidden rounded-xl border transition-colors duration-300 md:rounded-2xl ${colSpan} ${
                   service.big
-                    ? 'border-[#C99018]/35 bg-[#181512] text-[#FAF7F2] shadow-md hover:border-[#E5C158]/60 hover:shadow-xl'
+                    ? 'border-[#C99018]/35 bg-[#181512] text-[#FAF7F2] hover:border-[#C99018]/75'
                     : isActive
-                    ? 'border-[#C99018] bg-[#181512] text-[#FAF7F2] shadow-lg'
-                    : 'border-[var(--color-border)] bg-white text-[var(--color-ink)] shadow-sm hover:border-[#C99018]/65 hover:shadow-md'
+                    ? 'border-[#181512] bg-white text-[var(--color-ink)]'
+                    : 'border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-[#181512]/55'
                 }`}
               >
-                {/* Specular champagne-gold sheen sweep on hover */}
-                {!reduceMotion && (
-                  <motion.div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-10 -translate-x-full bg-gradient-to-r from-transparent via-[#E5C158]/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-                  />
-                )}
-
                 {/* Resting Icon Surface (clicks open details on mobile or open booking on desktop) */}
                 <button
                   type="button"
@@ -145,17 +136,17 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                       setActiveId(isActive ? null : service.id);
                     }
                   }}
-                  className={`flex h-full w-full cursor-pointer flex-col justify-between text-left transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${
+                  className={`flex h-full w-full cursor-pointer flex-col justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${
                     service.big ? 'p-4 md:p-6' : 'p-3 md:p-4'
-                  } ${isActive ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+                  }`}
                 >
-                  {/* Subtle decorative watermark for depth without imagery */}
+                  {/* Subtle decorative watermark for architectural depth */}
                   <Icon
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -bottom-3 -right-3 grayscale transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
+                    className={`pointer-events-none absolute -bottom-3 -right-3 grayscale ${
                       service.big
-                        ? 'h-32 w-32 opacity-[0.08] md:h-44 md:w-44'
-                        : 'h-20 w-20 opacity-[0.06] md:h-24 md:w-24'
+                        ? 'h-32 w-32 opacity-[0.07] md:h-44 md:w-44'
+                        : 'h-20 w-20 opacity-[0.05] md:h-24 md:w-24'
                     }`}
                   />
 
@@ -172,9 +163,9 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                     </span>
 
                     <span
-                      className={`flex shrink-0 items-center justify-center rounded-xl border shadow-xs transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
+                      className={`flex shrink-0 items-center justify-center rounded-xl border ${
                         service.big
-                          ? 'h-12 w-12 border-[#E5C158]/45 bg-[#FFFDF9] md:h-14 md:w-14 md:rounded-2xl'
+                          ? 'h-12 w-12 border-[#E5C158]/40 bg-[#FFFDF9] md:h-14 md:w-14 md:rounded-2xl'
                           : 'h-11 w-11 border-[#EAE0CE] bg-[#FFFDF9] md:h-12 md:w-12'
                       }`}
                     >
@@ -230,19 +221,36 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   </div>
                 </button>
 
-                {/* Hover / Tap Details Surface (shows details cleanly instead of an image) */}
+                {/* Hover / Tap Details Curtain (architectural upward wipe matching site aesthetic) */}
                 <AnimatePresence>
                   {isActive && (
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      initial={
+                        reduceMotion
+                          ? { opacity: 0 }
+                          : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 1 }
+                      }
+                      animate={
+                        reduceMotion
+                          ? { opacity: 1 }
+                          : { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
+                      }
+                      exit={
+                        reduceMotion
+                          ? { opacity: 0 }
+                          : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 1 }
+                      }
+                      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                       className={`absolute inset-0 z-20 flex flex-col justify-between bg-[#181512] text-[#FAF7F2] ${
                         service.big ? 'p-4 md:p-6' : 'p-3 md:p-3.5'
                       }`}
                     >
-                      <div className="min-h-0">
+                      <motion.div
+                        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.26, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                        className="min-h-0"
+                      >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex min-w-0 items-center gap-1.5">
                             <Icon
@@ -290,7 +298,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                             ))}
                           </div>
                         )}
-                      </div>
+                      </motion.div>
 
                       <div className="mt-1.5 flex items-center justify-between gap-2">
                         <button
