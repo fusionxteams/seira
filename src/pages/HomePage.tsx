@@ -1,9 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { ArrowRight, Calendar, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  Activity,
+  ArrowRight,
+  Calendar,
+  Droplets,
+  PenTool,
+  ScanFace,
+  ShieldCheck,
+  Sparkles,
+  Sprout,
+  UserCheck,
+  X,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
 import { PendulumHero } from '@/components/PendulumHero';
-import { ProofReveal } from '@/components/ProofReveal';
 import { ABOUT_CONTENT, SERVICES } from '../data/siteData';
 
 interface HomePageProps {
@@ -20,26 +33,29 @@ const PENDULUM_QUESTIONS = [
   { text: 'Struggling with weight?', answer: 'Guided medical wellness.', link: '#services-bento' },
 ];
 
-/* ─── Bento Grid: Modern Services Showcase (GitHub version) ─── */
-const CARD_FOCUS_POSITIONS: Record<string, string> = {
-  'skin-treatments': '50% 24%',
-  'anti-aging-solutions': '50% 34%',
-  'hair-treatments': '50% 22%',
-  'cosmetic-surgery': '50% 16%',
-  'semi-permanent-makeup': '50% 42%',
-  'laser-treatments': '50% 38%',
-  'obesity-treatment': '50% 24%',
+/* ─── Bento Grid: Icon-Led Services Showcase with Hover Details ─── */
+const SERVICE_CARD_META: Record<string, { Icon: LucideIcon; tag: string }> = {
+  'skin-treatments': { Icon: Droplets, tag: 'Clinical Dermatology' },
+  'anti-aging-solutions': { Icon: Sparkles, tag: 'Collagen & Lift' },
+  'hair-treatments': { Icon: Sprout, tag: 'Follicle Regrowth' },
+  'cosmetic-surgery': { Icon: ScanFace, tag: 'Sculpted Harmony' },
+  'semi-permanent-makeup': { Icon: PenTool, tag: 'Microblading & Tint' },
+  'laser-treatments': { Icon: Zap, tag: 'Precision Laser' },
+  'obesity-treatment': { Icon: Activity, tag: 'Metabolic Wellness' },
 };
 
 function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => void }) {
-  const [hovered, setHovered] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [isDesktop, setIsDesktop] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches,
   );
 
   useEffect(() => {
     const mql = window.matchMedia('(min-width: 768px)');
-    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    const onChange = (e: MediaQueryListEvent) => {
+      setIsDesktop(e.matches);
+      setActiveId(null);
+    };
     mql.addEventListener('change', onChange);
     return () => mql.removeEventListener('change', onChange);
   }, []);
@@ -48,6 +64,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
     ...s,
     big: i === 0,
     wide: i === 5 || i === 6,
+    meta: SERVICE_CARD_META[s.id] ?? { Icon: Sparkles, tag: 'Specialized Care' },
   }));
 
   return (
@@ -70,84 +87,208 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
           </Link>
         </div>
 
-        <div className="grid auto-rows-[112px] grid-cols-2 gap-2.5 sm:auto-rows-[126px] md:auto-rows-[132px] md:grid-cols-4 md:gap-3 lg:auto-rows-[142px]">
+        <div className="grid auto-rows-[132px] grid-cols-2 gap-2.5 sm:auto-rows-[138px] md:auto-rows-[146px] md:grid-cols-4 md:gap-3 lg:auto-rows-[154px]">
           {cards.map((service) => {
-            const isHovered = hovered === service.id;
+            const isActive = activeId === service.id;
+            const { Icon, tag } = service.meta;
             const colSpan = service.big
-              ? 'col-span-2 row-span-2'
+              ? 'col-span-2 row-span-1 md:row-span-2'
               : service.wide
               ? 'col-span-1 md:col-span-2'
               : 'col-span-1';
-            const cardFocus = CARD_FOCUS_POSITIONS[service.id] ?? '50% 22%';
-            const cardImg = service.wide
-              ? isDesktop
-                ? (service.wideImage ?? service.image)
-                : (service.previewImage ?? service.image)
-              : service.big
-              ? (service.previewImage ?? service.image)
-              : service.image;
-            const cardRatio = service.wide
-              ? isDesktop
-                ? 16 / 9
-                : 4 / 3
-              : service.big
-              ? 4 / 3
-              : (service.aspectRatio ?? 1);
 
             return (
-              <motion.button
+              <article
                 key={service.id}
-                type="button"
-                onClick={() => onOpenBooking(service.title)}
-                onHoverStart={() => isDesktop && setHovered(service.id)}
-                onHoverEnd={() => setHovered(null)}
-                className={`group relative h-full w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#181512] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-2xl ${colSpan}`}
-                whileTap={{ scale: 0.98 }}
+                onMouseEnter={() => isDesktop && setActiveId(service.id)}
+                onMouseLeave={() => isDesktop && setActiveId(null)}
+                className={`group relative h-full w-full overflow-hidden rounded-xl border transition-colors duration-300 md:rounded-2xl ${colSpan} ${
+                  service.big
+                    ? 'border-[#C99018]/35 bg-[#181512] text-[#FAF7F2] shadow-md'
+                    : isActive
+                    ? 'border-[#C99018] bg-[#181512] text-[#FAF7F2] shadow-md'
+                    : 'border-[var(--color-border)] bg-white text-[var(--color-ink)] shadow-sm hover:border-[#C99018]/60 hover:shadow-md'
+                }`}
               >
-                <motion.div
-                  className="h-full w-full"
-                  animate={{ scale: isHovered ? 1.04 : 1 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                {/* Resting Icon Surface (clicks open details on mobile or open booking on desktop) */}
+                <button
+                  type="button"
+                  aria-expanded={isActive}
+                  onClick={() => {
+                    if (isDesktop) {
+                      onOpenBooking(service.title);
+                    } else {
+                      setActiveId(isActive ? null : service.id);
+                    }
+                  }}
+                  className={`flex h-full w-full cursor-pointer flex-col justify-between text-left transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${
+                    service.big ? 'p-4 md:p-6' : 'p-3 md:p-4'
+                  } ${isActive ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
                 >
-                  <ProofReveal
-                    afterSrc={cardImg}
-                    alt={service.title}
-                    aspectRatio={cardRatio}
-                    objectPosition={cardFocus}
-                    compact
-                  />
-                </motion.div>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181512]/90 via-[#181512]/25 to-transparent" />
-                <span className="absolute left-2 top-2 z-20 rounded-full bg-[#181512]/80 px-2 py-0.5 text-[10px] font-medium tracking-wider text-white backdrop-blur-sm md:left-3 md:top-3">
-                  {service.number}
-                </span>
-                <motion.span
-                  className="hidden md:inline-block absolute right-3 top-3 z-20 rounded-full bg-[var(--color-gold)] px-2.5 py-0.5 text-[10px] font-semibold text-[#181512] shadow"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -6 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  Book →
-                </motion.span>
-                <div className="absolute bottom-0 left-0 right-0 z-10 p-2.5 md:p-3">
-                  <h3
-                    className={`font-medium leading-tight text-white ${
-                      service.big ? 'text-sm md:text-base' : 'text-[11px] sm:text-xs md:text-sm'
+                  {/* Subtle decorative watermark for depth without imagery */}
+                  <Icon
+                    aria-hidden="true"
+                    strokeWidth={1}
+                    className={`pointer-events-none absolute -bottom-3 -right-3 transition-transform duration-500 group-hover:scale-110 ${
+                      service.big
+                        ? 'h-28 w-28 text-[#C99018]/[0.08] md:h-40 md:w-40'
+                        : 'h-20 w-20 text-[var(--color-gold)]/[0.08] md:h-24 md:w-24'
                     }`}
-                  >
-                    {service.title}
-                  </h3>
-                  {(service.big || service.wide) && (
-                    <p
-                      className={`mt-0.5 max-w-md truncate text-[11px] text-white/75 ${
-                        service.wide ? 'hidden md:block' : ''
+                  />
+
+                  <div className="relative z-10 flex items-start justify-between gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium tracking-wider uppercase ${
+                        service.big
+                          ? 'bg-white/10 text-[var(--color-gold-light)]'
+                          : 'bg-[var(--color-cream-soft)] text-[var(--color-ink-muted)]'
                       }`}
                     >
-                      {service.summary}
-                    </p>
+                      <span>{service.number}</span>
+                      {service.big && <span className="hidden sm:inline">· {tag}</span>}
+                    </span>
+
+                    <span
+                      className={`flex shrink-0 items-center justify-center rounded-xl border ${
+                        service.big
+                          ? 'h-9 w-9 border-[#C99018]/35 bg-[#C99018]/15 text-[#E5C158] md:h-11 md:w-11 md:rounded-2xl'
+                          : 'h-8 w-8 border-[#E7DCC8] bg-[#FAF5EB] text-[#B88214] md:h-9 md:w-9'
+                      }`}
+                    >
+                      <Icon
+                        className={service.big ? 'h-4 w-4 md:h-5 md:w-5' : 'h-4 w-4'}
+                        strokeWidth={1.65}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+
+                  <div className="relative z-10">
+                    <h3
+                      className={`font-medium leading-tight ${
+                        service.big
+                          ? 'text-base text-white md:text-2xl'
+                          : 'text-[13px] text-[var(--color-ink)] md:text-[15px]'
+                      }`}
+                    >
+                      {service.title}
+                    </h3>
+
+                    {service.big ? (
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 md:mt-2.5">
+                        {service.focusAreas.map((area) => (
+                          <span
+                            key={area}
+                            className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-[#FAF7F2]/80"
+                          >
+                            {area}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="mt-1 truncate text-[11px] text-[var(--color-ink-muted)]">
+                        {tag}
+                      </p>
+                    )}
+
+                    {service.wide && (
+                      <div className="mt-1.5 hidden flex-wrap gap-1.5 md:flex">
+                        {service.focusAreas.slice(0, 2).map((area) => (
+                          <span
+                            key={area}
+                            className="rounded-full border border-[var(--color-border)] bg-[var(--color-cream-soft)] px-2 py-0.5 text-[10px] text-[var(--color-ink-muted)]"
+                          >
+                            {area}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </button>
+
+                {/* Hover / Tap Details Surface (shows details cleanly instead of an image) */}
+                <AnimatePresence>
+                  {isActive && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className={`absolute inset-0 z-20 flex flex-col justify-between bg-[#181512] text-[#FAF7F2] ${
+                        service.big ? 'p-4 md:p-6' : 'p-3 md:p-3.5'
+                      }`}
+                    >
+                      <div className="min-h-0">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex min-w-0 items-center gap-1.5">
+                            <Icon
+                              className="h-3.5 w-3.5 shrink-0 text-[#E5C158]"
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                            <span className="truncate text-[11px] font-semibold tracking-wide text-[#E5C158] md:text-xs">
+                              {service.title}
+                            </span>
+                          </div>
+                          {!isDesktop && (
+                            <button
+                              type="button"
+                              aria-label={`Close ${service.title} details`}
+                              onClick={() => setActiveId(null)}
+                              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/75 hover:bg-white/20"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          )}
+                        </div>
+
+                        <p
+                          className={`mt-1.5 text-[#FAF7F2]/85 ${
+                            service.big
+                              ? 'line-clamp-2 text-xs leading-relaxed md:mt-2.5 md:line-clamp-4 md:text-[13px]'
+                              : service.wide
+                              ? 'line-clamp-3 text-[10.5px] leading-[1.35] md:line-clamp-2 md:text-xs md:leading-relaxed'
+                              : 'line-clamp-3 text-[10.5px] leading-[1.35] md:text-[11px] md:leading-[1.38]'
+                          }`}
+                        >
+                          {service.big ? service.details : service.summary}
+                        </p>
+
+                        {(service.big || service.wide) && (
+                          <div className="mt-2 hidden flex-wrap gap-1.5 md:flex">
+                            {service.focusAreas.map((area) => (
+                              <span
+                                key={area}
+                                className="rounded-full border border-[#C99018]/35 bg-[#C99018]/10 px-2.5 py-0.5 text-[10px] text-[#E5C158]"
+                              >
+                                {area}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mt-1.5 flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onOpenBooking(service.title)}
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[var(--color-gold)] px-2.5 py-1 text-[10px] font-semibold text-[#181512] transition-colors hover:bg-[var(--color-gold-light)] md:px-3 md:py-1 md:text-[11px]"
+                        >
+                          Book <ArrowRight className="h-3 w-3" strokeWidth={1.75} />
+                        </button>
+                        <Link
+                          to={`/services#${service.id}`}
+                          className={`inline-flex items-center gap-1 text-[10px] font-medium text-white/75 underline-offset-4 hover:text-[#E5C158] hover:underline md:text-[11px] ${
+                            service.big || service.wide ? '' : 'hidden sm:inline-flex'
+                          }`}
+                        >
+                          View Photos <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
+                        </Link>
+                      </div>
+                    </motion.div>
                   )}
-                </div>
-              </motion.button>
+                </AnimatePresence>
+              </article>
             );
           })}
         </div>
