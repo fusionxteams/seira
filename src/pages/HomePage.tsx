@@ -278,8 +278,8 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                         </button>
                         <Link
                           to={`/services#${service.id}`}
-                          className={`inline-flex items-center gap-1 text-[10px] font-medium text-white/75 underline-offset-4 hover:text-[#E5C158] hover:underline md:text-[11px] ${
-                            service.big || service.wide ? '' : 'hidden sm:inline-flex'
+                          className={`items-center gap-1 whitespace-nowrap text-[10px] font-medium text-white/75 underline-offset-4 hover:text-[#E5C158] hover:underline md:text-[11px] ${
+                            service.big ? 'inline-flex' : 'hidden sm:inline-flex'
                           }`}
                         >
                           View Photos <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
