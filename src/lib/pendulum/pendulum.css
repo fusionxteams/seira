@@ -2,7 +2,7 @@
 .pd {
   --pd-font: "Prata", Georgia, serif;
   position: relative; display: block; overflow: hidden; isolation: isolate;
-  height: calc(100svh - 56px); min-height: 500px; max-height: 760px;
+  height: clamp(440px, 68svh, 580px);
   background: var(--pd-bg, #FAF7F2); color: var(--pd-paper, #181512);
 }
 .pd-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -47,6 +47,7 @@
   padding: 0 20px clamp(24px, 5vh, 46px); text-align: center; }
 
 @media (max-width: 700px) {
-  .pd-line { font-size: calc(clamp(32px, 9.6vw, 60px) * var(--pd-shrink, 1)); padding-top: 72px; padding-bottom: 22vh; }
+  .pd { height: clamp(410px, 60svh, 500px); }
+  .pd-line { font-size: calc(clamp(30px, 9vw, 56px) * var(--pd-shrink, 1)); padding-top: 64px; padding-bottom: 20vh; }
   .pd-line > span { max-width: 15ch; }
 }
