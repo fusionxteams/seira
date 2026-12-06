@@ -411,10 +411,10 @@ export function GalleryPage() {
           </button>
 
           <div
-            className="relative flex max-h-[90vh] w-[min(92vw,460px)] flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#181512] shadow-2xl"
+            className="relative flex max-h-[90vh] w-[min(92vw,420px)] flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#181512] shadow-2xl md:w-[min(92vw,820px)] md:flex-row"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-[min(52vh,400px)] w-full shrink-0 bg-[#141210]">
+            <div className="aspect-[4/5] max-h-[62vh] w-full shrink-0 bg-[#141210] md:h-[min(82vh,600px)] md:max-h-none md:w-auto">
               <ProofReveal
                 key={viewerItem.id}
                 beforeSrc={viewerItem.beforeImage}
@@ -428,7 +428,7 @@ export function GalleryPage() {
                 autoPlay
               />
             </div>
-            <div className="min-h-0 overflow-y-auto border-t border-white/10 px-5 py-4 text-white sm:px-6">
+            <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto border-t border-white/10 px-5 py-4 text-white sm:px-6 md:border-l md:border-t-0 md:p-7">
               <p className="text-[11px] uppercase tracking-[0.18em] text-[#E5C158]">
                 {viewerItem.category} &middot; {String((viewerIndex ?? 0) + 1).padStart(2, '0')} /{' '}
                 {String(count).padStart(2, '0')}
