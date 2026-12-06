@@ -14,25 +14,25 @@ interface Stop {
 }
 
 const WIDE: Record<number, Stop> = {
-  [-1]: { x: -48, y: -32, s: 1.52, b: 12, o: 0 },
+  [-2]: { x: -18.5, y: 7, s: 0.56, b: 4.5, o: 0.36 },
+  [-1]: { x: -11.5, y: 3, s: 0.76, b: 1.8, o: 0.84 },
   0: { x: 0, y: 0, s: 1, b: 0, o: 1 },
-  1: { x: 24, y: 6, s: 0.74, b: 2.2, o: 0.9 },
-  2: { x: 41, y: 11, s: 0.54, b: 5.5, o: 0.68 },
-  3: { x: 52, y: 15, s: 0.39, b: 9.5, o: 0.42 },
-  4: { x: 59, y: 18, s: 0.3, b: 14, o: 0 },
+  1: { x: 11.5, y: 3, s: 0.76, b: 1.8, o: 0.84 },
+  2: { x: 18.5, y: 7, s: 0.56, b: 4.5, o: 0.36 },
+  3: { x: 28, y: 12, s: 0.4, b: 9, o: 0 },
 };
 
 const NARROW: Record<number, Stop> = {
-  [-1]: { x: -72, y: -18, s: 1.44, b: 12, o: 0 },
+  [-2]: { x: -40, y: 8, s: 0.52, b: 5, o: 0 },
+  [-1]: { x: -24, y: 3, s: 0.74, b: 1.8, o: 0.78 },
   0: { x: 0, y: 0, s: 1, b: 0, o: 1 },
-  1: { x: 26, y: -5, s: 0.68, b: 2.4, o: 0.82 },
-  2: { x: 44, y: -9, s: 0.46, b: 6, o: 0.52 },
-  3: { x: 56, y: -12, s: 0.34, b: 10, o: 0 },
-  4: { x: 64, y: -14, s: 0.26, b: 14, o: 0 },
+  1: { x: 24, y: 3, s: 0.74, b: 1.8, o: 0.78 },
+  2: { x: 40, y: 8, s: 0.52, b: 5, o: 0 },
+  3: { x: 52, y: 12, s: 0.36, b: 9, o: 0 },
 };
 
 function at(stops: Record<number, Stop>, v: number): Stop {
-  return stops[Math.max(-1, Math.min(4, v))];
+  return stops[Math.max(-2, Math.min(3, v))];
 }
 
 const TONES = [
@@ -211,24 +211,27 @@ export function GalleryPage() {
           }}
         >
           {GALLERY_ITEMS.map((item, i) => {
-            const d = (i - cur + count) % count;
-            const slot = d === count - 1 ? -1 : d;
+            const rawDiff = (i - cur + count) % count;
+            const slot = rawDiff > count / 2 ? rawDiff - count : rawDiff;
             const p = at(narrow ? NARROW : WIDE, slot);
             const front = slot === 0;
-            const behind = slot > 0 && slot < 4;
+            const visibleSide =
+              !front &&
+              p.o > 0 &&
+              (narrow ? Math.abs(slot) === 1 : Math.abs(slot) <= 2);
             const spots = highlightsFor(item, i);
 
             return (
               <figure
                 key={item.id}
-                className={`rw-figure${front ? ' is-front cursor-zoom-in' : ''}${behind ? ' is-behind' : ''}`}
+                className={`rw-figure${front ? ' is-front cursor-zoom-in' : ''}${visibleSide ? ' is-behind' : ''}`}
                 aria-hidden={!front || undefined}
                 onClick={
                   front
                     ? () => {
                         if (!swiped.current) setViewerIndex(cur);
                       }
-                    : behind
+                    : visibleSide
                       ? () => {
                           if (!swiped.current) go(i);
                         }
@@ -243,8 +246,8 @@ export function GalleryPage() {
                     '--o': p.o,
                     '--i': i,
                     '--d': slot,
-                    zIndex: front ? 4 : 3 - Math.min(Math.max(slot, 0), 3),
-                    pointerEvents: front || behind ? 'auto' : 'none',
+                    zIndex: front ? 5 : 4 - Math.min(Math.abs(slot), 3),
+                    pointerEvents: front || visibleSide ? 'auto' : 'none',
                   } as CSSProperties
                 }
               >

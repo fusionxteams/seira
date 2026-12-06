@@ -31,32 +31,32 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
   }));
 
   return (
-    <section id="services-bento" className="bg-[var(--color-bg)] py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 md:px-12">
-        <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <section id="services-bento" className="bg-[var(--color-bg)] py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-4 md:px-10">
+        <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="text-xs font-medium tracking-widest text-[var(--color-gold)] uppercase">
               Our Disciplines
             </span>
-            <h2 className="mt-2 max-w-xl text-3xl leading-[1.08] tracking-[-0.02em] text-[var(--color-ink)] md:text-[2.75rem]">
+            <h2 className="mt-1.5 max-w-xl text-2xl leading-[1.08] tracking-[-0.02em] text-[var(--color-ink)] md:text-[2.35rem]">
               Aesthetic Care,<br className="hidden md:block" /> Designed Around You
             </h2>
           </div>
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 self-start rounded-full border border-[var(--color-border)] bg-white px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-cream-soft)] md:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-[var(--color-border)] bg-white px-4 py-2 text-xs font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-cream-soft)] md:self-auto md:text-sm"
           >
-            All Services <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            All Services <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:auto-rows-[300px] sm:grid-cols-2 md:auto-rows-[320px] md:grid-cols-4">
+        <div className="grid auto-rows-[176px] grid-cols-2 gap-2.5 sm:auto-rows-[196px] sm:gap-3 md:auto-rows-[205px] md:grid-cols-4 md:gap-3.5">
           {cards.map((service) => {
             const isHovered = hovered === service.id;
             const colSpan = service.big
-              ? 'sm:col-span-2 sm:row-span-2'
+              ? 'col-span-2 row-span-1 md:row-span-2'
               : service.wide
-              ? 'sm:col-span-2'
+              ? 'col-span-2'
               : 'col-span-1';
 
             if (service.wide) {
@@ -67,7 +67,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                   onClick={() => onOpenBooking(service.title)}
                   onHoverStart={() => setHovered(service.id)}
                   onHoverEnd={() => setHovered(null)}
-                  className={`group relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] sm:aspect-auto sm:h-full md:rounded-3xl ${colSpan}`}
+                  className={`group relative h-full w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${colSpan}`}
                   whileTap={{ scale: 0.98 }}
                 >
                   <motion.div
@@ -79,33 +79,36 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                       afterSrc={service.wideImage ?? service.image}
                       alt={service.title}
                       aspectRatio={16 / 9}
-                      objectPosition="50% 8%"
+                      objectPosition="50% 10%"
                       compact
                     />
                   </motion.div>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181512]/90 via-[#181512]/25 to-transparent" />
-                  <span className="absolute left-3 top-3 z-20 rounded-full bg-[#181512]/80 px-2.5 py-0.5 text-[11px] font-medium tracking-wider text-white backdrop-blur-sm md:left-4 md:top-4">
+                  <span className="absolute left-2.5 top-2.5 z-20 rounded-full bg-[#181512]/80 px-2 py-0.5 text-[10px] font-medium tracking-wider text-white backdrop-blur-sm md:left-3.5 md:top-3.5 md:text-[11px]">
                     {service.number}
                   </span>
                   <motion.span
-                    className="absolute right-3 top-3 z-20 rounded-full bg-[var(--color-gold)] px-3 py-1 text-[11px] font-semibold text-[#181512] shadow md:right-4 md:top-4"
+                    className="absolute right-2.5 top-2.5 z-20 rounded-full bg-[var(--color-gold)] px-2.5 py-0.5 text-[10px] font-semibold text-[#181512] shadow md:right-3.5 md:top-3.5 md:text-[11px]"
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -6 }}
                     transition={{ duration: 0.22 }}
                   >
                     Book →
                   </motion.span>
-                  <div className="absolute bottom-0 left-0 right-0 z-10 p-4 md:p-5">
-                    <h3 className="text-base font-medium leading-tight text-white md:text-lg">
+                  <div className="absolute bottom-0 left-0 right-0 z-10 p-3 md:p-4">
+                    <h3 className="text-sm font-medium leading-tight text-white md:text-base">
                       {service.title}
                     </h3>
-                    <p className="mt-1 line-clamp-1 max-w-lg text-xs text-white/75">
+                    <p className="mt-0.5 line-clamp-1 max-w-lg text-[11px] text-white/75">
                       {service.summary}
                     </p>
                   </div>
                 </motion.button>
               );
             }
+
+            const cardImg = service.big ? (service.previewImage ?? service.image) : service.image;
+            const cardRatio = service.big ? 4 / 3 : (service.aspectRatio ?? 1);
 
             return (
               <motion.button
@@ -114,44 +117,43 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                 onClick={() => onOpenBooking(service.title)}
                 onHoverStart={() => setHovered(service.id)}
                 onHoverEnd={() => setHovered(null)}
-                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] md:rounded-3xl ${colSpan}`}
+                className={`group relative h-full w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${colSpan}`}
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="relative aspect-square w-full overflow-hidden bg-[#181512] sm:aspect-auto sm:flex-1">
-                  <motion.div
-                    className="h-full w-full"
-                    animate={{ scale: isHovered ? 1.04 : 1 }}
-                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <ProofReveal
-                      afterSrc={service.image}
-                      alt={service.title}
-                      aspectRatio={1}
-                      compact
-                    />
-                  </motion.div>
-                  <span className="absolute left-3 top-3 z-20 rounded-full bg-[#181512]/80 px-2.5 py-0.5 text-[11px] font-medium tracking-wider text-white backdrop-blur-sm md:left-4 md:top-4">
-                    {service.number}
-                  </span>
-                  <motion.span
-                    className="absolute right-3 top-3 z-20 rounded-full bg-[var(--color-gold)] px-3 py-1 text-[11px] font-semibold text-[#181512] shadow md:right-4 md:top-4"
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -6 }}
-                    transition={{ duration: 0.22 }}
-                  >
-                    Book →
-                  </motion.span>
-                </div>
-
-                <div className="border-t border-[#D4A64A]/25 bg-[#181512] px-4 py-3 md:px-5 md:py-3.5">
+                <motion.div
+                  className="h-full w-full"
+                  animate={{ scale: isHovered ? 1.04 : 1 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <ProofReveal
+                    afterSrc={cardImg}
+                    alt={service.title}
+                    aspectRatio={cardRatio}
+                    objectPosition={service.id === 'semi-permanent-makeup' ? '50% 42%' : '50% 18%'}
+                    compact
+                  />
+                </motion.div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181512]/90 via-[#181512]/25 to-transparent" />
+                <span className="absolute left-2.5 top-2.5 z-20 rounded-full bg-[#181512]/80 px-2 py-0.5 text-[10px] font-medium tracking-wider text-white backdrop-blur-sm md:left-3 md:top-3 md:text-[11px]">
+                  {service.number}
+                </span>
+                <motion.span
+                  className="absolute right-2.5 top-2.5 z-20 rounded-full bg-[var(--color-gold)] px-2.5 py-0.5 text-[10px] font-semibold text-[#181512] shadow md:right-3 md:top-3 md:text-[11px]"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -6 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  Book →
+                </motion.span>
+                <div className="absolute bottom-0 left-0 right-0 z-10 p-3 md:p-3.5">
                   <h3
                     className={`font-medium leading-tight text-white ${
-                      service.big ? 'text-lg md:text-xl' : 'text-sm md:text-base'
+                      service.big ? 'text-sm md:text-lg' : 'text-xs sm:text-sm'
                     }`}
                   >
                     {service.title}
                   </h3>
-                  <p className="mt-1.5 line-clamp-1 text-xs text-white/70">
+                  <p className="mt-0.5 hidden line-clamp-1 text-[11px] text-white/75 sm:block">
                     {service.summary}
                   </p>
                 </div>
@@ -206,8 +208,8 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         </div>
       </PendulumHero>
 
-      {/* 2. Kinetic Infinite Ticker (GitHub version) */}
-      <div className="overflow-hidden border-y border-[var(--color-espresso)]/20 bg-[var(--color-ink)] py-4 text-[var(--color-gold-light)]">
+      {/* 2. Kinetic Infinite Ticker + Editorial Trust Banner Right Below Pendulum */}
+      <div className="overflow-hidden border-y border-[var(--color-espresso)]/25 bg-[var(--color-ink)] py-3.5 text-[var(--color-gold-light)]">
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
           transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
@@ -215,20 +217,53 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         >
           {[...SERVICES, ...SERVICES].map((s, idx) => (
             <span key={`${s.id}-${idx}`} className="inline-flex items-center gap-8">
-              <span className="font-[var(--font-display)] text-base">{s.title}</span>
+              <span className="font-[var(--font-display)] text-sm md:text-base">{s.title}</span>
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true" />
             </span>
           ))}
         </motion.div>
       </div>
 
-      {/* 3. Modern Bento-Grid Treatment Showcase (GitHub version) */}
+      {/* 2b. Compact Clinical Assurance & Credentials Banner */}
+      <section className="border-b border-[var(--color-border)] bg-[var(--color-cream-soft)] py-5 md:py-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center md:px-10">
+          <div className="grid w-full grid-cols-2 gap-4 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-8">
+            {[
+              { stat: '10+ Yrs', label: 'Clinical Care' },
+              { stat: '5,000+', label: 'Patients Treated' },
+              { stat: '07', label: 'Specialist Divisions' },
+              { stat: '96%', label: 'Satisfaction' },
+            ].map((item) => (
+              <div key={item.label} className="flex items-baseline gap-2">
+                <span className="font-[var(--font-display)] text-lg text-[var(--color-gold)] md:text-xl">
+                  {item.stat}
+                </span>
+                <span className="text-[11px] tracking-wide text-[var(--color-ink-muted)] uppercase">
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenBooking()}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--color-espresso)]/25 bg-[var(--color-ink)] px-4 py-2 text-xs font-medium text-[var(--color-cream)] transition-colors hover:bg-[var(--color-gold)] hover:text-[#181512]"
+            >
+              Private Consultation
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Modern Bento-Grid Treatment Showcase */}
       <ServicesBentoGrid onOpenBooking={onOpenBooking} />
 
-      {/* 4. Dark Glass Full-Width Horizontal Band (GitHub version) */}
-      <section className="relative overflow-hidden bg-[var(--color-ink)] py-14 md:py-20">
+      {/* 4. Dark Glass Full-Width Horizontal Band */}
+      <section className="relative overflow-hidden bg-[var(--color-ink)] py-12 md:py-16">
         <img
-          src="/images/clinic-interior.jpeg"
+          src={`${import.meta.env.BASE_URL}images/clinic-interior.jpeg`}
           alt="Seira Wellness clinic reception"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />

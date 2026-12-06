@@ -5,7 +5,7 @@
   --ease: cubic-bezier(0.65, 0, 0.15, 1);
   --soft: cubic-bezier(0.2, 0.8, 0.2, 1);
   --pad: clamp(20px, 3vw, 48px);
-  --fh: min(56svh, 44vw);
+  --fh: min(50svh, 36vw);
   --fx: 50%;
   --fy: 13svh;
   position: relative;
@@ -193,10 +193,10 @@
   height: 100%;
   width: 100%;
   overflow: hidden;
-  border-radius: 44% 44% 20px 20px / 28% 28% 20px 20px;
-  border: 1px solid rgba(184, 134, 45, 0.45);
+  border-radius: 18px;
+  border: 1px solid rgba(184, 134, 45, 0.42);
   background: #181512;
-  box-shadow: 0 28px 64px rgba(24, 21, 18, 0.18);
+  box-shadow: 0 26px 60px rgba(24, 21, 18, 0.16);
 }
 .rw-img {
   display: block;
@@ -204,13 +204,6 @@
   width: 100%;
   object-fit: cover;
   pointer-events: none;
-}
-
-.rw-frame span {
-  left: 50% !important;
-  right: auto !important;
-  top: 14px !important;
-  transform: translateX(-50%);
 }
 
 /* Interactive marker dots on the front frame */
@@ -278,8 +271,8 @@
   position: absolute;
   left: var(--pad);
   bottom: clamp(24px, 4svh, 48px);
-  width: min(22.5vw, 310px);
-  z-index: 5;
+  width: min(18.5vw, 255px);
+  z-index: 6;
 }
 .rw-look > * {
   animation: rw-rise 0.85s var(--soft) backwards;
@@ -515,8 +508,8 @@
 
 @media (max-width: 820px) {
   .rw {
-    --fh: min(35svh, 72vw);
-    --fx: 45%;
+    --fh: min(34svh, 66vw);
+    --fx: 50%;
     --fy: 47svh;
     min-height: 740px;
   }

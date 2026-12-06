@@ -23,13 +23,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+const resolveAsset = (path: string) => {
+  const base = import.meta.env.BASE_URL;
+  return path.startsWith(base) ? path : `${base}${path.replace(/^\//, '')}`;
+};
+
 const FILMSTRIP_IMAGES = [
-  { src: '/images/proof/16x10/clinic-interior-after.jpg', alt: 'Seira Wellness reception' },
-  { src: '/images/proof/16x10/07-qswitch-laser-resurfacing-after.jpg', alt: 'Q-Switch laser skin suite' },
-  { src: '/images/proof/16x10/02-semi-permanent-brow-artistry-after.jpg', alt: 'Precision brow architecture' },
-  { src: '/images/proof/16x10/05-pigmentation-laser-clearance-after.jpg', alt: 'Laser pigmentation clearance' },
-  { src: '/images/proof/16x10/08-body-contouring-80kg-to-63kg-after.jpg', alt: 'Body contouring results' },
-  { src: '/images/proof/16x10/03-lip-contour-rejuvenation-after.jpg', alt: 'Lip contour rejuvenation' },
+  { src: resolveAsset('/images/proof/16x10/clinic-interior-after.jpg'), alt: 'Seira Wellness reception' },
+  { src: resolveAsset('/images/proof/16x10/07-qswitch-laser-resurfacing-after.jpg'), alt: 'Q-Switch laser skin suite' },
+  { src: resolveAsset('/images/proof/16x10/02-semi-permanent-brow-artistry-after.jpg'), alt: 'Precision brow architecture' },
+  { src: resolveAsset('/images/proof/16x10/05-pigmentation-laser-clearance-after.jpg'), alt: 'Laser pigmentation clearance' },
+  { src: resolveAsset('/images/proof/16x10/08-body-contouring-80kg-to-63kg-after.jpg'), alt: 'Body contouring results' },
+  { src: resolveAsset('/images/proof/16x10/03-lip-contour-rejuvenation-after.jpg'), alt: 'Lip contour rejuvenation' },
 ];
 
 interface StandardMedia {
@@ -44,12 +49,12 @@ interface StandardMedia {
 const STANDARDS_MEDIA: StandardMedia[] = [
   { afterImage: '/images/proof/4x3/clinic-interior-after.jpg', aspectRatio: 4 / 3 },
   {
-    afterImage: PROOF_CASES.hair02.afterImage,
-    beforeImage: PROOF_CASES.hair02.beforeImage,
-    revealMode: PROOF_CASES.hair02.revealMode,
-    beforeLabel: PROOF_CASES.hair02.beforeLabel,
-    afterLabel: PROOF_CASES.hair02.afterLabel,
-    aspectRatio: PROOF_CASES.hair02.aspectRatio,
+    afterImage: PROOF_CASES.hair01.afterImage,
+    beforeImage: PROOF_CASES.hair01.beforeImage,
+    revealMode: PROOF_CASES.hair01.revealMode,
+    beforeLabel: PROOF_CASES.hair01.beforeLabel,
+    afterLabel: PROOF_CASES.hair01.afterLabel,
+    aspectRatio: PROOF_CASES.hair01.aspectRatio,
   },
   {
     afterImage: PROOF_CASES.skin01.afterImage,
@@ -76,12 +81,12 @@ const STANDARDS_MEDIA: StandardMedia[] = [
     aspectRatio: PROOF_CASES.skin08.aspectRatio,
   },
   {
-    afterImage: PROOF_CASES.skin07.afterImage,
-    beforeImage: PROOF_CASES.skin07.beforeImage,
-    revealMode: PROOF_CASES.skin07.revealMode,
-    beforeLabel: PROOF_CASES.skin07.beforeLabel,
-    afterLabel: PROOF_CASES.skin07.afterLabel,
-    aspectRatio: PROOF_CASES.skin07.aspectRatio,
+    afterImage: PROOF_CASES.skin04.afterImage,
+    beforeImage: PROOF_CASES.skin04.beforeImage,
+    revealMode: PROOF_CASES.skin04.revealMode,
+    beforeLabel: PROOF_CASES.skin04.beforeLabel,
+    afterLabel: PROOF_CASES.skin04.afterLabel,
+    aspectRatio: PROOF_CASES.skin04.aspectRatio,
   },
 ];
 
@@ -128,6 +133,7 @@ export function AboutPage() {
       return;
     }
 
+    let mm: gsap.MatchMedia | null = null;
     let ctx: gsap.Context | null = null;
     let killed = false;
     let heroLayer: HTMLElement | null = null;
@@ -151,19 +157,22 @@ export function AboutPage() {
         });
         heroLayer = b.layer;
 
-        // 2. GSAP ScrollTrigger pinned horizontal filmstrip (scroll down = right->left, scroll up = left->right)
-        gsap.to(trackEl, {
-          x: () => -getMaxScroll(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: stripEl,
-            start: window.innerWidth < 768 ? 'top 76px' : 'top 80px',
-            end: () => `+=${Math.max(1, getMaxScroll())}`,
-            pin: true,
-            scrub: 0.4,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-          },
+        // 2. Desktop-only pinned horizontal filmstrip; mobile allows simultaneous free X swipe + natural Y scroll
+        mm = gsap.matchMedia();
+        mm.add('(min-width: 768px)', () => {
+          gsap.to(trackEl, {
+            x: () => -getMaxScroll(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stripEl,
+              start: 'top 80px',
+              end: () => `+=${Math.max(1, getMaxScroll())}`,
+              pin: true,
+              scrub: 0.4,
+              invalidateOnRefresh: true,
+              anticipatePin: 1,
+            },
+          });
         });
 
         // 3. IntersectionObserver scaffold builds for Philosophy & Standards
@@ -209,6 +218,7 @@ export function AboutPage() {
       window.clearTimeout(settleTimer);
       window.removeEventListener('resize', onResize);
       observers.forEach((o) => o.disconnect());
+      mm?.revert();
       ctx?.revert();
       heroLayer?.remove();
     };
@@ -233,8 +243,11 @@ export function AboutPage() {
           </h1>
         </div>
 
-        {/* Horizontal Filmstrip — moves right-to-left on scroll down, zero scrollbar */}
-        <div ref={viewportRef} className="mt-4 overflow-hidden md:mt-8">
+        {/* Horizontal Filmstrip — free touch X + Y multidirectional scroll on mobile, pinned scroll on desktop */}
+        <div
+          ref={viewportRef}
+          className="mt-4 overflow-x-auto touch-pan-x touch-pan-y overscroll-x-contain snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-8 md:overflow-hidden"
+        >
           <ImageViewer>
             <div
               ref={trackRef}
@@ -246,7 +259,7 @@ export function AboutPage() {
               {FILMSTRIP_IMAGES.map((img) => (
                 <div
                   key={img.src}
-                  className="w-[78vw] shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-80 md:w-[400px]"
+                  className="w-[74vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-80 md:w-[400px]"
                 >
                   <img
                     src={img.src}
@@ -258,6 +271,9 @@ export function AboutPage() {
             </div>
           </ImageViewer>
         </div>
+        <p className="mt-2 px-6 text-[11px] font-medium tracking-wider text-[var(--color-gold)] uppercase md:hidden">
+          Swipe sideways &middot; Scroll down freely
+        </p>
 
         {/* Subtitle & Details Below */}
         <div className="mx-auto mt-5 w-full max-w-7xl px-6 md:mt-8 md:px-12">
@@ -473,7 +489,7 @@ export function AboutPage() {
             <div data-b="reveal" data-label="Standards Deck">
               <CardDeck
                 label="Why choose Seira Wellness"
-                height={530}
+                height={435}
                 items={WHY_CHOOSE_ITEMS.map((item, idx) => ({
                   id: item.number,
                   number: item.number,
@@ -485,8 +501,8 @@ export function AboutPage() {
                 renderCard={(item) => (
                   <div className="flex h-full flex-col overflow-hidden bg-white">
                     <div
-                      style={{ aspectRatio: String(item.media.aspectRatio ?? 1) }}
-                      className="w-full shrink-0 overflow-hidden bg-[#181512]"
+                      style={{ aspectRatio: String(item.media.aspectRatio ?? 4 / 3) }}
+                      className="max-h-[240px] w-full shrink-0 overflow-hidden bg-[#181512]"
                     >
                       <ProofReveal
                         beforeSrc={item.media.beforeImage}
@@ -502,15 +518,15 @@ export function AboutPage() {
                         compact
                       />
                     </div>
-                    <div className="flex flex-1 flex-col justify-between p-6">
+                    <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                       <div>
                         <div className="flex items-baseline justify-between gap-2">
-                          <h3 className="text-2xl text-[var(--color-ink)]">{item.title}</h3>
-                          <span className="font-[var(--font-display)] text-lg text-[var(--color-gold)]">
+                          <h3 className="text-xl text-[var(--color-ink)]">{item.title}</h3>
+                          <span className="font-[var(--font-display)] text-base text-[var(--color-gold)]">
                             {item.number}
                           </span>
                         </div>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                        <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-muted)] sm:text-sm">
                           {item.description}
                         </p>
                       </div>

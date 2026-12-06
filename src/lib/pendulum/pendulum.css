@@ -2,7 +2,7 @@
 .pd {
   --pd-font: "Prata", Georgia, serif;
   position: relative; display: block; overflow: hidden; isolation: isolate;
-  height: 100vh; height: 100svh; min-height: 540px;
+  height: calc(100svh - 56px); min-height: 500px; max-height: 760px;
   background: var(--pd-bg, #FAF7F2); color: var(--pd-paper, #181512);
 }
 .pd-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none;

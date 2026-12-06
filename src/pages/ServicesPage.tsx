@@ -298,7 +298,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: EASE }}
+            transition={{ duration: 0.16, ease: EASE }}
             className="mg-layout"
             aria-label="Magnetic treatment showcase"
           >
@@ -389,7 +389,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.35, ease: EASE }}
+            transition={{ duration: 0.16, ease: EASE }}
             className="mg-spot"
           >
             <div className="mg-spot-bar">
@@ -418,7 +418,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   className="mg-spot-visual"
                   style={{
                     aspectRatio: String(activeProof.aspectRatio ?? 1),
-                    maxWidth: (activeProof.aspectRatio ?? 1) > 1.15 ? '540px' : '460px',
+                    maxWidth: (activeProof.aspectRatio ?? 1) > 1.15 ? '380px' : '310px',
                   }}
                 >
                   <ProofReveal
