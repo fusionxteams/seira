@@ -198,10 +198,12 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
 
                     {service.big ? (
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5 md:mt-2.5">
-                        {service.focusAreas.map((area) => (
+                        {service.focusAreas.map((area, areaIdx) => (
                           <span
                             key={area}
-                            className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-[#FAF7F2]/80"
+                            className={`rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-[#FAF7F2]/80 ${
+                              areaIdx === 2 ? 'hidden sm:inline-block' : ''
+                            }`}
                           >
                             {area}
                           </span>
