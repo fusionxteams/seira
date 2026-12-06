@@ -393,7 +393,7 @@ export function GalleryPage() {
             type="button"
             aria-label="Close fullscreen view"
             onClick={() => setViewerIndex(null)}
-            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition hover:bg-white hover:text-black"
+            className="absolute right-4 top-4 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/35 bg-[#181512]/90 text-white shadow-lg transition hover:bg-white hover:text-black"
           >
             <X className="h-5 w-5" />
           </button>
@@ -405,16 +405,16 @@ export function GalleryPage() {
               e.stopPropagation();
               setViewerIndex((prev) => (prev === null ? 0 : (prev - 1 + count) % count));
             }}
-            className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition hover:bg-white hover:text-black"
+            className="absolute left-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/35 bg-[#181512]/90 text-white shadow-lg transition hover:bg-white hover:text-black sm:left-5"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
 
           <div
-            className="relative max-h-[90vh] w-[min(88vw,440px)] overflow-hidden rounded-2xl border border-white/15 bg-[#181512] shadow-2xl"
+            className="relative flex max-h-[90vh] w-[min(92vw,460px)] flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#181512] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="aspect-[4/5] w-full bg-[#181512]">
+            <div className="h-[min(52vh,400px)] w-full shrink-0 bg-[#141210]">
               <ProofReveal
                 key={viewerItem.id}
                 beforeSrc={viewerItem.beforeImage}
@@ -428,8 +428,8 @@ export function GalleryPage() {
                 autoPlay
               />
             </div>
-            <div className="border-t border-white/10 px-6 py-4 text-white">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#d4a64a]">
+            <div className="min-h-0 overflow-y-auto border-t border-white/10 px-5 py-4 text-white sm:px-6">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#E5C158]">
                 {viewerItem.category} &middot; {String((viewerIndex ?? 0) + 1).padStart(2, '0')} /{' '}
                 {String(count).padStart(2, '0')}
                 {viewerItem.beforeImage && (
@@ -442,8 +442,12 @@ export function GalleryPage() {
                   </>
                 )}
               </p>
-              <h3 className="mt-1 font-serif text-2xl">{viewerItem.title}</h3>
-              <p className="mt-1 text-sm text-white/75">{viewerItem.caption}</p>
+              <h3 className="mt-1 font-serif text-lg leading-snug text-white sm:text-xl">
+                {viewerItem.title}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-white/80 sm:text-sm">
+                {viewerItem.caption}
+              </p>
             </div>
           </div>
 
@@ -454,7 +458,7 @@ export function GalleryPage() {
               e.stopPropagation();
               setViewerIndex((prev) => (prev === null ? 0 : (prev + 1) % count));
             }}
-            className="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition hover:bg-white hover:text-black"
+            className="absolute right-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/35 bg-[#181512]/90 text-white shadow-lg transition hover:bg-white hover:text-black sm:right-5"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

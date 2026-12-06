@@ -315,7 +315,7 @@ export function ProofReveal({
 
           {interactive && !compact && (
             <div
-              className="absolute bottom-2.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-white/20 bg-[#181512]/84 p-1 backdrop-blur-md"
+              className="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-[#E5C158]/55 bg-[#141210]/95 p-1 shadow-[0_6px_20px_rgba(0,0,0,0.45)] backdrop-blur-md"
               onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => e.stopPropagation()}
             >
@@ -325,8 +325,8 @@ export function ProofReveal({
                   markInteracted();
                   setSplit(92);
                 }}
-                className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] transition ${
-                  clamped >= 78 ? 'bg-[#D4A64A] text-[#181512]' : 'text-white/85 hover:text-white'
+                className={`cursor-pointer whitespace-nowrap rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition sm:text-[11px] ${
+                  clamped >= 78 ? 'bg-[#E5C158] text-[#141210]' : 'text-[#FAF7F2] hover:bg-white/15'
                 }`}
               >
                 Before
@@ -337,10 +337,10 @@ export function ProofReveal({
                   markInteracted();
                   setSplit(50);
                 }}
-                className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] transition ${
+                className={`cursor-pointer whitespace-nowrap rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition sm:text-[11px] ${
                   clamped > 22 && clamped < 78
-                    ? 'bg-white/20 text-white'
-                    : 'text-white/85 hover:text-white'
+                    ? 'bg-white/25 text-white'
+                    : 'text-[#FAF7F2] hover:bg-white/15'
                 }`}
               >
                 Split
@@ -351,8 +351,8 @@ export function ProofReveal({
                   markInteracted();
                   setSplit(8);
                 }}
-                className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] transition ${
-                  clamped <= 22 ? 'bg-[#D4A64A] text-[#181512]' : 'text-white/85 hover:text-white'
+                className={`cursor-pointer whitespace-nowrap rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition sm:text-[11px] ${
+                  clamped <= 22 ? 'bg-[#E5C158] text-[#141210]' : 'text-[#FAF7F2] hover:bg-white/15'
                 }`}
               >
                 After
@@ -378,8 +378,8 @@ export function ProofReveal({
         </span>
 
         <div
-          className={`absolute z-30 flex items-center gap-1 whitespace-nowrap rounded-full border border-white/20 bg-[#181512]/84 p-1 backdrop-blur-md ${
-            compact ? 'bottom-2.5 right-2.5' : 'bottom-2.5 left-1/2 -translate-x-1/2'
+          className={`absolute z-30 flex items-center gap-1 whitespace-nowrap rounded-full border border-[#E5C158]/55 bg-[#141210]/95 p-1 shadow-[0_6px_20px_rgba(0,0,0,0.45)] backdrop-blur-md ${
+            compact ? 'bottom-2.5 right-2.5' : 'bottom-3 left-1/2 -translate-x-1/2'
           }`}
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
@@ -390,9 +390,9 @@ export function ProofReveal({
               markInteracted();
               setShowing('before');
             }}
-            className={`whitespace-nowrap rounded-full font-medium uppercase tracking-[0.12em] transition ${
-              compact ? 'px-2 py-0.5 text-[9px]' : 'px-3 py-0.5 text-[10px]'
-            } ${!isAfter ? 'bg-[#FAF7F2] text-[#181512]' : 'text-white/85 hover:text-white'}`}
+            className={`cursor-pointer whitespace-nowrap rounded-full font-semibold uppercase tracking-[0.12em] transition ${
+              compact ? 'px-2.5 py-1 text-[10px]' : 'px-3.5 py-1 text-[10px] sm:text-[11px]'
+            } ${!isAfter ? 'bg-[#FAF7F2] text-[#141210]' : 'text-[#FAF7F2] hover:bg-white/15'}`}
           >
             Before
           </button>
@@ -402,9 +402,9 @@ export function ProofReveal({
               markInteracted();
               setShowing('after');
             }}
-            className={`whitespace-nowrap rounded-full font-medium uppercase tracking-[0.12em] transition ${
-              compact ? 'px-2 py-0.5 text-[9px]' : 'px-3 py-0.5 text-[10px]'
-            } ${isAfter ? 'bg-[#D4A64A] text-[#181512]' : 'text-white/85 hover:text-white'}`}
+            className={`cursor-pointer whitespace-nowrap rounded-full font-semibold uppercase tracking-[0.12em] transition ${
+              compact ? 'px-2.5 py-1 text-[10px]' : 'px-3.5 py-1 text-[10px] sm:text-[11px]'
+            } ${isAfter ? 'bg-[#E5C158] text-[#141210]' : 'text-[#FAF7F2] hover:bg-white/15'}`}
           >
             After
           </button>
