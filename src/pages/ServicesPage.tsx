@@ -327,14 +327,11 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               }}
             >
               <div className="mg-spec" aria-hidden="true" />
-              <div
-                className="mg-preview-media"
-                style={{ aspectRatio: String(previewService.aspectRatio ?? 1) }}
-              >
+              <div className="mg-preview-media">
                 <ProofReveal
                   afterSrc={previewService.previewImage ?? previewService.image}
                   alt={previewService.title}
-                  aspectRatio={previewService.aspectRatio}
+                  aspectRatio={4 / 3}
                   compact
                 />
               </div>
