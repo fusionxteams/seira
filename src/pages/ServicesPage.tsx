@@ -1,17 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Calendar, Check } from 'lucide-react';
 import { LiquidTabs } from '@/components/liquid-tabs';
 import { ProofReveal } from '@/components/ProofReveal';
-import {
-  AcupunctureIcon,
-  CounsellingIcon,
-  GeneralPhysicianIcon,
-  PhysiotherapyIcon,
-  ReflexologyIcon,
-  type TreatmentIconProps,
-} from '@/components/TreatmentIcons';
 import { SERVICES, type ProofCase, type ServiceItem } from '../data/siteData';
 import '../lib/magnetic/magnetic.css';
 
@@ -34,14 +26,6 @@ const GROUP_LABELS: Record<CategoryKey, string> = {
   face: 'Face & Aesthetics',
   body: 'Skin & Body',
   allied: 'Holistic & Medical',
-};
-
-const ALLIED_ICONS: Record<string, ComponentType<TreatmentIconProps>> = {
-  acupuncture: AcupunctureIcon,
-  counselling: CounsellingIcon,
-  physiotherapy: PhysiotherapyIcon,
-  'general-physician': GeneralPhysicianIcon,
-  reflexology: ReflexologyIcon,
 };
 
 function getCategoryOf(serviceId: string): CategoryKey {
@@ -406,16 +390,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                     <div className="mg-spec" aria-hidden="true" />
                     <div className="mg-arc-left">
                       <div className="mg-capsule-orb">
-                        {(() => {
-                          const AlliedIcon = ALLIED_ICONS[srv.id];
-                          return AlliedIcon ? (
-                            <span className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#FFFDF9]">
-                              <AlliedIcon className="h-6 w-6" aria-hidden="true" />
-                            </span>
-                          ) : (
-                            <img src={imgUrl(srv.image)} alt={srv.title} />
-                          );
-                        })()}
+                        <img src={imgUrl(srv.image)} alt={srv.title} />
                       </div>
                       <div className="min-w-0">
                         <span className="mg-capsule-num">{srv.number}</span>

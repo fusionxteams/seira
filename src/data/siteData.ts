@@ -406,14 +406,14 @@ export const SERVICES: ServiceItem[] = [
       'Targeted musculoskeletal rehabilitation, posture correction, and mobility recovery designed to ease joint stiffness, neck/back pain, and muscular strain.',
     details:
       'Structured manual therapy and guided movement protocols tailored to restore strength, alignment, and pain-free daily function.',
-    image: '/images/holistic/acu_treatment1.jpg',
-    previewImage: '/images/holistic/acu_treatment1.jpg',
+    image: '/images/holistic/physiotherapy.jpg',
+    previewImage: '/images/holistic/physiotherapy.jpg',
     aspectRatio: 4 / 3,
     proofGallery: [
       {
         id: 'holistic-physio',
         title: 'Musculoskeletal & Spine Rehabilitation',
-        afterImage: '/images/holistic/acu_treatment1.jpg',
+        afterImage: '/images/holistic/physiotherapy.jpg',
         revealMode: 'fade',
         aspectRatio: 4 / 3,
       },
@@ -450,14 +450,14 @@ export const SERVICES: ServiceItem[] = [
       'Restorative pressure-point therapy targeting specific foot and meridian zones to improve circulation, release deep tension, and support natural balance.',
     details:
       'Calibrated therapeutic pressure techniques designed to complement physiotherapy, acupuncture, and holistic stress recovery.',
-    image: '/images/holistic/acu_hegu.jpg',
-    previewImage: '/images/holistic/acu_hegu.jpg',
+    image: '/images/holistic/reflexology.jpg',
+    previewImage: '/images/holistic/reflexology.jpg',
     aspectRatio: 4 / 3,
     proofGallery: [
       {
         id: 'holistic-reflexology',
         title: 'Meridian & Pressure-Point Therapy',
-        afterImage: '/images/holistic/acu_hegu.jpg',
+        afterImage: '/images/holistic/reflexology.jpg',
         revealMode: 'fade',
         aspectRatio: 4 / 3,
       },
