@@ -431,7 +431,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
             <div className="lg:col-span-5">
               <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/20 bg-[var(--color-cream-soft)]/92 p-4 text-[var(--color-ink)] shadow-xl backdrop-blur-xl">
                 {[
-                  { stat: '10+', label: 'Years Experience' },
+                  { stat: '20+', label: 'Years Experience' },
                   { stat: '5K+', label: 'Patients Treated' },
                   { stat: '15+', label: 'Clinical Protocols' },
                   { stat: '96%', label: 'Satisfaction' },

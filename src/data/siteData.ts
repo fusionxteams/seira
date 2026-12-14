@@ -213,7 +213,7 @@ export const CLINIC_INFO = {
 };
 
 export const CLINIC_STATS = [
-  { value: '10+', label: 'Years of Experience' },
+  { value: '20+', label: 'Years of Experience' },
   { value: '5K+', label: 'Patients Treated' },
   { value: '15+', label: 'Advanced Treatments' },
   { value: '96%', label: 'Patient Satisfaction' },
@@ -330,7 +330,7 @@ export const SERVICES: ServiceItem[] = [
 export const ABOUT_CONTENT = {
   headline: 'Where Advanced Aesthetics Meet Personalized Care',
   intro:
-    'At Seira Wellness, we believe that true beauty is about feeling confident in your own skin. Our approach combines advanced aesthetic treatments, modern technology, and personalized care to help you achieve your individual beauty and wellness goals. From skin and hair treatments to facial aesthetics, anti-aging solutions, and advanced procedures, we focus on understanding your concerns before recommending a treatment approach that is right for you.',
+    'With over 20 years of dedicated experience in aesthetic medicine, skin, and hair restoration, our journey began in Mumbai as KBC Clinic—building a trusted reputation for clinical precision, ethical guidance, and natural-looking results. Now refreshingly open in Chennai as Seira Wellness, we bring two decades of proven expertise together with modern technology and calm, personalized care tailored to every individual.',
   missionTitle: 'Our Mission',
   mission:
     "At Seira Wellness, our mission is to provide personalized, ethical, and patient-focused aesthetic care using modern techniques, advanced technology, and professional expertise. We strive to understand every individual's unique concerns and deliver thoughtful treatment plans that enhance natural beauty, confidence, and overall well-being.",

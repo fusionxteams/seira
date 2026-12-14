@@ -433,7 +433,7 @@ export function AboutPage() {
                   </span>
                   <h3 className="mt-2 text-3xl text-[var(--color-ink)]">
                     {storyTab === 'story'
-                      ? 'Personalized Care'
+                      ? 'A 20-Year Clinical Legacy'
                       : storyTab === 'mission'
                         ? ABOUT_CONTENT.missionTitle
                         : ABOUT_CONTENT.visionTitle}
@@ -650,7 +650,7 @@ export function AboutPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 md:grid-cols-4 md:px-12">
           <div>
             <NumberRoll
-              value={10}
+              value={20}
               from={0}
               suffix="+"
               className="font-[var(--font-display)] text-3xl text-[var(--color-gold)] md:text-4xl"
