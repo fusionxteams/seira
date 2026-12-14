@@ -137,6 +137,7 @@
   content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: linear-gradient(180deg, transparent 88%, rgba(24, 21, 18, 0.35) 100%);
 }
 

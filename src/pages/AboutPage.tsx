@@ -469,18 +469,18 @@ export function AboutPage() {
             </div>
             <div className="flex flex-wrap gap-2 md:max-w-xs md:justify-end">
               {[
-                'Acupuncture',
-                'Counselling',
-                'Physiotherapy',
-                'General Physician',
-                'Reflexology',
+                { id: 'acupuncture', label: 'Acupuncture' },
+                { id: 'counselling', label: 'Counselling' },
+                { id: 'physiotherapy', label: 'Physiotherapy' },
+                { id: 'general-physician', label: 'General Physician' },
+                { id: 'reflexology', label: 'Reflexology' },
               ].map((discipline) => (
                 <Link
-                  key={discipline}
-                  to="/services"
+                  key={discipline.id}
+                  to={`/services#${discipline.id}`}
                   className="rounded-full border border-[var(--color-border)] bg-white px-3 py-1 text-xs font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
                 >
-                  {discipline}
+                  {discipline.label}
                 </Link>
               ))}
             </div>

@@ -357,7 +357,6 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   aspectRatio={0.8}
                   interactive
                   autoPlay
-                  compact
                 />
               </div>
               <div
@@ -448,7 +447,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                 }}
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                Back to All (07) Field
+                Back to All (12) Field
               </button>
 
               <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#b8862d]">
