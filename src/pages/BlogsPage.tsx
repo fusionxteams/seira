@@ -5,7 +5,7 @@ import { LiquidTabs } from '@/components/liquid-tabs';
 import { ProofReveal } from '@/components/ProofReveal';
 import { BLOG_ARTICLES, type BlogArticle } from '../data/siteData';
 
-const CATEGORIES = ['All', 'Skin & Anti-Aging', 'Hair & Scalp Care', 'Laser & Aesthetics'] as const;
+const CATEGORIES = ['All', 'Hair & Scalp Care', 'Laser & Aesthetics', 'Skin & Anti-Aging'] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];
 
 export function BlogsPage() {

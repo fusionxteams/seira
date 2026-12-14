@@ -221,35 +221,8 @@ export const CLINIC_STATS = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'skin-treatments',
-    number: '01',
-    title: 'Skin Treatments',
-    summary:
-      "Restore your skin's natural glow and improve concerns such as pigmentation, acne, scars, uneven tone, and skin texture.",
-    details:
-      'Every skin journey begins with a detailed clinical assessment of your skin barrier, tone, and underlying triggers so each protocol is tailored to restore clarity and balance.',
-    image: '/images/proof/1x1/skin/01-acne-blemish-clearance-after.jpg',
-    previewImage: '/images/proof/4x3/01-acne-blemish-clearance-after.jpg',
-    aspectRatio: 1,
-    proofGallery: [PROOF_CASES.skin01, PROOF_CASES.skin04],
-    focusAreas: ['Pigmentation & Melasma', 'Acne & Scar Revision', 'Texture & Tone Renewal'],
-  },
-  {
-    id: 'anti-aging-solutions',
-    number: '02',
-    title: 'Anti-Aging Solutions',
-    summary:
-      'Advanced aesthetic solutions designed to address visible signs of aging, including fine lines, wrinkles, loss of firmness, and skin rejuvenation.',
-    details:
-      'Focused on subtle, natural-looking rejuvenation that supports collagen renewal, facial harmony, and long-term skin vitality without overdone results.',
-    image: '/images/proof/1x1/skin/04-facial-rejuvenation-vitality-after.jpg',
-    aspectRatio: 1,
-    proofGallery: [PROOF_CASES.skin04, PROOF_CASES.skin01],
-    focusAreas: ['Fine Lines & Wrinkles', 'Firmness & Lift', 'Collagen Rejuvenation'],
-  },
-  {
     id: 'hair-treatments',
-    number: '03',
+    number: '01',
     title: 'Hair Treatments',
     summary:
       'Personalized solutions for hair fall, thinning, hair loss, scalp concerns, and hair restoration, based on your individual requirements.',
@@ -269,7 +242,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'cosmetic-surgery',
-    number: '04',
+    number: '02',
     title: 'Cosmetic Surgery',
     summary:
       'A range of cosmetic procedures designed to enhance selected facial and body features while taking your individual goals and expectations into consideration.',
@@ -282,8 +255,21 @@ export const SERVICES: ServiceItem[] = [
     focusAreas: ['Facial Contouring', 'Body Refinement', 'Individualized Planning'],
   },
   {
+    id: 'anti-aging-solutions',
+    number: '03',
+    title: 'Anti-Aging Solutions',
+    summary:
+      'Advanced aesthetic solutions designed to address visible signs of aging, including fine lines, wrinkles, loss of firmness, and skin rejuvenation.',
+    details:
+      'Focused on subtle, natural-looking rejuvenation that supports collagen renewal, facial harmony, and long-term skin vitality without overdone results.',
+    image: '/images/proof/1x1/skin/04-facial-rejuvenation-vitality-after.jpg',
+    aspectRatio: 1,
+    proofGallery: [PROOF_CASES.skin04, PROOF_CASES.skin01],
+    focusAreas: ['Fine Lines & Wrinkles', 'Firmness & Lift', 'Collagen Rejuvenation'],
+  },
+  {
     id: 'semi-permanent-makeup',
-    number: '05',
+    number: '04',
     title: 'Semi-Permanent Makeup',
     summary:
       'Enhance and define your natural features with carefully designed semi-permanent makeup solutions for a polished and refined appearance.',
@@ -294,6 +280,20 @@ export const SERVICES: ServiceItem[] = [
     aspectRatio: 4 / 3,
     proofGallery: [PROOF_CASES.skin02, PROOF_CASES.skin03],
     focusAreas: ['Brow Microblading', 'Natural Lip Tint', 'Custom Pigment Matching'],
+  },
+  {
+    id: 'skin-treatments',
+    number: '05',
+    title: 'Skin Treatments',
+    summary:
+      "Restore your skin's natural glow and improve concerns such as pigmentation, acne, scars, uneven tone, and skin texture.",
+    details:
+      'Every skin journey begins with a detailed clinical assessment of your skin barrier, tone, and underlying triggers so each protocol is tailored to restore clarity and balance.',
+    image: '/images/proof/1x1/skin/01-acne-blemish-clearance-after.jpg',
+    previewImage: '/images/proof/4x3/01-acne-blemish-clearance-after.jpg',
+    aspectRatio: 1,
+    proofGallery: [PROOF_CASES.skin01, PROOF_CASES.skin04],
+    focusAreas: ['Pigmentation & Melasma', 'Acne & Scar Revision', 'Texture & Tone Renewal'],
   },
   {
     id: 'laser-treatments',
@@ -330,7 +330,7 @@ export const SERVICES: ServiceItem[] = [
 export const ABOUT_CONTENT = {
   headline: 'Where Advanced Aesthetics Meet Personalized Care',
   intro:
-    'With over 20 years of dedicated experience in aesthetic medicine, skin, and hair restoration, our journey began in Mumbai as KBC Clinic—building a trusted reputation for clinical precision, ethical guidance, and natural-looking results. Now refreshingly open in Chennai as Seira Wellness, we bring two decades of proven expertise together with modern technology and calm, personalized care tailored to every individual.',
+    'With over 20 years of dedicated experience in hair restoration, facial aesthetics, and skin medicine, our journey began in Mumbai as KBC Clinic—building a trusted reputation for clinical precision, ethical guidance, and natural-looking results. Now refreshingly open in Chennai as Seira Wellness, we bring two decades of proven expertise together with modern technology and calm, personalized care tailored to every individual.',
   missionTitle: 'Our Mission',
   mission:
     "At Seira Wellness, our mission is to provide personalized, ethical, and patient-focused aesthetic care using modern techniques, advanced technology, and professional expertise. We strive to understand every individual's unique concerns and deliver thoughtful treatment plans that enhance natural beauty, confidence, and overall well-being.",
@@ -384,14 +384,6 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'g-1',
-    title: 'Seira Wellness Clinic Interior',
-    category: 'Clinic Space',
-    image: '/images/proof/4x5/clinic-interior.jpg',
-    aspectRatio: 0.8,
-    caption: 'A calm, welcoming clinical sanctuary in Villivakkam, Chennai.',
-  },
-  {
-    id: 'g-2',
     title: 'High-Density Frontal & Crown FUE (4,500 Grafts)',
     category: 'Hair Results',
     image: '/images/proof/4x5/hair/01-hair-restoration-4500-h2055-after.jpg',
@@ -403,19 +395,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Advanced frontal & crown restoration delivering dense natural coverage.',
   },
   {
-    id: 'g-3',
-    title: 'Active Acne & Post-Inflammatory Clearance',
-    category: 'Skin & Body',
-    image: '/images/proof/4x5/skin/01-acne-blemish-clearance-after.jpg',
-    beforeImage: '/images/proof/4x5/skin/01-acne-blemish-clearance-before.jpg',
-    revealMode: 'fade',
-    beforeLabel: 'Before · Breakouts',
-    afterLabel: 'After · Clear Skin',
-    aspectRatio: 0.8,
-    caption: 'Multi-visit medical peel and laser protocol clearing cheek breakouts.',
-  },
-  {
-    id: 'g-4',
+    id: 'g-2',
     title: 'Temporal & Hairline Reconstruction (4,000 Grafts)',
     category: 'Hair Results',
     image: '/images/proof/4x5/hair/02-hair-restoration-4000-h2057-after.jpg',
@@ -427,15 +407,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Receding temples rebuilt into a fuller, balanced natural hairline.',
   },
   {
-    id: 'g-5',
-    title: 'Q-Switch Laser Clinical Suite',
-    category: 'Clinic Space',
-    image: '/images/proof/4x5/skin/07-qswitch-laser-resurfacing-after.jpg',
-    aspectRatio: 0.8,
-    caption: 'Doctor-supervised medical laser toning and skin clarity session.',
-  },
-  {
-    id: 'g-6',
+    id: 'g-3',
     title: 'Vertex & Hairline Revival (3,500 Grafts)',
     category: 'Hair Results',
     image: '/images/proof/4x5/hair/03-hair-restoration-3500-h2059-after.jpg',
@@ -447,19 +419,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Full frontal density restoration restoring natural styling volume.',
   },
   {
-    id: 'g-7',
-    title: 'Under-Eye & Facial Tone Renewal',
-    category: 'Skin & Body',
-    image: '/images/proof/4x5/skin/04-facial-rejuvenation-vitality-after.jpg',
-    beforeImage: '/images/proof/4x5/skin/04-facial-rejuvenation-vitality-before.jpg',
-    revealMode: 'fade',
-    beforeLabel: 'Before · Dull Tone',
-    afterLabel: 'After · Radiant',
-    aspectRatio: 0.8,
-    caption: 'Targeted brightening protocol smoothing under-eye dullness and uneven tone.',
-  },
-  {
-    id: 'g-8',
+    id: 'g-4',
     title: 'Crown & Mid-Scalp Density (3,500 Grafts)',
     category: 'Hair Results',
     image: '/images/proof/4x5/hair/04-hair-restoration-3500-h2061-after.jpg',
@@ -471,7 +431,31 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'High-definition mid-scalp density restoration with crisp natural texture.',
   },
   {
-    id: 'g-9',
+    id: 'g-5',
+    title: 'Architectural Hairline & Style Volume (4,000 Grafts)',
+    category: 'Hair Results',
+    image: '/images/proof/4x5/hair/06-hair-restoration-4000-maddy-after.jpg',
+    beforeImage: '/images/proof/4x5/hair/06-hair-restoration-4000-maddy-before.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · 4,000 Grafts',
+    aspectRatio: 0.8,
+    caption: 'Balanced frontal density design with natural facial framing.',
+  },
+  {
+    id: 'g-6',
+    title: 'Under-Eye & Facial Tone Renewal',
+    category: 'Skin & Body',
+    image: '/images/proof/4x5/skin/04-facial-rejuvenation-vitality-after.jpg',
+    beforeImage: '/images/proof/4x5/skin/04-facial-rejuvenation-vitality-before.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before · Dull Tone',
+    afterLabel: 'After · Radiant',
+    aspectRatio: 0.8,
+    caption: 'Targeted brightening protocol smoothing under-eye dullness and uneven tone.',
+  },
+  {
+    id: 'g-7',
     title: 'Post-Program Silhouette & Radiance Renewal',
     category: 'Skin & Body',
     image: '/images/proof/4x5/skin/09-bridal-wellness-contour-after.jpg',
@@ -483,7 +467,19 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Guided nutrition and body contouring program restoring poise and tone.',
   },
   {
-    id: 'g-10',
+    id: 'g-8',
+    title: 'Active Acne & Post-Inflammatory Clearance',
+    category: 'Skin & Body',
+    image: '/images/proof/4x5/skin/01-acne-blemish-clearance-after.jpg',
+    beforeImage: '/images/proof/4x5/skin/01-acne-blemish-clearance-before.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before · Breakouts',
+    afterLabel: 'After · Clear Skin',
+    aspectRatio: 0.8,
+    caption: 'Multi-visit medical peel and laser protocol clearing cheek breakouts.',
+  },
+  {
+    id: 'g-9',
     title: 'Dermal Pigment & Laser Spot Clearance',
     category: 'Skin & Body',
     image: '/images/proof/4x5/skin/05-pigmentation-laser-clearance-after.jpg',
@@ -495,7 +491,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Precision Q-switched laser clearance of localized periorbital pigmentation.',
   },
   {
-    id: 'g-11',
+    id: 'g-10',
     title: 'Guided Inch Loss (80 kg to 63 kg)',
     category: 'Skin & Body',
     image: '/images/proof/4x5/skin/08-body-contouring-80kg-to-63kg-after.jpg',
@@ -507,45 +503,24 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Doctor-guided metabolic & contour program delivering a 17 kg transformation.',
   },
   {
-    id: 'g-12',
-    title: 'Architectural Hairline & Style Volume (4,000 Grafts)',
-    category: 'Hair Results',
-    image: '/images/proof/4x5/hair/06-hair-restoration-4000-maddy-after.jpg',
-    beforeImage: '/images/proof/4x5/hair/06-hair-restoration-4000-maddy-before.jpg',
-    revealMode: 'fade',
-    beforeLabel: 'Before',
-    afterLabel: 'After · 4,000 Grafts',
+    id: 'g-11',
+    title: 'Q-Switch Laser Clinical Suite',
+    category: 'Clinic Space',
+    image: '/images/proof/4x5/skin/07-qswitch-laser-resurfacing-after.jpg',
     aspectRatio: 0.8,
-    caption: 'Balanced frontal density design with natural facial framing.',
+    caption: 'Doctor-supervised medical laser toning and skin clarity session.',
+  },
+  {
+    id: 'g-12',
+    title: 'Seira Wellness Clinic Interior',
+    category: 'Clinic Space',
+    image: '/images/proof/4x5/clinic-interior.jpg',
+    aspectRatio: 0.8,
+    caption: 'A calm, welcoming clinical sanctuary in Villivakkam, Chennai.',
   },
 ];
 
 export const BLOG_ARTICLES: BlogArticle[] = [
-  {
-    id: 'anti-aging-skincare',
-    title: 'Anti-Aging Skincare: How to Maintain Healthy-Looking Skin',
-    date: 'September 29, 2026',
-    readTime: '4 min read',
-    category: 'Skin & Anti-Aging',
-    excerpt:
-      'Practical, evidence-informed ways to protect collagen, support your skin barrier, and choose clinical anti-aging treatments tailored to your skin.',
-    image: '/images/proof/16x9/09-bridal-wellness-contour-after.jpg',
-    beforeImage: '/images/proof/16x9/09-bridal-wellness-contour-before.jpg',
-    revealMode: 'fade',
-    beforeLabel: 'Before',
-    afterLabel: 'After · Renewal',
-    aspectRatio: 16 / 9,
-    takeaways: [
-      'Daily broad-spectrum sun protection preserves existing collagen fibers.',
-      'Barrier-first hydration prevents irritation before introducing clinical actives.',
-      'Personalized protocols target fine lines and firmness without over-treating.',
-    ],
-    body: [
-      'Healthy-looking skin over time relies on two fundamentals: protecting your existing skin barrier daily and addressing deeper structural changes thoughtfully.',
-      'Consistent broad-spectrum sun protection, gentle cleansing, and barrier-supporting hydration form the foundation of every effective routine before introducing active clinical treatments.',
-      'When fine lines, loss of firmness, or uneven tone become a concern, a personalized consultation helps match modern anti-aging procedures to your skin type and goals without over-treating.',
-    ],
-  },
   {
     id: 'understanding-hair-fall',
     title: 'Understanding Hair Fall: Common Causes & When to Seek Professional Advice',
@@ -572,31 +547,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    id: 'laser-skin-precision',
-    title: 'Laser Treatments Explained: Precision Care for Pigmentation & Texture',
-    date: 'October 14, 2026',
-    readTime: '3 min read',
-    category: 'Laser & Aesthetics',
-    excerpt:
-      'How modern clinical laser systems target stubborn pigmentation, uneven tone, and unwanted hair while keeping surrounding skin calm and protected.',
-    image: '/images/proof/16x9/05-pigmentation-laser-clearance-after.jpg',
-    beforeImage: '/images/proof/16x9/05-pigmentation-laser-clearance-before.jpg',
-    revealMode: 'fade',
-    beforeLabel: 'Before · Pigment',
-    afterLabel: 'After · Cleared',
-    aspectRatio: 16 / 9,
-    takeaways: [
-      'Modern wavelengths calibrate to individual skin tones for safer outcomes.',
-      'Pre- and post-care hydration minimizes redness and accelerates recovery.',
-      'Staged sessions deliver gradual, natural-looking clarity.',
-    ],
-    body: [
-      'Modern laser technology is designed around precision—delivering controlled energy to targeted pigment or hair follicles while preserving the integrity of surrounding skin.',
-      'Before any session, a thorough skin-tone and sensitivity evaluation determines the right wavelength and fluence so comfort and safety remain the priority.',
-      'Paired with disciplined sun protection and soothing post-procedure barrier care, staged laser sessions steadily refine skin clarity and smoothness.',
-    ],
-  },
-  {
     id: 'natural-facial-harmony',
     title: 'Facial Aesthetics: Prioritizing Natural Balance Over Over-Correction',
     date: 'November 02, 2026',
@@ -619,6 +569,56 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Thoughtful facial aesthetics is never about changing who you are—it is about restoring quiet balance, rested contours, and confidence in your natural features.',
       'By evaluating facial symmetry, skin elasticity, and dynamic movement together, our clinicians design conservative plans that respect natural expression.',
       'Whether refreshing under-eye fatigue or refining facial contours, paced, individualized care ensures results look effortless in any light.',
+    ],
+  },
+  {
+    id: 'anti-aging-skincare',
+    title: 'Anti-Aging Skincare: How to Maintain Healthy-Looking Skin',
+    date: 'September 29, 2026',
+    readTime: '4 min read',
+    category: 'Skin & Anti-Aging',
+    excerpt:
+      'Practical, evidence-informed ways to protect collagen, support your skin barrier, and choose clinical anti-aging treatments tailored to your skin.',
+    image: '/images/proof/16x9/09-bridal-wellness-contour-after.jpg',
+    beforeImage: '/images/proof/16x9/09-bridal-wellness-contour-before.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before',
+    afterLabel: 'After · Renewal',
+    aspectRatio: 16 / 9,
+    takeaways: [
+      'Daily broad-spectrum sun protection preserves existing collagen fibers.',
+      'Barrier-first hydration prevents irritation before introducing clinical actives.',
+      'Personalized protocols target fine lines and firmness without over-treating.',
+    ],
+    body: [
+      'Healthy-looking skin over time relies on two fundamentals: protecting your existing skin barrier daily and addressing deeper structural changes thoughtfully.',
+      'Consistent broad-spectrum sun protection, gentle cleansing, and barrier-supporting hydration form the foundation of every effective routine before introducing active clinical treatments.',
+      'When fine lines, loss of firmness, or uneven tone become a concern, a personalized consultation helps match modern anti-aging procedures to your skin type and goals without over-treating.',
+    ],
+  },
+  {
+    id: 'laser-skin-precision',
+    title: 'Laser Treatments Explained: Precision Care for Pigmentation & Texture',
+    date: 'October 14, 2026',
+    readTime: '3 min read',
+    category: 'Laser & Aesthetics',
+    excerpt:
+      'How modern clinical laser systems target stubborn pigmentation, uneven tone, and unwanted hair while keeping surrounding skin calm and protected.',
+    image: '/images/proof/16x9/05-pigmentation-laser-clearance-after.jpg',
+    beforeImage: '/images/proof/16x9/05-pigmentation-laser-clearance-before.jpg',
+    revealMode: 'fade',
+    beforeLabel: 'Before · Pigment',
+    afterLabel: 'After · Cleared',
+    aspectRatio: 16 / 9,
+    takeaways: [
+      'Modern wavelengths calibrate to individual skin tones for safer outcomes.',
+      'Pre- and post-care hydration minimizes redness and accelerates recovery.',
+      'Staged sessions deliver gradual, natural-looking clarity.',
+    ],
+    body: [
+      'Modern laser technology is designed around precision—delivering controlled energy to targeted pigment or hair follicles while preserving the integrity of surrounding skin.',
+      'Before any session, a thorough skin-tone and sensitivity evaluation determines the right wavelength and fluence so comfort and safety remain the priority.',
+      'Paired with disciplined sun protection and soothing post-procedure barrier care, staged laser sessions steadily refine skin clarity and smoothness.',
     ],
   },
 ];

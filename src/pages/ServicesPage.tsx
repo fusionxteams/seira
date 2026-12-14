@@ -11,19 +11,19 @@ interface ServicesPageProps {
   onOpenBooking: (treatment?: string) => void;
 }
 
-type GroupKey = 'all' | 'face' | 'hair' | 'body';
+type GroupKey = 'all' | 'hair' | 'face' | 'body';
 type CategoryKey = Exclude<GroupKey, 'all'>;
 
 const GROUP_IDS: Record<CategoryKey, string[]> = {
-  face: ['skin-treatments', 'anti-aging-solutions', 'semi-permanent-makeup'],
   hair: ['hair-treatments'],
-  body: ['cosmetic-surgery', 'laser-treatments', 'obesity-treatment'],
+  face: ['cosmetic-surgery', 'anti-aging-solutions', 'semi-permanent-makeup'],
+  body: ['skin-treatments', 'laser-treatments', 'obesity-treatment'],
 };
 
 const GROUP_LABELS: Record<CategoryKey, string> = {
-  face: 'Skin & Face',
   hair: 'Hair & Scalp',
-  body: 'Laser & Body',
+  face: 'Face & Aesthetics',
+  body: 'Skin & Body',
 };
 
 function getCategoryOf(serviceId: string): CategoryKey {
@@ -284,9 +284,9 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
           onValueChange={(v) => handleGroupChange(v as GroupKey)}
           tabs={[
             { value: 'all', label: 'All (07)' },
-            { value: 'face', label: 'Skin & Face' },
             { value: 'hair', label: 'Hair & Scalp' },
-            { value: 'body', label: 'Laser & Body' },
+            { value: 'face', label: 'Face & Aesthetics' },
+            { value: 'body', label: 'Skin & Body' },
           ]}
         />
       </header>

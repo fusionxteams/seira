@@ -27,11 +27,11 @@ interface HomePageProps {
 }
 
 const PENDULUM_QUESTIONS = [
-  { text: 'Dull skin tone?', answer: 'Restored by doctors.', link: '#services-bento' },
-  { text: 'Noticing fine lines?', answer: 'Youthful natural lift.', link: '#services-bento' },
   { text: 'Worried about hairfall?', answer: 'Proven hair regrowth.', link: '#services-bento' },
-  { text: 'Considering body shaping?', answer: 'Safe sculpted contours.', link: '#services-bento' },
+  { text: 'Noticing fine lines?', answer: 'Youthful natural lift.', link: '#services-bento' },
   { text: 'Daily brow makeup?', answer: 'Effortless lasting beauty.', link: '#services-bento' },
+  { text: 'Considering facial sculpting?', answer: 'Safe sculpted contours.', link: '#services-bento' },
+  { text: 'Dull skin tone?', answer: 'Restored by doctors.', link: '#services-bento' },
   { text: 'Unwanted facial hair?', answer: 'Smooth laser precision.', link: '#services-bento' },
   { text: 'Struggling with weight?', answer: 'Guided medical wellness.', link: '#services-bento' },
 ];
