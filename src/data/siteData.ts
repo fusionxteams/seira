@@ -219,9 +219,26 @@ export const CLINIC_STATS = [
   { value: '96%', label: 'Patient Satisfaction' },
 ];
 
+export const CO_FOUNDERS = [
+  {
+    name: 'Mr. Kowser',
+    role: 'Co-Founder',
+    credentials: '20+ Years Clinical Aesthetics Heritage',
+    focus:
+      'Leading Seira Wellness from its 20-year roots as KBC Clinic in Mumbai to Chennai—guiding hair restoration, facial aesthetics, and patient-first clinical standards.',
+  },
+  {
+    name: 'Ms. Nivedha Priyadharshini',
+    role: 'Co-Founder · Holistic & Allied Care Lead',
+    credentials: 'MD (Acu), PG Diploma in Counselling & Psychotherapy · 8+ Years Experience',
+    focus:
+      'Classical 14-meridian acupuncture, radial pulse & tongue diagnostics, and confidential 1-on-1 psychotherapy for pain, stress, sleep, and hormonal balance.',
+  },
+];
+
 export const HOLISTIC_SPECIALIST = {
   name: 'Ms. Nivedha Priyadharshini',
-  role: 'Lead Acupuncture & Clinical Counselling Specialist',
+  role: 'Co-Founder · Lead Acupuncture & Clinical Counselling Specialist',
   credentials: 'MD (Acu), PG Diploma in Counselling & Psychotherapy',
   experience: '8+ years of clinical practice',
   focus:
@@ -452,7 +469,7 @@ export const SERVICES: ServiceItem[] = [
 export const ABOUT_CONTENT = {
   headline: 'Where Advanced Aesthetics Meet Personalized Care',
   intro:
-    'With over 20 years of dedicated experience in hair restoration, facial aesthetics, and skin medicine, our journey began in Mumbai as KBC Clinic—building a trusted reputation for clinical precision, ethical guidance, and natural-looking results. Now refreshingly open in Chennai as Seira Wellness, we bring two decades of proven expertise together with modern technology and calm, personalized care tailored to every individual.',
+    'Co-founded by Mr. Kowser and Ms. Nivedha Priyadharshini, our journey spans over 20 years of dedicated experience in hair restoration, facial aesthetics, and skin medicine—beginning in Mumbai as KBC Clinic, where we built a trusted reputation for clinical precision and natural-looking results. Now refreshingly open in Chennai as Seira Wellness, we unite two decades of aesthetic mastery with modern technology and integrated holistic care.',
   missionTitle: 'Our Mission',
   mission:
     "At Seira Wellness, our mission is to provide personalized, ethical, and patient-focused aesthetic care using modern techniques, advanced technology, and professional expertise. We strive to understand every individual's unique concerns and deliver thoughtful treatment plans that enhance natural beauty, confidence, and overall well-being.",
