@@ -219,6 +219,15 @@ export const CLINIC_STATS = [
   { value: '96%', label: 'Patient Satisfaction' },
 ];
 
+export const HOLISTIC_SPECIALIST = {
+  name: 'Ms. Nivedha Priyadharshini',
+  role: 'Lead Acupuncture & Clinical Counselling Specialist',
+  credentials: 'MD (Acu), PG Diploma in Counselling & Psychotherapy',
+  experience: '8+ years of clinical practice',
+  focus:
+    'Classical 14-meridian acupuncture, radial pulse & tongue diagnostics, and confidential 1-on-1 psychotherapy for pain, stress, sleep, and hormonal balance.',
+};
+
 export const SERVICES: ServiceItem[] = [
   {
     id: 'hair-treatments',
@@ -324,6 +333,76 @@ export const SERVICES: ServiceItem[] = [
     aspectRatio: 4 / 3,
     proofGallery: [PROOF_CASES.skin08, PROOF_CASES.skin09],
     focusAreas: ['Inch-Loss Transformation', 'Metabolic Support', 'Sustainable Wellness'],
+  },
+  {
+    id: 'acupuncture',
+    number: '08',
+    title: 'Acupuncture',
+    summary:
+      'Classical 14-meridian acupuncture led by Ms. Nivedha Priyadharshini, MD (Acu), for natural relief from chronic pain, migraines, stress, sleep, and hormonal imbalance.',
+    details:
+      'Begins with radial pulse mapping and tongue diagnostics before targeted bio-stimulation using 100% single-use sterile disposable needles.',
+    image: '/images/proof/4x3/clinic-interior-after.jpg',
+    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    aspectRatio: 4 / 3,
+    proofGallery: [PROOF_CASES.skin04, PROOF_CASES.skin08],
+    focusAreas: ['14-Meridian Needling', 'Pain & Migraine Relief', 'Pulse & Tongue Mapping'],
+  },
+  {
+    id: 'counselling',
+    number: '09',
+    title: 'Counselling & Psychotherapy',
+    summary:
+      'Confidential 1-on-1 counselling and psychotherapy with Ms. Nivedha Priyadharshini (PG Diploma in Counselling & Psychotherapy) for anxiety, stress, and emotional well-being.',
+    details:
+      'Evidence-informed psychotherapy and nervous-system regulation in calm, private rooms—also available as integrated mind-body sessions alongside acupuncture.',
+    image: '/images/proof/4x3/clinic-interior-after.jpg',
+    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    aspectRatio: 4 / 3,
+    proofGallery: [PROOF_CASES.skin09, PROOF_CASES.skin04],
+    focusAreas: ['1-on-1 Psychotherapy', 'Stress & Anxiety Care', 'Mind-Body Integration'],
+  },
+  {
+    id: 'physiotherapy',
+    number: '10',
+    title: 'Physiotherapy',
+    summary:
+      'Targeted musculoskeletal rehabilitation, posture correction, and mobility recovery designed to ease joint stiffness, neck/back pain, and muscular strain.',
+    details:
+      'Structured manual therapy and guided movement protocols tailored to restore strength, alignment, and pain-free daily function.',
+    image: '/images/proof/4x3/clinic-interior-after.jpg',
+    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    aspectRatio: 4 / 3,
+    proofGallery: [PROOF_CASES.skin08, PROOF_CASES.skin09],
+    focusAreas: ['Spine & Posture Care', 'Joint & Mobility Rehab', 'Pain Recovery'],
+  },
+  {
+    id: 'general-physician',
+    number: '11',
+    title: 'General Physician',
+    summary:
+      'Comprehensive primary medical consultations, preventive health evaluations, and coordinated wellness management under experienced physician guidance.',
+    details:
+      'Thorough clinical screening for metabolic, nutritional, and lifestyle factors supporting both whole-body health and aesthetic recovery.',
+    image: '/images/proof/4x3/clinic-interior-after.jpg',
+    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    aspectRatio: 4 / 3,
+    proofGallery: [PROOF_CASES.skin01, PROOF_CASES.skin08],
+    focusAreas: ['Primary Consultations', 'Preventive Screening', 'Metabolic & Chronic Care'],
+  },
+  {
+    id: 'reflexology',
+    number: '12',
+    title: 'Reflexology',
+    summary:
+      'Restorative pressure-point therapy targeting specific foot and meridian zones to improve circulation, release deep tension, and support natural balance.',
+    details:
+      'Calibrated therapeutic pressure techniques designed to complement physiotherapy, acupuncture, and holistic stress recovery.',
+    image: '/images/proof/4x3/clinic-interior-after.jpg',
+    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    aspectRatio: 4 / 3,
+    proofGallery: [PROOF_CASES.skin04, PROOF_CASES.skin09],
+    focusAreas: ['Foot Pressure Points', 'Circulation Support', 'Deep Tension Release'],
   },
 ];
 

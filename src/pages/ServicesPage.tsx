@@ -11,25 +11,28 @@ interface ServicesPageProps {
   onOpenBooking: (treatment?: string) => void;
 }
 
-type GroupKey = 'all' | 'hair' | 'face' | 'body';
+type GroupKey = 'all' | 'hair' | 'face' | 'body' | 'allied';
 type CategoryKey = Exclude<GroupKey, 'all'>;
 
 const GROUP_IDS: Record<CategoryKey, string[]> = {
   hair: ['hair-treatments'],
   face: ['cosmetic-surgery', 'anti-aging-solutions', 'semi-permanent-makeup'],
   body: ['skin-treatments', 'laser-treatments', 'obesity-treatment'],
+  allied: ['acupuncture', 'counselling', 'physiotherapy', 'general-physician', 'reflexology'],
 };
 
 const GROUP_LABELS: Record<CategoryKey, string> = {
   hair: 'Hair & Scalp',
   face: 'Face & Aesthetics',
   body: 'Skin & Body',
+  allied: 'Holistic & Medical',
 };
 
 function getCategoryOf(serviceId: string): CategoryKey {
-  if (GROUP_IDS.face.includes(serviceId)) return 'face';
   if (GROUP_IDS.hair.includes(serviceId)) return 'hair';
-  return 'body';
+  if (GROUP_IDS.face.includes(serviceId)) return 'face';
+  if (GROUP_IDS.body.includes(serviceId)) return 'body';
+  return 'allied';
 }
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -272,7 +275,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
       <header className="mg-topbar">
         <div>
-          <span className="mg-eyebrow">07 Clinical Disciplines &middot; Magnetic Field</span>
+          <span className="mg-eyebrow">12 Clinical Disciplines &middot; Magnetic Field</span>
           <h1 className="mg-title">
             {isSpotlight ? currentService.title : 'Aesthetic Care, Designed Around You'}
           </h1>
@@ -283,10 +286,11 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
           value={group}
           onValueChange={(v) => handleGroupChange(v as GroupKey)}
           tabs={[
-            { value: 'all', label: 'All (07)' },
+            { value: 'all', label: 'All (12)' },
             { value: 'hair', label: 'Hair & Scalp' },
             { value: 'face', label: 'Face & Aesthetics' },
             { value: 'body', label: 'Skin & Body' },
+            { value: 'allied', label: 'Holistic & Medical' },
           ]}
         />
       </header>

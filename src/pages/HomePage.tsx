@@ -11,11 +11,16 @@ import {
 } from 'lucide-react';
 import { PendulumHero } from '@/components/PendulumHero';
 import {
+  AcupunctureIcon,
   AntiAgingIcon,
   CosmeticSurgeryIcon,
+  CounsellingIcon,
+  GeneralPhysicianIcon,
   HairTransplantIcon,
   LaserTreatmentIcon,
   ObesityContourIcon,
+  PhysiotherapyIcon,
+  ReflexologyIcon,
   SemiPermanentMakeupIcon,
   SkinTreatmentIcon,
   type TreatmentIconProps,
@@ -48,6 +53,11 @@ const SERVICE_CARD_META: Record<
   'semi-permanent-makeup': { Icon: SemiPermanentMakeupIcon, tag: 'Microblading & Tint' },
   'laser-treatments': { Icon: LaserTreatmentIcon, tag: 'Precision Laser' },
   'obesity-treatment': { Icon: ObesityContourIcon, tag: 'Inch-Loss & Wellness' },
+  acupuncture: { Icon: AcupunctureIcon, tag: 'Ms. Nivedha · MD (Acu)' },
+  counselling: { Icon: CounsellingIcon, tag: 'Ms. Nivedha · Psychotherapy' },
+  physiotherapy: { Icon: PhysiotherapyIcon, tag: 'Spine & Mobility Rehab' },
+  'general-physician': { Icon: GeneralPhysicianIcon, tag: 'Primary Medical Care' },
+  reflexology: { Icon: ReflexologyIcon, tag: 'Meridian Foot Therapy' },
 };
 
 function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => void }) {
@@ -70,7 +80,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
   const cards = SERVICES.map((s, i) => ({
     ...s,
     big: i === 0,
-    wide: i === 5 || i === 6,
+    wide: i === SERVICES.length - 1,
     meta: SERVICE_CARD_META[s.id] ?? { Icon: Sparkles, tag: 'Specialized Care' },
   }));
 
@@ -101,7 +111,7 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
             const colSpan = service.big
               ? 'col-span-2 row-span-1 md:row-span-2'
               : service.wide
-              ? 'col-span-1 md:col-span-2'
+              ? 'col-span-2 md:col-span-2'
               : 'col-span-1';
 
             return (

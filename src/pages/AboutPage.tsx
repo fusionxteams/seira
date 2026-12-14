@@ -12,6 +12,7 @@ import { ProofReveal } from '@/components/ProofReveal';
 import {
   ABOUT_CONTENT,
   CLINIC_INFO,
+  HOLISTIC_SPECIALIST,
   PROOF_CASES,
   WHY_CHOOSE_ITEMS,
   type RevealMode,
@@ -447,6 +448,41 @@ export function AboutPage() {
                   </p>
                 </motion.div>
               </AnimatePresence>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-col justify-between gap-6 rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6 md:flex-row md:items-center md:p-8">
+            <div className="max-w-2xl">
+              <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
+                Holistic &amp; Allied Medical Care
+              </span>
+              <h3 className="mt-1.5 text-2xl text-[var(--color-ink)]">
+                {HOLISTIC_SPECIALIST.name}
+              </h3>
+              <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)]">
+                {HOLISTIC_SPECIALIST.credentials} &middot; {HOLISTIC_SPECIALIST.experience}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                {HOLISTIC_SPECIALIST.focus} Available alongside Physiotherapy, General Physician
+                consultations, and Reflexology for complete mind-body recovery.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 md:max-w-xs md:justify-end">
+              {[
+                'Acupuncture',
+                'Counselling',
+                'Physiotherapy',
+                'General Physician',
+                'Reflexology',
+              ].map((discipline) => (
+                <Link
+                  key={discipline}
+                  to="/services"
+                  className="rounded-full border border-[var(--color-border)] bg-white px-3 py-1 text-xs font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                >
+                  {discipline}
+                </Link>
+              ))}
             </div>
           </div>
         </div>
