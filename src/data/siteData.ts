@@ -290,7 +290,7 @@ export const SERVICES: ServiceItem[] = [
       'Focused on subtle, natural-looking rejuvenation that supports collagen renewal, facial harmony, and long-term skin vitality without overdone results.',
     image: '/images/proof/1x1/skin/04-facial-rejuvenation-vitality-after.jpg',
     aspectRatio: 1,
-    proofGallery: [PROOF_CASES.skin04, PROOF_CASES.skin01],
+    proofGallery: [PROOF_CASES.skin04],
     focusAreas: ['Fine Lines & Wrinkles', 'Firmness & Lift', 'Collagen Rejuvenation'],
   },
   {
