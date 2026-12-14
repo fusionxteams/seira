@@ -307,10 +307,17 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
             aria-label="Magnetic treatment showcase"
           >
             {/* Left: Live 3D Magnetic Preview Plate */}
-            <button
-              type="button"
+            <div
+              role="button"
+              tabIndex={0}
               className="mg-preview-plate"
               onClick={() => focusTreatment(previewService.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  focusTreatment(previewService.id);
+                }
+              }}
               onPointerMove={(e) => {
                 const r = e.currentTarget.getBoundingClientRect();
                 const nx = (e.clientX - r.left) / Math.max(1, r.width);
@@ -329,9 +336,20 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               <div className="mg-spec" aria-hidden="true" />
               <div className="mg-preview-media">
                 <ProofReveal
-                  afterSrc={previewService.previewImage ?? previewService.image}
+                  key={previewService.id}
+                  beforeSrc={previewService.proofGallery?.[0]?.beforeImage}
+                  afterSrc={
+                    previewService.proofGallery?.[0]?.afterImage ??
+                    previewService.previewImage ??
+                    previewService.image
+                  }
                   alt={previewService.title}
+                  mode={previewService.proofGallery?.[0]?.revealMode ?? 'fade'}
+                  beforeLabel={previewService.proofGallery?.[0]?.beforeLabel}
+                  afterLabel={previewService.proofGallery?.[0]?.afterLabel}
                   aspectRatio={4 / 3}
+                  interactive
+                  autoPlay
                   compact
                 />
               </div>
@@ -350,7 +368,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   ))}
                 </div>
               </div>
-            </button>
+            </div>
 
             {/* Right: Sweeping Curved Magnetic Arc of 7 Nodes */}
             <div className="mg-arc" role="list" aria-label="Treatment list">
