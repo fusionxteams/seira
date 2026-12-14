@@ -452,20 +452,27 @@ export function AboutPage() {
           </div>
 
           <div className="mt-6 flex flex-col justify-between gap-6 rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6 md:flex-row md:items-center md:p-8">
-            <div className="max-w-2xl">
-              <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
-                Holistic &amp; Allied Medical Care
-              </span>
-              <h3 className="mt-1.5 text-2xl text-[var(--color-ink)]">
-                {HOLISTIC_SPECIALIST.name}
-              </h3>
-              <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)]">
-                {HOLISTIC_SPECIALIST.credentials} &middot; {HOLISTIC_SPECIALIST.experience}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                {HOLISTIC_SPECIALIST.focus} Available alongside Physiotherapy, General Physician
-                consultations, and Reflexology for complete mind-body recovery.
-              </p>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <img
+                src={resolveAsset('/images/holistic/doctor_nivedha_portrait.jpg')}
+                alt={HOLISTIC_SPECIALIST.name}
+                className="h-20 w-20 shrink-0 rounded-2xl border border-[var(--color-border)] object-cover object-top shadow-sm"
+              />
+              <div className="max-w-2xl">
+                <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
+                  Holistic &amp; Allied Medical Care
+                </span>
+                <h3 className="mt-1.5 text-2xl text-[var(--color-ink)]">
+                  {HOLISTIC_SPECIALIST.name}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)]">
+                  {HOLISTIC_SPECIALIST.credentials} &middot; {HOLISTIC_SPECIALIST.experience}
+                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  {HOLISTIC_SPECIALIST.focus} Available alongside Physiotherapy, General Physician
+                  consultations, and Reflexology for complete mind-body recovery.
+                </p>
+              </div>
             </div>
             <div className="flex flex-wrap gap-2 md:max-w-xs md:justify-end">
               {[

@@ -342,10 +342,21 @@ export const SERVICES: ServiceItem[] = [
       'Classical 14-meridian acupuncture led by Ms. Nivedha Priyadharshini, MD (Acu), for natural relief from chronic pain, migraines, stress, sleep, and hormonal imbalance.',
     details:
       'Begins with radial pulse mapping and tongue diagnostics before targeted bio-stimulation using 100% single-use sterile disposable needles.',
-    image: '/images/proof/4x3/clinic-interior-after.jpg',
-    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    image: '/images/holistic/authentic_acupuncture_needles.jpg',
+    previewImage: '/images/holistic/authentic_acupuncture_needles.jpg',
     aspectRatio: 4 / 3,
-    proofGallery: [PROOF_CASES.skin04, PROOF_CASES.skin08],
+    proofGallery: [
+      {
+        id: 'holistic-acu',
+        title: 'Classical 14-Meridian Acupuncture',
+        beforeImage: '/images/holistic/acu_treatment1.jpg',
+        afterImage: '/images/holistic/authentic_acupuncture_needles.jpg',
+        revealMode: 'fade',
+        beforeLabel: 'Session Care',
+        afterLabel: 'Meridian Therapy',
+        aspectRatio: 4 / 3,
+      },
+    ],
     focusAreas: ['14-Meridian Needling', 'Pain & Migraine Relief', 'Pulse & Tongue Mapping'],
   },
   {
@@ -356,10 +367,18 @@ export const SERVICES: ServiceItem[] = [
       'Confidential 1-on-1 counselling and psychotherapy with Ms. Nivedha Priyadharshini (PG Diploma in Counselling & Psychotherapy) for anxiety, stress, and emotional well-being.',
     details:
       'Evidence-informed psychotherapy and nervous-system regulation in calm, private rooms—also available as integrated mind-body sessions alongside acupuncture.',
-    image: '/images/proof/4x3/clinic-interior-after.jpg',
-    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    image: '/images/holistic/counselling_sanctuary.jpg',
+    previewImage: '/images/holistic/counselling_sanctuary.jpg',
     aspectRatio: 4 / 3,
-    proofGallery: [PROOF_CASES.skin09, PROOF_CASES.skin04],
+    proofGallery: [
+      {
+        id: 'holistic-counselling',
+        title: 'Private 1-on-1 Psychotherapy Suite',
+        afterImage: '/images/holistic/counselling_sanctuary.jpg',
+        revealMode: 'fade',
+        aspectRatio: 4 / 3,
+      },
+    ],
     focusAreas: ['1-on-1 Psychotherapy', 'Stress & Anxiety Care', 'Mind-Body Integration'],
   },
   {
@@ -370,10 +389,18 @@ export const SERVICES: ServiceItem[] = [
       'Targeted musculoskeletal rehabilitation, posture correction, and mobility recovery designed to ease joint stiffness, neck/back pain, and muscular strain.',
     details:
       'Structured manual therapy and guided movement protocols tailored to restore strength, alignment, and pain-free daily function.',
-    image: '/images/proof/4x3/clinic-interior-after.jpg',
-    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    image: '/images/holistic/acu_treatment1.jpg',
+    previewImage: '/images/holistic/acu_treatment1.jpg',
     aspectRatio: 4 / 3,
-    proofGallery: [PROOF_CASES.skin08, PROOF_CASES.skin09],
+    proofGallery: [
+      {
+        id: 'holistic-physio',
+        title: 'Musculoskeletal & Spine Rehabilitation',
+        afterImage: '/images/holistic/acu_treatment1.jpg',
+        revealMode: 'fade',
+        aspectRatio: 4 / 3,
+      },
+    ],
     focusAreas: ['Spine & Posture Care', 'Joint & Mobility Rehab', 'Pain Recovery'],
   },
   {
@@ -384,10 +411,18 @@ export const SERVICES: ServiceItem[] = [
       'Comprehensive primary medical consultations, preventive health evaluations, and coordinated wellness management under experienced physician guidance.',
     details:
       'Thorough clinical screening for metabolic, nutritional, and lifestyle factors supporting both whole-body health and aesthetic recovery.',
-    image: '/images/proof/4x3/clinic-interior-after.jpg',
-    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    image: '/images/holistic/doctor_nivedha_portrait.jpg',
+    previewImage: '/images/holistic/doctor_nivedha_portrait.jpg',
     aspectRatio: 4 / 3,
-    proofGallery: [PROOF_CASES.skin01, PROOF_CASES.skin08],
+    proofGallery: [
+      {
+        id: 'holistic-physician',
+        title: '1-on-1 Clinical Consultation',
+        afterImage: '/images/holistic/doctor_nivedha_portrait.jpg',
+        revealMode: 'fade',
+        aspectRatio: 4 / 3,
+      },
+    ],
     focusAreas: ['Primary Consultations', 'Preventive Screening', 'Metabolic & Chronic Care'],
   },
   {
@@ -398,10 +433,18 @@ export const SERVICES: ServiceItem[] = [
       'Restorative pressure-point therapy targeting specific foot and meridian zones to improve circulation, release deep tension, and support natural balance.',
     details:
       'Calibrated therapeutic pressure techniques designed to complement physiotherapy, acupuncture, and holistic stress recovery.',
-    image: '/images/proof/4x3/clinic-interior-after.jpg',
-    previewImage: '/images/proof/4x3/clinic-interior-after.jpg',
+    image: '/images/holistic/acu_hegu.jpg',
+    previewImage: '/images/holistic/acu_hegu.jpg',
     aspectRatio: 4 / 3,
-    proofGallery: [PROOF_CASES.skin04, PROOF_CASES.skin09],
+    proofGallery: [
+      {
+        id: 'holistic-reflexology',
+        title: 'Meridian & Pressure-Point Therapy',
+        afterImage: '/images/holistic/acu_hegu.jpg',
+        revealMode: 'fade',
+        aspectRatio: 4 / 3,
+      },
+    ],
     focusAreas: ['Foot Pressure Points', 'Circulation Support', 'Deep Tension Release'],
   },
 ];
