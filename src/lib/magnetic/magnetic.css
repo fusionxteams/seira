@@ -94,7 +94,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 456px;
+  height: 492px;
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid rgba(184, 134, 45, 0.36);
@@ -119,7 +119,7 @@
 .mg-preview-media {
   position: relative;
   width: 100%;
-  height: 224px;
+  height: 244px;
   flex-shrink: 0;
   background: #181512;
   overflow: hidden;
@@ -202,7 +202,7 @@
 .mg-arc {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 12px;
+  gap: 12px 14px;
   perspective: 1100px;
 }
 
@@ -211,9 +211,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
-  padding: 8px 14px 8px 9px;
+  padding: 12px 18px 12px 12px;
   border-radius: 999px;
   border: 1px solid rgba(184, 134, 45, 0.28);
   background: rgba(255, 255, 255, 0.78);
@@ -238,14 +238,14 @@
 .mg-arc-left {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
   min-width: 0;
 }
 
 .mg-capsule-orb {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   padding: 2px;
   background: linear-gradient(135deg, #c99018, #f4ede0);
   flex-shrink: 0;
@@ -255,7 +255,7 @@
 .mg-capsule-orb img {
   width: 100%;
   height: 100%;
-  border-radius: 8px;
+  border-radius: 10px;
   object-fit: cover;
   object-position: 50% 24%;
   display: block;
@@ -263,7 +263,7 @@
 
 .mg-capsule-num {
   display: block;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -273,7 +273,7 @@
 .mg-capsule-name {
   display: block;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 15.5px;
+  font-size: 18px;
   line-height: 1.15;
   color: var(--ink);
   white-space: nowrap;
