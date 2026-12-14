@@ -1,22 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Calendar, Check, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Check } from 'lucide-react';
 import { LiquidTabs } from '@/components/liquid-tabs';
 import { ProofReveal } from '@/components/ProofReveal';
 import {
   AcupunctureIcon,
-  AntiAgingIcon,
-  CosmeticSurgeryIcon,
   CounsellingIcon,
   GeneralPhysicianIcon,
-  HairTransplantIcon,
-  LaserTreatmentIcon,
-  ObesityContourIcon,
   PhysiotherapyIcon,
   ReflexologyIcon,
-  SemiPermanentMakeupIcon,
-  SkinTreatmentIcon,
   type TreatmentIconProps,
 } from '@/components/TreatmentIcons';
 import { SERVICES, type ProofCase, type ServiceItem } from '../data/siteData';
@@ -43,14 +36,7 @@ const GROUP_LABELS: Record<CategoryKey, string> = {
   allied: 'Holistic & Medical',
 };
 
-const SERVICE_ICONS: Record<string, ComponentType<TreatmentIconProps>> = {
-  'hair-treatments': HairTransplantIcon,
-  'cosmetic-surgery': CosmeticSurgeryIcon,
-  'anti-aging-solutions': AntiAgingIcon,
-  'semi-permanent-makeup': SemiPermanentMakeupIcon,
-  'skin-treatments': SkinTreatmentIcon,
-  'laser-treatments': LaserTreatmentIcon,
-  'obesity-treatment': ObesityContourIcon,
+const ALLIED_ICONS: Record<string, ComponentType<TreatmentIconProps>> = {
   acupuncture: AcupunctureIcon,
   counselling: CounsellingIcon,
   physiotherapy: PhysiotherapyIcon,
@@ -70,24 +56,32 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const { hash } = useLocation();
   const [group, setGroup] = useState<GroupKey>('all');
-  const [selectedId, setSelectedId] = useState<string>(SERVICES[0].id);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number>(0);
   const [proofIdx, setProofIdx] = useState<number>(0);
 
   useEffect(() => {
     const id = hash.replace(/^#/, '');
     if (!id) return;
-    const match = SERVICES.find((s) => s.id === id);
-    if (match) {
-      setGroup(getCategoryOf(match.id));
-      setSelectedId(match.id);
+    const idx = SERVICES.findIndex((s) => s.id === id);
+    if (idx !== -1) {
+      setHoveredIdx(idx);
+      setActiveId(id);
+      setGroup(getCategoryOf(id));
       setProofIdx(0);
     }
   }, [hash]);
 
   const fluxCanvasRef = useRef<HTMLCanvasElement>(null);
+  const arcRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pointerRef = useRef({ x: -9999, y: -9999, active: false });
 
-  // Flowing silk-gold contour ribbons backdrop
+  const base = import.meta.env.BASE_URL;
+  const imgUrl = (p: string) => (p.startsWith(base) ? p : `${base}${p.replace(/^\//, '')}`);
+
+  const isSpotlight = group !== 'all' || activeId !== null;
+
+  // Flowing silk-gold contour ribbons + 3D Magnetic Arc physics
   useEffect(() => {
     const canvas = fluxCanvasRef.current;
     if (!canvas) return;
@@ -95,6 +89,9 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
     if (!ctx) return;
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(pointer: fine)').matches;
+
+    const states = SERVICES.map(() => ({ tx: 0, ty: 0, rx: 0, ry: 0, sc: 1 }));
     let raf = 0;
 
     const resize = () => {
@@ -159,6 +156,58 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
     const tick = (t: number) => {
       drawFlux(t);
+
+      if (!isSpotlight && !reduced && fine) {
+        const ptr = pointerRef.current;
+        arcRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const st = states[i];
+          let targetTx = 0;
+          let targetTy = 0;
+          let targetRx = 0;
+          let targetRy = 0;
+          let targetSc = 1;
+
+          if (ptr.active) {
+            const r = el.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const dx = ptr.x - cx;
+            const dy = ptr.y - cy;
+            const dist = Math.hypot(dx, dy);
+            const inside =
+              ptr.x >= r.left && ptr.x <= r.right && ptr.y >= r.top && ptr.y <= r.bottom;
+
+            if (inside) {
+              const nx = (ptr.x - r.left) / Math.max(1, r.width);
+              const ny = (ptr.y - r.top) / Math.max(1, r.height);
+              targetRx = (0.5 - ny) * 8;
+              targetRy = (nx - 0.5) * 10;
+              targetSc = 1.03;
+              targetTx = (nx - 0.5) * 10;
+              el.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
+              el.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
+            } else if (dist < 280 && dist > 1) {
+              const force = ((280 - dist) / 280) * 10;
+              targetTx = -(dx / dist) * force;
+              targetTy = -(dy / dist) * (force * 0.45);
+            }
+          }
+
+          st.tx += (targetTx - st.tx) * 0.14;
+          st.ty += (targetTy - st.ty) * 0.14;
+          st.rx += (targetRx - st.rx) * 0.14;
+          st.ry += (targetRy - st.ry) * 0.14;
+          st.sc += (targetSc - st.sc) * 0.14;
+
+          el.style.transform = `translate3d(${st.tx.toFixed(2)}px, ${st.ty.toFixed(
+            2,
+          )}px, 0) rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(
+            2,
+          )}deg) scale(${st.sc.toFixed(3)})`;
+        });
+      }
+
       raf = requestAnimationFrame(tick);
     };
 
@@ -172,18 +221,21 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [isSpotlight]);
 
-  const visibleServices: ServiceItem[] = useMemo(() => {
+  const groupServices: ServiceItem[] = useMemo(() => {
     if (group === 'all') return SERVICES;
     return SERVICES.filter((s) => GROUP_IDS[group].includes(s.id));
   }, [group]);
 
+  const spotlightPool = group !== 'all' ? groupServices : SERVICES;
   const currentIdx = Math.max(
     0,
-    visibleServices.findIndex((s) => s.id === selectedId),
+    spotlightPool.findIndex((s) => s.id === activeId),
   );
-  const currentService = visibleServices[currentIdx] ?? visibleServices[0] ?? SERVICES[0];
+  const currentService = spotlightPool[currentIdx] ?? spotlightPool[0];
+  const previewService = SERVICES[hoveredIdx] ?? SERVICES[0];
+  const previewCat = getCategoryOf(previewService.id);
 
   const activeProofs: ProofCase[] =
     currentService.proofGallery && currentService.proofGallery.length > 0
@@ -201,24 +253,26 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const safeProofIdx = proofIdx % activeProofs.length;
   const activeProof = activeProofs[safeProofIdx];
 
-  const selectService = (serviceId: string) => {
-    setSelectedId(serviceId);
+  // Clicking any treatment syncs LiquidTabs to that treatment's concern category!
+  const focusTreatment = (serviceId: string) => {
+    setGroup(getCategoryOf(serviceId));
+    setActiveId(serviceId);
     setProofIdx(0);
   };
 
   const handleGroupChange = (next: GroupKey) => {
     setGroup(next);
     setProofIdx(0);
-    if (next !== 'all') {
-      const firstId = GROUP_IDS[next][0];
-      if (firstId) setSelectedId(firstId);
+    if (next === 'all') {
+      setActiveId(null);
+    } else {
+      setActiveId(GROUP_IDS[next][0] ?? null);
     }
   };
 
-  const stepService = (dir: 1 | -1) => {
-    if (visibleServices.length <= 1) return;
-    const nextIdx = (currentIdx + dir + visibleServices.length) % visibleServices.length;
-    setSelectedId(visibleServices[nextIdx].id);
+  const stepSpotlight = (dir: 1 | -1) => {
+    const nextIdx = (currentIdx + dir + spotlightPool.length) % spotlightPool.length;
+    setActiveId(spotlightPool[nextIdx].id);
     setProofIdx(0);
   };
 
@@ -237,8 +291,10 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
       <header className="mg-topbar">
         <div>
-          <span className="mg-eyebrow">12 Clinical Disciplines &middot; Verified Results</span>
-          <h1 className="mg-title">Aesthetic &amp; Holistic Care, Designed Around You</h1>
+          <span className="mg-eyebrow">12 Clinical Disciplines &middot; Magnetic Field</span>
+          <h1 className="mg-title">
+            {isSpotlight ? currentService.title : 'Aesthetic Care, Designed Around You'}
+          </h1>
         </div>
 
         <LiquidTabs
@@ -255,155 +311,263 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
         />
       </header>
 
-      <main className="mg-shell">
-        {/* Top Wide Showcase: Unobstructed Before/After Proof + Full Clinical Details */}
-        <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait">
+        {!isSpotlight ? (
           <motion.section
-            key={currentService.id}
-            initial={{ opacity: 0, y: 8 }}
+            key="magnetic-arc-layout"
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: EASE }}
-            className="mg-stage"
-            aria-label={`${currentService.title} showcase`}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.16, ease: EASE }}
+            className="mg-layout"
+            aria-label="Magnetic treatment showcase"
           >
-            {/* Left: Interactive Before / After Reveal */}
-            <div className="mg-stage-media-col">
-              <div className="mg-stage-media">
+            {/* Left: Live 3D Magnetic Preview Plate */}
+            <div
+              className="mg-preview-plate"
+              onPointerMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                const nx = (e.clientX - r.left) / Math.max(1, r.width);
+                const ny = (e.clientY - r.top) / Math.max(1, r.height);
+                e.currentTarget.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
+                e.currentTarget.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
+                e.currentTarget.style.transform = `perspective(1000px) rotateX(${(
+                  (0.5 - ny) *
+                  6
+                ).toFixed(2)}deg) rotateY(${((nx - 0.5) * 7).toFixed(2)}deg)`;
+              }}
+              onPointerLeave={(e) => {
+                e.currentTarget.style.transform = '';
+              }}
+            >
+              <div className="mg-spec" aria-hidden="true" />
+              <div className="mg-preview-media">
                 <ProofReveal
-                  key={activeProof.id}
-                  beforeSrc={activeProof.beforeImage}
-                  afterSrc={activeProof.afterImage}
-                  alt={`${currentService.title} — ${activeProof.title}`}
-                  mode={activeProof.revealMode}
-                  beforeLabel={activeProof.beforeLabel}
-                  afterLabel={activeProof.afterLabel}
-                  aspectRatio={1}
+                  key={previewService.id}
+                  beforeSrc={previewService.proofGallery?.[0]?.beforeImage}
+                  afterSrc={
+                    previewService.proofGallery?.[0]?.afterImage ??
+                    previewService.previewImage ??
+                    previewService.image
+                  }
+                  alt={previewService.title}
+                  mode={previewService.proofGallery?.[0]?.revealMode ?? 'fade'}
+                  beforeLabel={previewService.proofGallery?.[0]?.beforeLabel}
+                  afterLabel={previewService.proofGallery?.[0]?.afterLabel}
+                  aspectRatio={0.8}
                   interactive
                   autoPlay
+                  compact
                 />
               </div>
-
-              <div className="mg-stage-proofbar">
-                <div className="min-w-0">
-                  <span className="mg-stage-proofkicker">
-                    {activeProofs.length > 1
-                      ? `Case ${String(safeProofIdx + 1).padStart(2, '0')} / ${String(activeProofs.length).padStart(2, '0')}`
-                      : 'Verified Result'}{' '}
-                    &middot;{' '}
-                    {activeProof.revealMode === 'slider' ? 'Drag Slider' : 'Before / After'}
+              <div
+                role="button"
+                tabIndex={0}
+                className="mg-preview-info cursor-pointer"
+                onClick={() => focusTreatment(previewService.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    focusTreatment(previewService.id);
+                  }
+                }}
+              >
+                <div className="mg-preview-kicker">
+                  <span>
+                    {previewService.number} &middot; {GROUP_LABELS[previewCat]}
                   </span>
-                  <p className="mg-stage-prooftitle">{activeProof.title}</p>
+                  <span>Click to Focus &rarr;</span>
                 </div>
-
-                {activeProofs.length > 1 && (
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      aria-label="Previous patient proof"
-                      className="mg-step-btn"
-                      onClick={() =>
-                        setProofIdx((p) => (p - 1 + activeProofs.length) % activeProofs.length)
-                      }
-                    >
-                      <ArrowLeft className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next patient proof"
-                      className="mg-step-btn"
-                      onClick={() => setProofIdx((p) => (p + 1) % activeProofs.length)}
-                    >
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                )}
+                <h2>{previewService.title}</h2>
+                <p>{previewService.summary}</p>
+                <div className="mg-preview-areas">
+                  {previewService.focusAreas.map((area) => (
+                    <span key={area}>{area}</span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Right: Full Treatment Details & Booking */}
-            <div className="mg-stage-body">
-              <div className="mg-stage-meta">
-                <span className="mg-stage-kicker">
-                  {currentService.number} &middot; {GROUP_LABELS[getCategoryOf(currentService.id)]}
-                </span>
+            {/* Right: Sweeping Curved Magnetic Arc of 7 Nodes */}
+            <div className="mg-arc" role="list" aria-label="Treatment list">
+              {SERVICES.map((srv, idx) => {
+                const cat = getCategoryOf(srv.id);
+                return (
+                  <button
+                    key={srv.id}
+                    ref={(el) => {
+                      arcRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    className={`mg-arc-item${hoveredIdx === idx ? ' is-hot' : ''}`}
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                    onFocus={() => setHoveredIdx(idx)}
+                    onClick={() => focusTreatment(srv.id)}
+                  >
+                    <div className="mg-spec" aria-hidden="true" />
+                    <div className="mg-arc-left">
+                      <div className="mg-capsule-orb">
+                        {(() => {
+                          const AlliedIcon = ALLIED_ICONS[srv.id];
+                          return AlliedIcon ? (
+                            <span className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#FFFDF9]">
+                              <AlliedIcon className="h-6 w-6" aria-hidden="true" />
+                            </span>
+                          ) : (
+                            <img src={imgUrl(srv.image)} alt={srv.title} />
+                          );
+                        })()}
+                      </div>
+                      <div className="min-w-0">
+                        <span className="mg-capsule-num">{srv.number}</span>
+                        <span className="mg-capsule-name">{srv.title}</span>
+                      </div>
+                    </div>
+                    <span className="mg-arc-cat">{GROUP_LABELS[cat]} &rarr;</span>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.section>
+        ) : (
+          <motion.section
+            key={`spotlight-${currentService.id}`}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.16, ease: EASE }}
+            className="mg-spot"
+          >
+            <div className="mg-spot-bar">
+              <button
+                type="button"
+                className="mg-back"
+                onClick={() => {
+                  setGroup('all');
+                  setActiveId(null);
+                }}
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to All (07) Field
+              </button>
 
-                {visibleServices.length > 1 && (
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      aria-label="Previous treatment"
-                      className="mg-step-btn"
-                      onClick={() => stepService(-1)}
-                    >
-                      <ArrowLeft className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next treatment"
-                      className="mg-step-btn"
-                      onClick={() => stepService(1)}
-                    >
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#b8862d]">
+                {GROUP_LABELS[getCategoryOf(currentService.id)]} &middot;{' '}
+                {String(currentIdx + 1).padStart(2, '0')} /{' '}
+                {String(spotlightPool.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            <div className="mg-spot-grid">
+              <div>
+                <div
+                  className="mg-spot-visual"
+                  style={{
+                    aspectRatio: String(activeProof.aspectRatio ?? 1),
+                    maxWidth: (activeProof.aspectRatio ?? 1) > 1.15 ? '380px' : '310px',
+                  }}
+                >
+                  <ProofReveal
+                    key={activeProof.id}
+                    beforeSrc={activeProof.beforeImage}
+                    afterSrc={activeProof.afterImage}
+                    alt={`${currentService.title} — ${activeProof.title}`}
+                    mode={activeProof.revealMode}
+                    beforeLabel={activeProof.beforeLabel}
+                    afterLabel={activeProof.afterLabel}
+                    aspectRatio={activeProof.aspectRatio}
+                    interactive
+                    autoPlay
+                  />
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                  <div className="min-w-0">
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#b8862d]">
+                      {activeProofs.length > 1
+                        ? `Verified Proof ${String(safeProofIdx + 1).padStart(2, '0')} / ${String(activeProofs.length).padStart(2, '0')}`
+                        : 'Verified Outcome'}{' '}
+                      &middot;{' '}
+                      {activeProof.revealMode === 'slider' ? 'Drag Slider to Compare' : 'Fade & Slide Reveal'}
+                    </span>
+                    <p className="mt-0.5 truncate text-xs text-[#181512]/70">{activeProof.title}</p>
                   </div>
-                )}
+                  {activeProofs.length > 1 && (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label="Previous patient proof"
+                        className="mg-step-btn"
+                        onClick={() =>
+                          setProofIdx((p) => (p - 1 + activeProofs.length) % activeProofs.length)
+                        }
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next patient proof"
+                        className="mg-step-btn"
+                        onClick={() => setProofIdx((p) => (p + 1) % activeProofs.length)}
+                      >
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
 
-              <h2 className="mg-stage-title">{currentService.title}</h2>
-              <p className="mg-stage-summary">{currentService.summary}</p>
-              <p className="mg-stage-details">{currentService.details}</p>
+              <div>
+                <div className="mg-spot-num">{currentService.number}</div>
+                <h2 className="mg-spot-title">{currentService.title}</h2>
+                <p className="mg-spot-summary">{currentService.summary}</p>
+                <p className="mg-spot-details">{currentService.details}</p>
 
-              <ul className="mg-stage-tags">
-                {currentService.focusAreas.map((area) => (
-                  <li key={area}>
-                    <Check className="h-3.5 w-3.5 shrink-0 text-[#b8862d]" />
-                    {area}
-                  </li>
-                ))}
-              </ul>
+                <ul className="mg-focus-list">
+                  {currentService.focusAreas.map((area) => (
+                    <li key={area}>
+                      <Check className="h-3.5 w-3.5 text-[#b8862d]" />
+                      {area}
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="mg-stage-actions">
-                <button
-                  type="button"
-                  className="mg-book-btn"
-                  onClick={() => onOpenBooking(currentService.title)}
-                >
-                  <Calendar className="h-4 w-4" />
-                  Book {currentService.title}
-                </button>
+                <div className="mg-spot-actions">
+                  <button
+                    type="button"
+                    className="mg-book-btn"
+                    onClick={() => onOpenBooking(currentService.title)}
+                  >
+                    <Calendar className="h-4 w-4" />
+                    Book {currentService.title}
+                  </button>
+
+                  {spotlightPool.length > 1 && (
+                    <div className="mg-step-nav">
+                      <button
+                        type="button"
+                        aria-label="Previous treatment"
+                        className="mg-step-btn"
+                        onClick={() => stepSpotlight(-1)}
+                      >
+                        <ArrowLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next treatment"
+                        className="mg-step-btn"
+                        onClick={() => stepSpotlight(1)}
+                      >
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </motion.section>
-        </AnimatePresence>
-
-        {/* Bottom Dock: All 12 Accessible Service Cards */}
-        <section className="mg-dock" aria-label="All clinical services">
-          {visibleServices.map((srv) => {
-            const Icon = SERVICE_ICONS[srv.id] ?? Sparkles;
-            const isSelected = currentService.id === srv.id;
-            return (
-              <button
-                key={srv.id}
-                type="button"
-                aria-pressed={isSelected}
-                className={`mg-dock-card${isSelected ? ' is-active' : ''}`}
-                onMouseEnter={() => selectService(srv.id)}
-                onFocus={() => selectService(srv.id)}
-                onClick={() => selectService(srv.id)}
-              >
-                <span className="mg-dock-icon">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <span className="min-w-0 text-left">
-                  <span className="mg-dock-num">{srv.number}</span>
-                  <span className="mg-dock-name">{srv.title}</span>
-                </span>
-              </button>
-            );
-          })}
-        </section>
-      </main>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
