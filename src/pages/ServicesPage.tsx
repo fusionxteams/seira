@@ -359,10 +359,45 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   <span>
                     {previewService.number} &middot; {GROUP_LABELS[previewCat]}
                   </span>
-                  <span>Click to Focus &rarr;</span>
+                  <span className="hidden md:inline">Click to Focus &rarr;</span>
+                  <span className="inline-flex items-center gap-1.5 md:hidden" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      aria-label="Previous service"
+                      onClick={() => setHoveredIdx((i) => (i - 1 + SERVICES.length) % SERVICES.length)}
+                      className="flex h-6 w-6 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white"
+                    >
+                      <ArrowLeft className="h-3 w-3" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next service"
+                      onClick={() => setHoveredIdx((i) => (i + 1) % SERVICES.length)}
+                      className="flex h-6 w-6 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white"
+                    >
+                      <ArrowRight className="h-3 w-3" />
+                    </button>
+                  </span>
                 </div>
                 <h2>{previewService.title}</h2>
                 <p>{previewService.summary}</p>
+                <div className="mt-2.5 flex items-center gap-2 md:hidden" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenBooking(previewService.title)}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E5C158] px-3 py-1.5 text-[11px] font-semibold text-[#141210]"
+                  >
+                    <Calendar className="h-3.5 w-3.5" />
+                    Book Now
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => focusTreatment(previewService.id)}
+                    className="inline-flex items-center justify-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white"
+                  >
+                    Details &rarr;
+                  </button>
+                </div>
                 <div className="mg-preview-areas">
                   {previewService.focusAreas.map((area) => (
                     <span key={area}>{area}</span>
@@ -371,7 +406,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               </div>
             </div>
 
-            {/* Right: Sweeping Curved Magnetic Arc of 7 Nodes */}
+            {/* Right: Horizontal Pill Rail on Mobile / 2-Col Grid on Desktop */}
             <div className="mg-arc" role="list" aria-label="Treatment list">
               {SERVICES.map((srv, idx) => {
                 const cat = getCategoryOf(srv.id);
@@ -388,7 +423,6 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                     onClick={() => {
                       if (window.matchMedia('(max-width: 900px)').matches) {
                         setHoveredIdx(idx);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
                       } else {
                         focusTreatment(srv.id);
                       }

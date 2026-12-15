@@ -475,7 +475,14 @@
 
 @media (max-width: 900px) {
   .mg-root {
-    padding-top: 96px;
+    padding-top: 84px;
+  }
+  .mg-topbar {
+    padding: 4px 16px 4px;
+    gap: 8px;
+  }
+  .mg-title {
+    font-size: 22px;
   }
   .mg-topbar [role="tablist"] {
     max-width: 100%;
@@ -484,53 +491,60 @@
   }
   .mg-topbar [role="tab"],
   .mg-topbar [role="tablist"] span {
-    padding: 7px 10px;
-    font-size: 11.5px;
+    padding: 6px 10px;
+    font-size: 11px;
     white-space: nowrap;
   }
   .mg-layout {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding-bottom: 36px;
-  }
-  .mg-preview-plate {
-    display: flex;
-    max-width: 360px;
-    height: auto;
-    margin-inline: auto;
-  }
-  .mg-preview-media {
-    height: auto;
-    aspect-ratio: 4 / 5;
-    max-height: 360px;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 4px 16px 24px;
   }
   .mg-arc {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    order: 1;
+    display: flex;
+    flex-direction: row;
     gap: 8px;
     width: 100%;
     min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 2px 4px;
+  }
+  .mg-arc::-webkit-scrollbar {
+    display: none;
   }
   .mg-arc-item {
+    flex: 0 0 auto;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
+    width: auto;
+    max-width: none;
     border-radius: 999px;
-    overflow: hidden;
-    gap: 8px;
-    padding: 6px 10px 6px 6px;
+    gap: 6px;
+    padding: 5px 12px 5px 5px;
+  }
+  .mg-arc-item.is-hot {
+    background: #181512;
+    border-color: #c99018;
+    color: #faf7f2;
+  }
+  .mg-arc-item.is-hot .mg-capsule-name {
+    color: #faf7f2;
+  }
+  .mg-arc-item.is-hot .mg-capsule-num {
+    color: #e5c158;
   }
   .mg-arc-left {
     flex-direction: row;
     align-items: center;
-    gap: 8px;
-    min-width: 0;
+    gap: 7px;
   }
   .mg-capsule-orb {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     border-radius: 999px;
     padding: 1.5px;
   }
@@ -538,15 +552,25 @@
     border-radius: 999px;
   }
   .mg-capsule-num {
-    font-size: 8.5px;
+    font-size: 8px;
     line-height: 1;
   }
   .mg-capsule-name {
     font-size: 12.5px;
     line-height: 1.15;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  }
+  .mg-preview-plate {
+    order: 2;
+    display: flex;
+    max-width: 360px;
+    height: auto;
+    margin-inline: auto;
+  }
+  .mg-preview-media {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: 290px;
   }
   .mg-arc-cat {
     display: none;
