@@ -220,6 +220,8 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const currentService = spotlightPool[currentIdx] ?? spotlightPool[0];
   const previewService = SERVICES[hoveredIdx] ?? SERVICES[0];
   const previewCat = getCategoryOf(previewService.id);
+  const previewProof = previewService.proofGallery?.[0];
+  const previewRatio = previewProof?.aspectRatio ?? previewService.aspectRatio ?? 1;
 
   const activeProofs: ProofCase[] =
     currentService.proofGallery && currentService.proofGallery.length > 0
@@ -325,20 +327,20 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               }}
             >
               <div className="mg-spec" aria-hidden="true" />
-              <div className="mg-preview-media">
+              <div className="mg-preview-media" style={{ aspectRatio: String(previewRatio) }}>
                 <ProofReveal
                   key={previewService.id}
-                  beforeSrc={previewService.proofGallery?.[0]?.beforeImage}
+                  beforeSrc={previewProof?.beforeImage}
                   afterSrc={
-                    previewService.proofGallery?.[0]?.afterImage ??
+                    previewProof?.afterImage ??
                     previewService.previewImage ??
                     previewService.image
                   }
                   alt={previewService.title}
-                  mode={previewService.proofGallery?.[0]?.revealMode ?? 'fade'}
-                  beforeLabel={previewService.proofGallery?.[0]?.beforeLabel}
-                  afterLabel={previewService.proofGallery?.[0]?.afterLabel}
-                  aspectRatio={0.8}
+                  mode={previewProof?.revealMode ?? 'fade'}
+                  beforeLabel={previewProof?.beforeLabel}
+                  afterLabel={previewProof?.afterLabel}
+                  aspectRatio={previewRatio}
                   interactive
                   autoPlay
                 />
