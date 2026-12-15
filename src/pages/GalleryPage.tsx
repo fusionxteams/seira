@@ -261,7 +261,7 @@ export function GalleryPage() {
                       beforeLabel={item.beforeLabel}
                       afterLabel={item.afterLabel}
                       aspectRatio={item.aspectRatio}
-                      interactive={false}
+                      interactive={front}
                       autoPlay={front}
                       compact
                     />
