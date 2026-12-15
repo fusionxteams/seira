@@ -517,7 +517,8 @@
     gap: 8px;
     padding: 6px 14px 6px 6px;
   }
-  .mg-arc-item.is-hot {
+  .mg-arc-item.is-hot,
+  .mg-arc-item.is-hot:hover {
     background: #181512;
     border-color: #c99018;
     color: #faf7f2;
