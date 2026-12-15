@@ -43,6 +43,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
   const [proofIdx, setProofIdx] = useState<number>(0);
+  const [mobileInfoOpen, setMobileInfoOpen] = useState<boolean>(false);
 
   useEffect(() => {
     const id = hash.replace(/^#/, '');
@@ -308,7 +309,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
           >
             {/* Left: Live 3D Magnetic Preview Plate */}
             <div
-              className="mg-preview-plate"
+              className={`mg-preview-plate${mobileInfoOpen ? ' is-info-open' : ''}`}
               onPointerMove={(e) => {
                 const r = e.currentTarget.getBoundingClientRect();
                 const nx = (e.clientX - r.left) / Math.max(1, r.width);
@@ -342,6 +343,16 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   interactive
                   autoPlay
                 />
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setMobileInfoOpen((o) => !o);
+                  }}
+                  className="absolute bottom-3 right-3 z-25 rounded-full border border-[#E5C158]/55 bg-[#141210]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E5C158] shadow-md backdrop-blur-md md:hidden"
+                >
+                  {mobileInfoOpen ? 'Hide Info' : 'Info & Book'}
+                </button>
               </div>
               <div
                 role="button"
