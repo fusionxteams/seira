@@ -94,7 +94,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 504px;
+  height: auto;
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid rgba(184, 134, 45, 0.36);
@@ -104,7 +104,7 @@
   cursor: default;
   text-align: left;
   width: 100%;
-  max-width: 316px;
+  max-width: 340px;
   margin-inline: auto;
   padding: 0;
   transform-style: preserve-3d;
@@ -119,18 +119,10 @@
 .mg-preview-media {
   position: relative;
   width: 100%;
-  height: 100%;
-  flex: 1;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   background: #181512;
   overflow: hidden;
-}
-
-.mg-preview-media img {
-  transition: transform 0.6s var(--ease);
-}
-
-.mg-preview-plate:hover .mg-preview-media > div {
-  transform: scale(1.03);
 }
 
 .mg-preview-media::after {
@@ -142,40 +134,14 @@
 }
 
 .mg-preview-info {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 25;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 14px 18px 16px;
-  background: rgba(20, 18, 15, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(212, 166, 74, 0.3);
-  opacity: 0;
-  transform: translateY(14px);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.28s var(--ease);
-}
-
-.mg-preview-plate:hover .mg-preview-info,
-.mg-preview-plate:focus-within .mg-preview-info,
-.mg-preview-plate.is-info-open .mg-preview-info {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-/* Keep Before/After pill at top-right inside preview plate so hover text never covers it */
-.mg-preview-media .z-30 {
-  top: 10px !important;
-  right: 10px !important;
-  bottom: auto !important;
-  left: auto !important;
-  transform: none !important;
+  background: #181512;
+  border-top: 1px solid rgba(212, 166, 74, 0.25);
 }
 
 .mg-preview-kicker {
@@ -589,12 +555,12 @@
     order: 2;
     display: flex;
     max-width: 360px;
-    height: 410px;
+    height: auto;
     margin-inline: auto;
   }
   .mg-preview-media {
-    height: 100%;
-    max-height: none;
+    aspect-ratio: 1 / 1;
+    max-height: 310px;
   }
   .mg-arc-cat {
     display: none;
