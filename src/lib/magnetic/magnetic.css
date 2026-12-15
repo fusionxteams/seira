@@ -490,51 +490,63 @@
   }
   .mg-layout {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
+    padding-bottom: 36px;
   }
   .mg-preview-plate {
-    display: none;
+    display: flex;
+    max-width: 360px;
+    height: auto;
+    margin-inline: auto;
+  }
+  .mg-preview-media {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 360px;
   }
   .mg-arc {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
     width: 100%;
     min-width: 0;
   }
   .mg-arc-item {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
     justify-content: flex-start;
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    border-radius: 16px;
+    border-radius: 999px;
     overflow: hidden;
-    gap: 0;
-    padding: 8px;
+    gap: 8px;
+    padding: 6px 10px 6px 6px;
   }
   .mg-arc-left {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
     gap: 8px;
+    min-width: 0;
   }
   .mg-capsule-orb {
-    width: 100%;
-    height: 104px;
-    border-radius: 12px;
-    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    padding: 1.5px;
   }
   .mg-capsule-orb img {
-    border-radius: 11px;
+    border-radius: 999px;
+  }
+  .mg-capsule-num {
+    font-size: 8.5px;
+    line-height: 1;
   }
   .mg-capsule-name {
-    font-size: 14px;
-    line-height: 1.2;
-    white-space: normal;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    font-size: 12.5px;
+    line-height: 1.15;
+    white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
   }
   .mg-arc-cat {
     display: none;

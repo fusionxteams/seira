@@ -385,7 +385,14 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                     className={`mg-arc-item${hoveredIdx === idx ? ' is-hot' : ''}`}
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onFocus={() => setHoveredIdx(idx)}
-                    onClick={() => focusTreatment(srv.id)}
+                    onClick={() => {
+                      if (window.matchMedia('(max-width: 900px)').matches) {
+                        setHoveredIdx(idx);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      } else {
+                        focusTreatment(srv.id);
+                      }
+                    }}
                   >
                     <div className="mg-spec" aria-hidden="true" />
                     <div className="mg-arc-left">
