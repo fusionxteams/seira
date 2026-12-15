@@ -338,7 +338,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   mode={previewService.proofGallery?.[0]?.revealMode ?? 'fade'}
                   beforeLabel={previewService.proofGallery?.[0]?.beforeLabel}
                   afterLabel={previewService.proofGallery?.[0]?.afterLabel}
-                  aspectRatio={1}
+                  aspectRatio={0.8}
                   interactive
                   autoPlay
                 />
