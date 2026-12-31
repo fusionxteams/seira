@@ -5,9 +5,9 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { getWpData } from './data/wpBridge';
 import { TREATMENT_DETAILS } from './data/treatmentDetails';
-import { AboutPage } from './pages/AboutPage';
-import { HomePage } from './pages/HomePage';
 
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
 const BlogsPage = lazy(() => import('./pages/BlogsPage').then((m) => ({ default: m.BlogsPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const GalleryPage = lazy(() => import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })));

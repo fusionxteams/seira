@@ -163,20 +163,18 @@
   transform-origin: 50% 100%;
   transform: translate(-50%, 0) translate(calc(var(--x) * 1vw), calc(var(--y) * 1svh)) scale(var(--s));
   opacity: var(--o);
-  filter: blur(var(--b));
-  transition: transform 1.2s var(--ease), opacity 0.85s var(--ease), filter 0.95s var(--ease);
-  will-change: transform, filter;
+  transition: transform 0.9s var(--ease), opacity 0.7s var(--ease);
+  will-change: transform, opacity;
 }
 .rw:not(.is-settled) .rw-figure {
-  transition-duration: 1.35s, 1s, 1.1s;
-  transition-delay: calc(var(--i) * 0.08s);
+  transition-duration: 1s, 0.8s;
+  transition-delay: calc(var(--i) * 0.06s);
 }
 .rw-figure.is-behind {
   cursor: pointer;
 }
 @media (hover: hover) {
   .rw-figure.is-behind:hover {
-    filter: blur(0);
     opacity: 1;
   }
 }

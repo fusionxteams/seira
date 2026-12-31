@@ -440,7 +440,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/20 bg-[var(--color-cream-soft)]/92 p-4 text-[var(--color-ink)] shadow-xl backdrop-blur-xl">
+              <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/20 bg-[var(--color-cream-soft)]/92 p-4 text-[var(--color-ink)] shadow-xl backdrop-blur-md">
                 {CLINIC_STATS.map((item) => (
                   <div key={item.label}>
                     <div className="font-[var(--font-display)] text-xl text-[var(--color-espresso)] md:text-2xl">
@@ -468,7 +468,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
-          <div className="rounded-3xl border border-white/15 bg-[var(--color-ink)]/75 shadow-[0_24px_80px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
+          <div className="rounded-3xl border border-white/15 bg-[var(--color-ink)]/75 shadow-[0_24px_80px_rgba(0,0,0,0.4)] backdrop-blur-lg">
             <div className="flex flex-col divide-y divide-white/10 md:flex-row md:divide-x md:divide-y-0">
               <div className="flex flex-col justify-center gap-3 px-8 py-10 md:w-[260px] md:shrink-0 md:py-12">
                 <h2 className="text-xl font-medium leading-snug text-[var(--color-cream)] md:text-2xl">

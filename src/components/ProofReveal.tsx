@@ -267,6 +267,7 @@ export function ProofReveal({
           src={beforeUrl}
           alt={`${alt} — ${beforeLabel}`}
           draggable={false}
+          decoding="async"
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out ${
             isAfter ? 'opacity-0' : 'opacity-100'
           }`}
@@ -277,6 +278,7 @@ export function ProofReveal({
           src={afterUrl}
           alt={`${alt} — ${afterLabel}`}
           draggable={false}
+          decoding="async"
           onLoad={handleAfterLoad}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out ${
             isAfter ? 'opacity-100' : 'opacity-0'

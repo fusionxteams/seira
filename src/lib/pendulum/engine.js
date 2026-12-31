@@ -90,7 +90,7 @@ export function createPendulum(el, options = {}) {
   let logoImg = null, logoSrc = "";
   const font = () => getComputedStyle(el).getPropertyValue("--pd-font").trim() || "sans-serif";
   function drawFace() {
-    const x = fc.getContext("2d"), { bg, paper } = cfg.colors, letters = (cfg.letters || "").trim().slice(0, 3);
+    const x = fc.getContext("2d"), { bg } = cfg.colors, letters = (cfg.letters || "").trim().slice(0, 3);
     x.clearRect(0, 0, 512, 512);
     if (logoImg) {
       const k = Math.min(430 / logoImg.width, 430 / logoImg.height);
@@ -221,11 +221,14 @@ export function createPendulum(el, options = {}) {
   grab.addEventListener("pointerdown", down); grab.addEventListener("pointermove", move);
   grab.addEventListener("pointerup", release); grab.addEventListener("pointercancel", release);
 
-  let lastHref = "";
+  let lastHref = "", lastShowingQ = null;
   const setLink = (showingQ) => {
     const href = (showingQ && questions[q].link) || questions[q].link || cfg.answerLink || "#";
     if (href !== lastHref) { hit.setAttribute("href", href); lastHref = href; }
-    hit.setAttribute("aria-label", showingQ ? questions[q].text : questions[q].answer);
+    if (showingQ !== lastShowingQ) {
+      lastShowingQ = showingQ;
+      hit.setAttribute("aria-label", showingQ ? questions[q].text : questions[q].answer);
+    }
   };
 
   /* ---------- frame ---------- */

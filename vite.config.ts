@@ -61,8 +61,27 @@ export default defineConfig({
         emptyOutDir: true,
         copyPublicDir: false,
         manifest: true,
+        rolldownOptions: {
+          output: {
+            manualChunks(id) {
+              if (id.includes('node_modules/three')) return 'vendor-three'
+              if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) return 'vendor-gsap'
+              if (id.includes('node_modules/motion')) return 'vendor-motion'
+            },
+          },
+        },
       }
-    : undefined,
+    : {
+        rolldownOptions: {
+          output: {
+            manualChunks(id) {
+              if (id.includes('node_modules/three')) return 'vendor-three'
+              if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) return 'vendor-gsap'
+              if (id.includes('node_modules/motion')) return 'vendor-motion'
+            },
+          },
+        },
+      },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
