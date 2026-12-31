@@ -33,13 +33,13 @@ interface HomePageProps {
 }
 
 const PENDULUM_QUESTIONS = [
-  { text: 'Worried about hairfall?', answer: 'Proven hair regrowth.', link: '#services-bento' },
-  { text: 'Noticing fine lines?', answer: 'Youthful natural lift.', link: '#services-bento' },
-  { text: 'Daily brow makeup?', answer: 'Effortless lasting beauty.', link: '#services-bento' },
-  { text: 'Considering facial sculpting?', answer: 'Safe sculpted contours.', link: '#services-bento' },
-  { text: 'Dull skin tone?', answer: 'Restored by doctors.', link: '#services-bento' },
-  { text: 'Unwanted facial hair?', answer: 'Smooth laser precision.', link: '#services-bento' },
-  { text: 'Struggling with weight?', answer: 'Guided medical wellness.', link: '#services-bento' },
+  { text: 'Worried about hairfall?', answer: 'Hair fall assessment and treatment.', link: '#services-bento' },
+  { text: 'Noticing fine lines?', answer: 'Collagen and skin care options.', link: '#services-bento' },
+  { text: 'Daily brow makeup?', answer: 'Semi-permanent brow and tint care.', link: '#services-bento' },
+  { text: 'Considering facial sculpting?', answer: 'Personalised aesthetic consultation.', link: '#services-bento' },
+  { text: 'Dull skin tone?', answer: 'Clinical skin clarity protocols.', link: '#services-bento' },
+  { text: 'Unwanted facial hair?', answer: 'Targeted laser hair reduction.', link: '#services-bento' },
+  { text: 'Struggling with weight?', answer: 'Guided inch-loss and nutrition care.', link: '#services-bento' },
 ];
 
 /* ─── Bento Grid: Bespoke Clinical Symbols & Hover Details ─── */
@@ -320,12 +320,12 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
                           Book <ArrowRight className="h-3 w-3" strokeWidth={1.75} />
                         </button>
                         <Link
-                          to={`/services#${service.id}`}
+                          to={`/services/${service.id}`}
                           className={`items-center gap-1 whitespace-nowrap text-[10px] font-medium text-white/75 underline-offset-4 hover:text-[#E5C158] hover:underline md:text-[11px] ${
                             service.big ? 'inline-flex' : 'hidden sm:inline-flex'
                           }`}
                         >
-                          View Photos <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
+                          Treatment Guide <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
                         </Link>
                       </div>
                     </motion.div>
@@ -346,7 +346,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       {/* 1. 3D Gold-Bezel Pendulum Hero */}
       <PendulumHero
         questions={HOME_COPY.pendulumQuestions ?? PENDULUM_QUESTIONS}
-        answer="Restored by doctors."
+        answer="Tailored aesthetic care."
         answerLink="#services-bento"
         logo={resolveSeiraAsset('/images/seira-gold-logo.png')}
         speed={0.55}
@@ -415,9 +415,9 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
               <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[var(--color-gold-light)] uppercase">
                 Villivakkam · Chennai Clinical Sanctuary
               </span>
-              <h2 className="mt-2 max-w-xl text-2xl leading-[1.08] tracking-[-0.02em] text-[var(--color-cream)] md:text-4xl">
-                Enhance Your Natural Beauty With Aesthetic Care
-              </h2>
+              <h1 className="mt-2 max-w-xl text-2xl leading-[1.08] tracking-[-0.02em] text-[var(--color-cream)] md:text-4xl">
+                Skin, Hair and Aesthetic Clinic in Villivakkam, Chennai
+              </h1>
               <p className="mt-2.5 max-w-lg text-xs leading-relaxed text-[var(--color-cream)]/80 md:text-sm">
                 {HOME_COPY.heroSubtitle}
               </p>

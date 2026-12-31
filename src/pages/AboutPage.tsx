@@ -385,7 +385,7 @@ export function AboutPage() {
                     <ProofReveal
                       beforeSrc={PROOF_CASES.skin05.beforeImage}
                       afterSrc={PROOF_CASES.skin05.afterImage}
-                      alt="Verified skin clarity outcome"
+                      alt="Skin clarity care case"
                       mode={PROOF_CASES.skin05.revealMode}
                       beforeLabel={PROOF_CASES.skin05.beforeLabel}
                       afterLabel={PROOF_CASES.skin05.afterLabel}
@@ -398,7 +398,7 @@ export function AboutPage() {
                     <ProofReveal
                       beforeSrc={PROOF_CASES.skin08.beforeImage}
                       afterSrc={PROOF_CASES.skin08.afterImage}
-                      alt="Verified body contour transformation"
+                      alt="Body contouring care case"
                       mode={PROOF_CASES.skin08.revealMode}
                       beforeLabel={PROOF_CASES.skin08.beforeLabel}
                       afterLabel={PROOF_CASES.skin08.afterLabel}
@@ -430,7 +430,7 @@ export function AboutPage() {
                   </span>
                   <h3 className="mt-2 text-3xl text-[var(--color-ink)]">
                     {storyTab === 'story'
-                      ? 'A 20-Year Clinical Legacy'
+                      ? ABOUT_CONTENT.storyTitle
                       : storyTab === 'mission'
                         ? ABOUT_CONTENT.missionTitle
                         : ABOUT_CONTENT.visionTitle}

@@ -6,7 +6,25 @@ import { defineConfig } from 'vite'
 
 const isGhPages = process.env.GITHUB_PAGES === 'true'
 const isWpTheme = process.env.WP_THEME === 'true'
-const GH_PAGES_ROUTES = ['about', 'services', 'gallery', 'blogs', 'contact']
+const GH_PAGES_ROUTES = [
+  'about',
+  'services',
+  'services/hair-treatments',
+  'services/cosmetic-surgery',
+  'services/anti-aging-solutions',
+  'services/semi-permanent-makeup',
+  'services/skin-treatments',
+  'services/laser-treatments',
+  'services/obesity-treatment',
+  'services/acupuncture',
+  'services/counselling',
+  'services/physiotherapy',
+  'services/general-physician',
+  'services/reflexology',
+  'gallery',
+  'blogs',
+  'contact',
+]
 
 export default defineConfig({
   base: isWpTheme ? './' : isGhPages ? '/seira/' : '/',

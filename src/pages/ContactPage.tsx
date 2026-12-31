@@ -206,6 +206,73 @@ export function ContactPage() {
             </a>
           </div>
         </div>
+
+        {/* 3b. Villivakkam Landmarks, Parking, Public Transport & Common Questions */}
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="rounded-[28px] border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6 lg:col-span-5">
+            <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
+              Getting to Villivakkam
+            </span>
+            <h2 className="mt-1.5 text-2xl text-[var(--color-ink)]">
+              Landmarks, Parking &amp; Transit
+            </h2>
+            <dl className="mt-4 space-y-3 text-sm text-[var(--color-ink-muted)]">
+              <div>
+                <dt className="font-medium text-[var(--color-ink)]">Nearby Landmarks</dt>
+                <dd className="mt-0.5">
+                  Sidco Nagar 4th Street, Villivakkam — close to Villivakkam Bus Terminus and Anna Nagar West / Padi arterial road.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-[var(--color-ink)]">Public Transport</dt>
+                <dd className="mt-0.5">
+                  ~5 minutes from Villivakkam Railway Station (Suburban Line) and frequent MTC bus routes along MTH Road &amp; Villivakkam High Road.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-[var(--color-ink)]">Parking</dt>
+                <dd className="mt-0.5">
+                  Two-wheeler and car street parking available directly outside the clinic on 4th Street, Sidco Nagar.
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="rounded-[28px] border border-[var(--color-border)] bg-white p-6 lg:col-span-7">
+            <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
+              Visit FAQ
+            </span>
+            <h2 className="mt-1.5 text-2xl text-[var(--color-ink)]">
+              Common Appointment Questions
+            </h2>
+            <div className="mt-4 divide-y divide-[var(--color-border)]">
+              <div className="py-3.5 first:pt-0">
+                <h3 className="text-sm font-semibold text-[var(--color-ink)]">
+                  Do you accept walk-ins?
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  Walk-ins are welcome between 10:00 AM and 8:00 PM (Mon–Sat), though booking a slot ahead by phone or calendar ensures zero waiting time.
+                </p>
+              </div>
+              <div className="py-3.5">
+                <h3 className="text-sm font-semibold text-[var(--color-ink)]">
+                  What is the consultation fee?
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  Initial assessment fees depend on whether you are booking an aesthetic, hair/skin, or holistic/general physician consultation—call or WhatsApp +91 84520 70757 for exact fee details before visiting.
+                </p>
+              </div>
+              <div className="py-3.5 last:pb-0">
+                <h3 className="text-sm font-semibold text-[var(--color-ink)]">
+                  How do I reschedule or cancel an appointment?
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  You can reschedule or cancel any time by calling or messaging +91 84520 70757 on WhatsApp, or by replying to your booking confirmation at least a few hours prior.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );

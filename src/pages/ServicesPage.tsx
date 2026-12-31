@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Calendar, Check } from 'lucide-react';
 import { LiquidTabs } from '@/components/liquid-tabs';
@@ -502,8 +502,8 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   <div className="min-w-0">
                     <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#b8862d]">
                       {activeProofs.length > 1
-                        ? `Verified Proof ${String(safeProofIdx + 1).padStart(2, '0')} / ${String(activeProofs.length).padStart(2, '0')}`
-                        : 'Verified Outcome'}{' '}
+                        ? `Clinical Case ${String(safeProofIdx + 1).padStart(2, '0')} / ${String(activeProofs.length).padStart(2, '0')}`
+                        : 'Clinical Case'}{' '}
                       &middot;{' '}
                       {activeProof.revealMode === 'slider' ? 'Drag Slider to Compare' : 'Fade & Slide Reveal'}
                     </span>
@@ -558,6 +558,14 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                     <Calendar className="h-4 w-4" />
                     Book {currentService.title}
                   </button>
+
+                  <Link
+                    to={`/services/${currentService.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#181512]/20 bg-white px-4 py-2.5 text-xs font-medium text-[#181512] transition-colors hover:border-[#b8862d] hover:text-[#b8862d]"
+                  >
+                    Full Treatment Guide
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
 
                   {spotlightPool.length > 1 && (
                     <div className="mg-step-nav">

@@ -248,17 +248,17 @@ export const CO_FOUNDERS: Array<{
     : [
         {
           name: 'Mr. Kowser',
-          role: 'Co-Founder',
-          credentials: '20+ Years Clinical Aesthetics Heritage',
+          role: 'Co-Founder & Aesthetic Practice Lead',
+          credentials: '20+ Years Experience (KBC Clinic Mumbai, Est. 2005 → Seira Wellness Chennai)',
           focus:
-            'Leading Seira Wellness from its 20-year roots as KBC Clinic in Mumbai to Chennai—guiding hair restoration, facial aesthetics, and patient-first clinical standards.',
+            'Treats hair fall & FUE hair restoration planning, facial aesthetics, and personalised skin care protocols—bringing two decades of hands-on clinical experience from Mumbai to Villivakkam, Chennai.',
         },
         {
           name: 'Ms. Nivedha Priyadharshini',
-          role: 'Co-Founder · Holistic & Allied Care Lead',
+          role: 'Co-Founder · Holistic & Allied Care Practitioner',
           credentials: 'MD (Acu), PG Diploma in Counselling & Psychotherapy · 8+ Years Experience',
           focus:
-            'Classical 14-meridian acupuncture, radial pulse & tongue diagnostics, and confidential 1-on-1 psychotherapy for pain, stress, sleep, and hormonal balance.',
+            'Treats chronic pain, stress, sleep, and hormonal balance through classical 14-meridian acupuncture, and provides confidential 1-on-1 counselling and psychotherapy.',
           image: '/images/holistic/doctor_nivedha_portrait.jpg',
         },
       ];
@@ -303,9 +303,9 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     details:
       'Guided by ethical consultation, safety standards, and proportional aesthetics to deliver balanced, refined outcomes.',
     image: '/images/proof/1x1/skin/09-bridal-wellness-contour-after.jpg',
-    previewImage: '/images/proof/4x3/03-lip-contour-rejuvenation-after.jpg',
-    aspectRatio: 4 / 3,
-    proofGallery: [PROOF_CASES.skin03, PROOF_CASES.skin08, PROOF_CASES.skin09],
+    previewImage: '/images/proof/1x1/skin/09-bridal-wellness-contour-after.jpg',
+    aspectRatio: 1,
+    proofGallery: [PROOF_CASES.skin09],
     focusAreas: ['Facial Contouring', 'Body Refinement', 'Individualized Planning'],
   },
   {
@@ -456,14 +456,14 @@ const DEFAULT_SERVICES: ServiceItem[] = [
       'Comprehensive primary medical consultations, preventive health evaluations, and coordinated wellness management under experienced physician guidance.',
     details:
       'Thorough clinical screening for metabolic, nutritional, and lifestyle factors supporting both whole-body health and aesthetic recovery.',
-    image: '/images/holistic/doctor_nivedha_portrait.jpg',
-    previewImage: '/images/holistic/doctor_nivedha_portrait.jpg',
+    image: '/images/holistic/general_physician.jpg',
+    previewImage: '/images/holistic/general_physician.jpg',
     aspectRatio: 4 / 3,
     proofGallery: [
       {
         id: 'holistic-physician',
         title: '1-on-1 Clinical Consultation',
-        afterImage: '/images/holistic/doctor_nivedha_portrait.jpg',
+        afterImage: '/images/holistic/general_physician.jpg',
         revealMode: 'fade',
         aspectRatio: 4 / 3,
       },
@@ -500,9 +500,9 @@ export const SERVICES: ServiceItem[] = (() => {
 })();
 
 const DEFAULT_ABOUT_CONTENT = {
-  headline: 'Where Advanced Aesthetics Meet Personalized Care',
+  headline: 'Skin, Hair and Aesthetic Clinic in Villivakkam, Chennai',
   intro:
-    'Co-founded by Mr. Kowser and Ms. Nivedha Priyadharshini, our journey spans over 20 years of dedicated experience in hair restoration, facial aesthetics, and skin medicine—beginning in Mumbai as KBC Clinic, where we built a trusted reputation for clinical precision and natural-looking results. Now refreshingly open in Chennai as Seira Wellness, we unite two decades of aesthetic mastery with modern technology and integrated holistic care.',
+    'Seira Wellness is a skin, hair and aesthetic clinic in Villivakkam, Chennai, co-founded by Mr. Kowser and Ms. Nivedha Priyadharshini. Our practice builds on over 20 years of hands-on experience in hair restoration, facial aesthetics, and skin care—starting in Mumbai in 2005 as KBC Clinic before expanding to Chennai as Seira Wellness, combining proven clinical protocols with acupuncture, counselling, physiotherapy, and general medical care.',
   missionTitle: 'Our Mission',
   mission:
     "At Seira Wellness, our mission is to provide personalized, ethical, and patient-focused aesthetic care using modern techniques, advanced technology, and professional expertise. We strive to understand every individual's unique concerns and deliver thoughtful treatment plans that enhance natural beauty, confidence, and overall well-being.",
@@ -512,9 +512,9 @@ const DEFAULT_ABOUT_CONTENT = {
   whyTitle: 'Why Choose Seira Wellness',
   whySubtitle:
     'Every individual deserves a treatment approach as unique as they are. We combine personalized attention, modern aesthetic solutions, and a patient-first approach.',
-  eyebrow: 'Clinic Philosophy',
+  eyebrow: 'About Seira Wellness · Villivakkam, Chennai',
   pageTitle: 'About Seira Wellness',
-  storyTitle: 'A 20-Year Clinical Legacy',
+  storyTitle: 'From KBC Clinic Mumbai (2005) to Seira Wellness Chennai',
   storyImage: '/images/proof/4x3/clinic-interior-after.jpg',
 };
 
@@ -529,7 +529,7 @@ export const ABOUT_CONTENT = (() => {
 const DEFAULT_WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   {
     number: '01',
-    title: 'Best Treatment Plans',
+    title: 'Personalised Treatment Plans',
     description:
       'We take the time to understand your concerns, goals, and requirements before recommending a suitable treatment approach.',
   },
@@ -559,7 +559,7 @@ const DEFAULT_WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   },
   {
     number: '06',
-    title: 'Comfort Environment',
+    title: 'Comfortable Environment',
     description:
       'We aim to create a welcoming space where you can discuss your concerns openly and feel comfortable.',
   },
@@ -681,23 +681,23 @@ const DEFAULT_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-10',
-    title: 'Guided Inch Loss (80 kg to 63 kg)',
+    title: 'Metabolic & Body Contouring Program',
     category: 'Skin & Body',
     image: '/images/proof/4x5/skin/08-body-contouring-80kg-to-63kg-after.jpg',
     beforeImage: '/images/proof/4x5/skin/08-body-contouring-80kg-to-63kg-before.jpg',
     revealMode: 'slider',
-    beforeLabel: 'Before · 80 kg',
-    afterLabel: 'After · 63 kg',
+    beforeLabel: 'Before',
+    afterLabel: 'After',
     aspectRatio: 0.8,
-    caption: 'Doctor-guided metabolic & contour program delivering a 17 kg transformation.',
+    caption: 'Structured metabolic and body-contouring program with guided nutrition support.',
   },
   {
     id: 'g-11',
     title: 'Q-Switch Laser Clinical Suite',
     category: 'Clinic Space',
-    image: '/images/proof/4x5/skin/07-qswitch-laser-resurfacing-after.jpg',
-    aspectRatio: 0.8,
-    caption: 'Doctor-supervised medical laser toning and skin clarity session.',
+    image: '/images/clinic/laser-suite.jpg',
+    aspectRatio: 1.33,
+    caption: 'Medical-grade laser suite calibrated for pigmentation and hair reduction.',
   },
   {
     id: 'g-12',
@@ -705,7 +705,31 @@ const DEFAULT_GALLERY_ITEMS: GalleryItem[] = [
     category: 'Clinic Space',
     image: '/images/proof/4x5/clinic-interior.jpg',
     aspectRatio: 0.8,
-    caption: 'A calm, welcoming clinical sanctuary in Villivakkam, Chennai.',
+    caption: 'Clinic reception and waiting lounge in Villivakkam, Chennai.',
+  },
+  {
+    id: 'g-13',
+    title: 'Private Consultation Suite',
+    category: 'Clinic Space',
+    image: '/images/clinic/consultation-suite.jpg',
+    aspectRatio: 1.33,
+    caption: 'Private consultation room for skin, hair, and aesthetic assessments.',
+  },
+  {
+    id: 'g-14',
+    title: 'Hair Restoration Procedure Room',
+    category: 'Clinic Space',
+    image: '/images/clinic/hair-restoration-suite.jpg',
+    aspectRatio: 1.33,
+    caption: 'Dedicated FUE hair restoration suite with surgical lighting and sterile tray setup.',
+  },
+  {
+    id: 'g-15',
+    title: 'Skin Therapy & Facial Room',
+    category: 'Clinic Space',
+    image: '/images/clinic/skin-therapy-room.jpg',
+    aspectRatio: 1.33,
+    caption: 'Calm dermatology treatment room equipped for facial and barrier-care sessions.',
   },
 ];
 
@@ -828,10 +852,10 @@ export const BLOG_ARTICLES: BlogArticle[] = (() => {
 export const HOME_COPY = (() => {
   const wp = getWpData()?.home;
   return {
-    heroBadge: wp?.heroBadge || 'Doctor-Guided · 5,000+ Patients · Villivakkam, Chennai',
+    heroBadge: wp?.heroBadge || '20+ Years Experience · 5,000+ Patients · Villivakkam, Chennai',
     heroSubtitle:
       wp?.heroSubtitle ||
-      'Personalized dermatology, hair restoration, and modern laser protocols led by dedicated doctors in a calm clinical setting.',
+      'Personalized skin, hair restoration, and modern laser care in a calm clinical setting in Villivakkam, Chennai.',
     heroPrimaryCta: wp?.heroPrimaryCta || 'Book Consultation',
     heroSecondaryCta: wp?.heroSecondaryCta || 'Explore Treatments',
     bentoEyebrow: wp?.bentoEyebrow || 'Our Disciplines',
@@ -851,7 +875,7 @@ export const HOME_COPY = (() => {
 export const SERVICES_PAGE_COPY = (() => {
   const wp = getWpData()?.servicesPage;
   return {
-    eyebrow: wp?.eyebrow || '12 Clinical Disciplines · Verified Results',
+    eyebrow: wp?.eyebrow || '12 Clinical Disciplines · Villivakkam, Chennai',
     title: wp?.title || 'Aesthetic Care, Designed Around You',
     bookCtaPrefix: wp?.bookCtaPrefix || 'Book',
   };
@@ -860,9 +884,9 @@ export const SERVICES_PAGE_COPY = (() => {
 export const GALLERY_PAGE_COPY = (() => {
   const wp = getWpData()?.galleryPage;
   return {
-    eyebrow: wp?.eyebrow || '12 Curated Moments · Villivakkam, Chennai',
-    titleLine1: wp?.titleLine1 || 'Before & After',
-    titleLine2: wp?.titleLine2 || 'Results Runway',
+    eyebrow: wp?.eyebrow || 'Clinic Spaces & Clinical Cases · Villivakkam, Chennai',
+    titleLine1: wp?.titleLine1 || 'Clinic & Results',
+    titleLine2: wp?.titleLine2 || 'Gallery',
   };
 })();
 
@@ -881,10 +905,10 @@ export const CONTACT_PAGE_COPY = (() => {
   const wp = getWpData()?.contactPage;
   return {
     eyebrow: wp?.eyebrow || 'Visit Us · Villivakkam, Chennai',
-    title: wp?.title || 'Book Your Consultation',
+    title: wp?.title || 'Book Your Consultation in Villivakkam, Chennai',
     subtitle:
       wp?.subtitle ||
-      'Reach our clinic team directly by phone, WhatsApp, or email—or send an enquiry below.',
+      'Reach our clinic team directly by phone, WhatsApp, or email—or reserve a slot at our Sidco Nagar, Villivakkam clinic.',
     formTitle: wp?.formTitle || 'Send an Enquiry',
     formSubtitle: wp?.formSubtitle || 'Our patient coordinator will reply within one clinic day.',
   };
