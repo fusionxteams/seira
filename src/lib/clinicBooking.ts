@@ -1,9 +1,9 @@
 import type { BookedCall, BookingRequest } from '@/components/booking';
 import { getWpData } from '@/data/wpBridge';
 
-const CLINIC_HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] as const;
+const CLINIC_HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19] as const;
 
-/** Generates available Mon–Sat consultation slots (10 AM – 9 PM) within a date range. */
+/** Generates available Mon–Sat consultation slots (10 AM – 7 PM start, within 10 AM – 8 PM clinic hours). */
 export async function getClinicSlots({ from, to }: { from: Date; to: Date }): Promise<Date[]> {
   const slots: Date[] = [];
   const now = Date.now();
