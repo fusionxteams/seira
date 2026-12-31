@@ -227,7 +227,7 @@ export function ContactPage() {
               {CLINIC_INFO.address}
             </p>
             <a
-              href="https://maps.app.goo.gl/8j7azfEg8rdaHAHv8"
+              href="https://www.google.com/maps/search/?api=1&query=Seira+Wellness+Clinic,+First+floor,+A1+97,+4th+St,+Sidco+Nagar,+Villivakkam,+Chennai,+Tamil+Nadu+600049"
               target="_blank"
               rel="noreferrer"
               className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[var(--color-gold)] hover:underline"
@@ -298,7 +298,7 @@ export function ContactPage() {
             <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-[#FAF7F2]/70">
               <span>Mon – Sat · 10:00 AM – 8:00 PM</span>
               <a
-                href="https://maps.app.goo.gl/8j7azfEg8rdaHAHv8"
+                href="https://www.google.com/maps/search/?api=1&query=Seira+Wellness+Clinic,+First+floor,+A1+97,+4th+St,+Sidco+Nagar,+Villivakkam,+Chennai,+Tamil+Nadu+600049"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 font-medium text-[#E5C158] hover:underline"
