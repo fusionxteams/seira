@@ -453,22 +453,22 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     number: '11',
     title: 'General Physician',
     summary:
-      'Comprehensive primary medical consultations, preventive health evaluations, and coordinated wellness management under experienced physician guidance.',
+      'General physical check-ups, vitals monitoring, and preventive health evaluations at Seira Wellness.',
     details:
-      'Thorough clinical screening for metabolic, nutritional, and lifestyle factors supporting both whole-body health and aesthetic recovery.',
+      'Includes routine general physical testing and screening for metabolic, nutritional, and lifestyle factors supporting whole-body health and recovery.',
     image: '/images/holistic/general_physician.jpg',
     previewImage: '/images/holistic/general_physician.jpg',
     aspectRatio: 4 / 3,
     proofGallery: [
       {
         id: 'holistic-physician',
-        title: '1-on-1 Clinical Consultation',
+        title: 'General Physical Check-Up & Screening',
         afterImage: '/images/holistic/general_physician.jpg',
         revealMode: 'fade',
         aspectRatio: 4 / 3,
       },
     ],
-    focusAreas: ['Primary Consultations', 'Preventive Screening', 'Metabolic & Chronic Care'],
+    focusAreas: ['General Physical Check-Up', 'Preventive Health Screening', 'Metabolic & Lifestyle Review'],
   },
   {
     id: 'reflexology',

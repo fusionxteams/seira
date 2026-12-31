@@ -326,22 +326,23 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetail> = {
     ],
   },
   'general-physician': {
-    seoTitle: 'General Physician Consultations in Villivakkam, Chennai | Seira Wellness',
+    seoTitle: 'General Physical Check-Up & Physician Care in Villivakkam, Chennai | Seira Wellness',
     seoDescription:
-      'Primary medical consultations, preventive health screening, and metabolic wellness care in Villivakkam, Chennai.',
+      'General physical testing, vitals checks, and preventive health evaluations coordinated at Seira Wellness in Villivakkam, Chennai.',
     whoFor: [
-      'Adults seeking primary medical evaluations, fever/infection care, or routine check-ups.',
-      'Patients managing blood pressure, thyroid, diabetes, or nutritional deficiencies.',
+      'Adults looking for routine general physical check-ups, vitals monitoring, or preventive health evaluations.',
+      'Clients wanting baseline screening for blood pressure, thyroid, blood sugar, or nutritional deficiencies.',
     ],
     steps: [
       'Vital signs check and thorough medical history review.',
-      'Focused physical examination and lab test guidance if needed.',
-      'Clear prescription and follow-up plan.',
+      'General physical examination and lab test guidance if needed.',
+      'Clear wellness recommendations and follow-up plan.',
     ],
-    sessions: 'Single consultation with follow-up reviews as clinically required.',
-    recovery: 'Immediate return to normal routine unless rest is medically advised.',
-    risks: 'Standard clinical consultation; any medication side effects are explained clearly.',
-    performedBy: 'Visiting General Physician (MBBS) at Seira Wellness, Villivakkam.',
+    sessions: 'Single consultation or general physical check-up with follow-up reviews as needed.',
+    recovery: 'Immediate return to normal routine.',
+    risks: 'Standard clinical check-up and screening; any medication or test guidance is explained clearly.',
+    performedBy:
+      'Coordinated at Seira Wellness with our visiting General Physician for general physical testing, vitals checks, and preventive health evaluations (separate from Ms. Nivedha Priyadharshini’s acupuncture and counselling practice).',
     faqs: [
       {
         question: 'Can I book a general health check before starting hair or skin care?',
