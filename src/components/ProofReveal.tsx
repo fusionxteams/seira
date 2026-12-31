@@ -267,8 +267,8 @@ export function ProofReveal({
           src={beforeUrl}
           alt={`${alt} — ${beforeLabel}`}
           draggable={false}
-          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isAfter ? 'translate-x-3 scale-[1.02] opacity-0' : 'translate-x-0 scale-100 opacity-100'
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out ${
+            isAfter ? 'opacity-0' : 'opacity-100'
           }`}
           style={{ objectPosition }}
         />
@@ -278,8 +278,8 @@ export function ProofReveal({
           alt={`${alt} — ${afterLabel}`}
           draggable={false}
           onLoad={handleAfterLoad}
-          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isAfter ? 'translate-x-0 scale-100 opacity-100' : '-translate-x-3 scale-[1.02] opacity-0'
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out ${
+            isAfter ? 'opacity-100' : 'opacity-0'
           }`}
           style={{ objectPosition }}
         />

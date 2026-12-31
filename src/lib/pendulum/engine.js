@@ -98,11 +98,6 @@ export function createPendulum(el, options = {}) {
     } else if (letters) {
       x.fillStyle = bg; x.textAlign = "center"; x.textBaseline = "middle";
       x.font = `900 ${letters.length > 2 ? 170 : letters.length > 1 ? 220 : 290}px ${font()}`; x.fillText(letters, 256, 270);
-    } else {
-      x.strokeStyle = bg; x.lineWidth = 34; x.lineCap = "round";
-      x.save(); x.translate(256, 256); x.rotate(-0.5); x.beginPath(); x.ellipse(0, 0, 150, 78, 0, 0.35, Math.PI * 2 - 0.35); x.stroke(); x.restore();
-      x.fillStyle = paper; x.beginPath(); x.arc(256, 256, 54, 0, Math.PI * 2); x.fill();
-      x.fillStyle = bg; x.beginPath(); x.arc(370, 168, 26, 0, Math.PI * 2); x.fill();
     }
     faceTex.needsUpdate = true;
   }
@@ -243,7 +238,7 @@ export function createPendulum(el, options = {}) {
     fit(false); step(dt);
     const tx = pivot.x + Math.sin(theta) * L, ty = pivot.y + Math.cos(theta) * L;
     tile.position.set(tx, -ty, 0); tile.scale.setScalar(tileSize);
-    tile.rotation.set(0.1 + omega * 0.03, -theta * 0.45 + omega * 0.08, theta); tile.updateMatrixWorld();
+    tile.rotation.set(0, 0, theta); tile.updateMatrixWorld();
     const k = loopTop.clone().applyMatrix4(tile.matrixWorld), kx = k.x, ky = -k.y;
     cord.setAttribute("x1", pivot.x); cord.setAttribute("y1", pivot.y); cord.setAttribute("x2", kx); cord.setAttribute("y2", ky);
     knotDot.setAttribute("cx", kx); knotDot.setAttribute("cy", ky);

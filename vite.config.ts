@@ -59,6 +59,7 @@ export default defineConfig({
     ? {
         outDir: path.resolve(__dirname, '../seira-wp-theme/seira-wellness/assets/dist'),
         emptyOutDir: true,
+        copyPublicDir: false,
         manifest: true,
       }
     : undefined,
