@@ -18,8 +18,6 @@ import {
   type RevealMode,
 } from '../data/siteData';
 import { resolveSeiraAsset as resolveAsset } from '../data/wpBridge';
-import { buildScene, prepare } from '../lib/crew/build';
-import '../lib/crew/scaffold.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -87,31 +85,12 @@ const STANDARDS_MEDIA: StandardMedia[] = [
   },
 ];
 
-function T({ s }: { s: string }) {
-  return (
-    <>
-      {s.split(' ').map((word, wi, arr) => (
-        <span key={wi} className="inline-block whitespace-nowrap">
-          {[...word].map((ch, ci) => (
-            <span className="ch" key={ci}>
-              {ch}
-            </span>
-          ))}
-          {wi < arr.length - 1 ? '\u00A0' : null}
-        </span>
-      ))}
-    </>
-  );
-}
-
 export function AboutPage() {
   const [storyTab, setStoryTab] = useState<'story' | 'mission' | 'vision'>('story');
   const [activeStandardIdx, setActiveStandardIdx] = useState(0);
-  const [ready, setReady] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLElement>(null);
-  const statusRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -122,121 +101,53 @@ export function AboutPage() {
     const container = rootRef.current;
     if (!stripEl || !viewportEl || !trackEl || !container) return;
 
-    const getMaxScroll = () =>
-      Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth);
-
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      queueMicrotask(() => setReady(true));
       return;
     }
 
+    const getMaxScroll = () =>
+      Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth);
+
     let mm: gsap.MatchMedia | null = null;
-    let ctx: gsap.Context | null = null;
-    let killed = false;
-    let heroLayer: HTMLElement | null = null;
-    const observers: IntersectionObserver[] = [];
-
-    document.fonts.ready.then(() => {
-      if (killed) return;
-      ctx = gsap.context(() => {
-        prepare(stripEl);
-        setReady(true);
-
-        // 1. CREW 16-agent scaffold build on the Hero
-        const b = buildScene(stripEl, {
-          agents: [...stripEl.querySelectorAll<HTMLElement>('.crew-agent')],
-          cluster: true,
-          status: statusRef.current,
-          label: 'About Seira',
-          layers: 128,
-          every: 0.025,
-          fillEvery: 0.055,
+    const ctx = gsap.context(() => {
+      mm = gsap.matchMedia();
+      mm.add('(min-width: 768px)', () => {
+        gsap.to(trackEl, {
+          x: () => -getMaxScroll(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: stripEl,
+            start: 'top 80px',
+            end: () => `+=${Math.max(1, getMaxScroll())}`,
+            pin: true,
+            scrub: 0.4,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
         });
-        heroLayer = b.layer;
+      });
+    }, container);
 
-        // 2. Desktop-only pinned horizontal filmstrip; mobile allows simultaneous free X swipe + natural Y scroll
-        mm = gsap.matchMedia();
-        mm.add('(min-width: 768px)', () => {
-          gsap.to(trackEl, {
-            x: () => -getMaxScroll(),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: stripEl,
-              start: 'top 80px',
-              end: () => `+=${Math.max(1, getMaxScroll())}`,
-              pin: true,
-              scrub: 0.4,
-              invalidateOnRefresh: true,
-              anticipatePin: 1,
-            },
-          });
-        });
-
-        // 3. IntersectionObserver scaffold builds for Philosophy & Standards
-        const scenes = [...container.querySelectorAll<HTMLElement>('[data-scene-sec]')];
-        scenes.forEach((sec) => {
-          prepare(sec);
-          let built = false;
-          const runBuild = () => {
-            if (built) return;
-            built = true;
-            buildScene(sec, {
-              count: 8,
-              status: statusRef.current,
-              label: sec.dataset.sceneSec || 'Section',
-              every: 0.06,
-              fillEvery: 0.12,
-            });
-          };
-
-          const io = new IntersectionObserver(
-            (entries) => {
-              if (entries.some((e) => e.isIntersecting)) {
-                runBuild();
-                io.disconnect();
-              }
-            },
-            { rootMargin: '0px 0px -22% 0px', threshold: 0.05 },
-          );
-          io.observe(sec);
-          observers.push(io);
-        });
-
-        ScrollTrigger.refresh();
-      }, container);
-    });
-
-    const settleTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
     const onResize = () => ScrollTrigger.refresh();
     window.addEventListener('resize', onResize);
 
     return () => {
-      killed = true;
-      window.clearTimeout(settleTimer);
       window.removeEventListener('resize', onResize);
-      observers.forEach((o) => o.disconnect());
       mm?.revert();
-      ctx?.revert();
-      heroLayer?.remove();
+      ctx.revert();
     };
   }, []);
 
   return (
-    <div ref={rootRef} className={`about-scaffold bg-[var(--color-bg)]${ready ? '' : ' pre'}`}>
+    <div ref={rootRef} className="bg-[var(--color-bg)]">
       {/* 1. Pinned Horizontal Scroll Filmstrip (no scrollbar, unpins as soon as last image reaches right edge) */}
       <section
         ref={stripRef}
-        data-scene=""
         className="relative flex min-h-[calc(100svh-4.75rem)] flex-col justify-evenly overflow-hidden bg-[var(--color-cream-soft)] pt-5 pb-8 md:min-h-[calc(100vh-5rem)] md:justify-center md:py-10"
       >
         <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
-          <h1
-            data-o="1"
-            data-b="type"
-            data-label="About · H1"
-            className="text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[1.05] tracking-[-0.025em] text-[var(--color-ink)]"
-          >
-            <T s="About Seira Wellness" />
+          <h1 className="text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[1.05] tracking-[-0.025em] text-[var(--color-ink)]">
+            About Seira Wellness
           </h1>
         </div>
 
@@ -275,20 +186,10 @@ export function AboutPage() {
         {/* Subtitle & Details Below */}
         <div className="mx-auto mt-5 w-full max-w-7xl px-6 md:mt-8 md:px-12">
           <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12">
-            <h2
-              data-o="3"
-              data-b="reveal"
-              data-label="Headline"
-              className="text-2xl text-[var(--color-ink)] md:col-span-7 md:text-3xl"
-            >
+            <h2 className="text-2xl text-[var(--color-ink)] md:col-span-7 md:text-3xl">
               {ABOUT_CONTENT.headline}
             </h2>
-            <div
-              data-o="4"
-              data-b="reveal"
-              data-label="Actions"
-              className="flex flex-wrap items-center justify-between gap-4 md:col-span-5 md:justify-end"
-            >
+            <div className="flex flex-wrap items-center justify-between gap-4 md:col-span-5 md:justify-end">
               <Link
                 to="/services"
                 className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-gold)] hover:text-[var(--color-espresso)]"
@@ -303,49 +204,22 @@ export function AboutPage() {
             </div>
           </div>
         </div>
-
-        {/* 16 Agent Cursors for Hero Scaffold */}
-        <div className="crew-agents" aria-hidden="true">
-          {Array.from({ length: 16 }, (_, i) => (
-            <div className={`crew-agent${i % 3 === 2 ? ' inv' : ''}`} key={i}>
-              <span className="ripple" />
-              <svg viewBox="0 0 24 24" width="16" height="16">
-                <path d="M4 2.5l15 8.2-6.6 1.6-3.1 6.9z" />
-              </svg>
-              {i % 2 === 0 && (
-                <span className="tag">agent&middot;{String(i + 1).padStart(2, '0')}</span>
-              )}
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* 2. Interactive Visual-Paired Philosophy & Story */}
-      <section
-        data-scene=""
-        data-scene-sec="Philosophy"
-        className="overflow-hidden border-y border-[var(--color-border)] bg-white py-16 md:py-24"
-      >
+      <section className="overflow-hidden border-y border-[var(--color-border)] bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <div className="flex flex-col justify-between gap-6 pb-10 md:flex-row md:items-end">
             <div>
-              <span
-                data-b="type"
-                data-label="Eyebrow"
-                className="text-xs font-medium text-[var(--color-gold)]"
-              >
-                <T s="Clinic Philosophy" />
+              <span className="text-xs font-medium text-[var(--color-gold)]">
+                Clinic Philosophy
               </span>
-              <h2
-                data-b="reveal"
-                data-label="Philosophy Title"
-                className="mt-2 text-3xl text-[var(--color-ink)] md:text-4xl"
-              >
+              <h2 className="mt-2 text-3xl text-[var(--color-ink)] md:text-4xl">
                 Our Story, Mission &amp; Vision
               </h2>
             </div>
 
-            <div data-b="reveal" data-label="Philosophy Tabs">
+            <div>
               <LiquidTabs
                 label="Clinic philosophy"
                 value={storyTab}
@@ -521,32 +395,20 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           {/* Mobile: Interactive @hairline/card-deck */}
           <div className="md:hidden">
-            <span
-              data-b="type"
-              data-label="Standards Eyebrow"
-              className="text-xs font-medium text-[var(--color-gold)]"
-            >
-              <T s="06 Clinical Standards" />
+            <span className="text-xs font-medium text-[var(--color-gold)]">
+              06 Clinical Standards
             </span>
-            <h2
-              data-b="reveal"
-              data-label="Standards Title"
-              className="mt-2 text-3xl text-[var(--color-ink)]"
-            >
+            <h2 className="mt-2 text-3xl text-[var(--color-ink)]">
               {ABOUT_CONTENT.whyTitle}
             </h2>
-            <p
-              data-b="reveal"
-              data-label="Standards Intro"
-              className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]"
-            >
+            <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
               {ABOUT_CONTENT.whySubtitle}
             </p>
             <p className="mt-4 mb-6 text-xs text-[var(--color-gold)]">
               Drag, flick, or use the arrows to explore each standard.
             </p>
 
-            <div data-b="reveal" data-label="Standards Deck">
+            <div>
               <CardDeck
                 label="Why choose Seira Wellness"
                 height={435}
@@ -601,31 +463,19 @@ export function AboutPage() {
           <div className="hidden md:block">
             <div className="flex flex-col justify-between gap-4 pb-10 lg:flex-row lg:items-end">
               <div>
-                <span
-                  data-b="type"
-                  data-label="Standards Eyebrow"
-                  className="text-xs font-medium text-[var(--color-gold)]"
-                >
-                  <T s="06 Clinical Standards" />
+                <span className="text-xs font-medium text-[var(--color-gold)]">
+                  06 Clinical Standards
                 </span>
-                <h2
-                  data-b="reveal"
-                  data-label="Standards Title"
-                  className="mt-2 text-4xl text-[var(--color-ink)]"
-                >
+                <h2 className="mt-2 text-4xl text-[var(--color-ink)]">
                   {ABOUT_CONTENT.whyTitle}
                 </h2>
               </div>
-              <p
-                data-b="reveal"
-                data-label="Standards Intro"
-                className="max-w-md text-sm leading-relaxed text-[var(--color-ink-muted)]"
-              >
+              <p className="max-w-md text-sm leading-relaxed text-[var(--color-ink-muted)]">
                 {ABOUT_CONTENT.whySubtitle}
               </p>
             </div>
 
-            <div data-b="reveal" data-label="Standards Showcase" className="flex min-h-[430px] w-full gap-3 lg:h-[430px]">
+            <div className="flex min-h-[430px] w-full gap-3 lg:h-[430px]">
               {WHY_CHOOSE_ITEMS.map((item, idx) => {
                 const active = idx === activeStandardIdx;
                 const media = STANDARDS_MEDIA[idx % STANDARDS_MEDIA.length];
@@ -746,14 +596,6 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-
-      <div ref={statusRef} className="crew-status" aria-live="polite">
-        <i />
-        <span className="st-text" />
-        <span className="crew-st-bar">
-          <b />
-        </span>
-      </div>
     </div>
   );
 }
