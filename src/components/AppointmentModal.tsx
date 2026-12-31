@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { Booking } from '@/components/booking';
 import { bookClinicSlot, cancelClinicSlot, getClinicSlots } from '@/lib/clinicBooking';
 import { CLINIC_INFO, SERVICES } from '../data/siteData';
+import { resolveSeiraAsset } from '../data/wpBridge';
 
 interface AppointmentModalProps {
   isOpen: boolean;
@@ -103,7 +104,7 @@ export function AppointmentModal({
                   host={{
                     name: 'Seira Wellness Desk',
                     role: 'Villivakkam Clinic · Chennai',
-                    src: '/images/seira-gold-logo.png',
+                    src: resolveSeiraAsset('/images/seira-gold-logo.png'),
                   }}
                   title={activeService.title}
                   description={activeService.summary}

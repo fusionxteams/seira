@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { SyntheticEvent } from 'react';
 import { MoveHorizontal } from 'lucide-react';
 import type { RevealMode } from '../data/siteData';
+import { resolveSeiraAsset as resolveAsset } from '../data/wpBridge';
 
 export interface ProofRevealProps {
   beforeSrc?: string;
@@ -17,11 +18,6 @@ export interface ProofRevealProps {
   compact?: boolean;
   className?: string;
 }
-
-const resolveAsset = (path: string) => {
-  const base = import.meta.env.BASE_URL;
-  return path.startsWith(base) ? path : `${base}${path.replace(/^\//, '')}`;
-};
 
 /**
  * Displays clinical results as clean full-bleed single photos with either

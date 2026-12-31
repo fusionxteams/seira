@@ -1,3 +1,5 @@
+import { getWpData } from './wpBridge';
+
 export type RevealMode = 'slider' | 'fade';
 
 export interface ProofCase {
@@ -14,6 +16,7 @@ export interface ProofCase {
 export interface ServiceItem {
   id: string;
   number: string;
+  group?: 'hair' | 'face' | 'body' | 'allied';
   title: string;
   summary: string;
   details: string;
@@ -33,6 +36,8 @@ export interface WhyChooseItem {
 
 export interface BlogArticle {
   id: string;
+  slug?: string;
+  permalink?: string;
   title: string;
   date: string;
   readTime: string;
@@ -202,39 +207,62 @@ export const PROOF_CASES: Record<string, ProofCase> = {
   },
 };
 
-export const CLINIC_INFO = {
-  name: 'Seira Wellness',
-  tagline: 'Advanced Care for Skin, Hair & Beauty',
-  phone: '+91 84520 70757',
-  email: 'enquiry@seirawellness.com',
-  hours: 'Mon – Sat · 10AM to 8PM',
-  address: 'A1 97, 4th St, Sidco Nagar, Villivakkam, Chennai, Tamil Nadu 600049',
-  copyright: '© 2026 Seira Wellness — All Rights Reserved.',
-};
+export const CLINIC_INFO = (() => {
+  const wp = getWpData()?.clinic;
+  return {
+    name: wp?.name || 'Seira Wellness',
+    tagline: wp?.tagline || 'Advanced Care for Skin, Hair & Beauty',
+    phone: wp?.phone || '+91 84520 70757',
+    phoneHref: wp?.phoneHref || 'tel:+918452070757',
+    whatsappNumber: wp?.whatsappNumber || '918452070757',
+    email: wp?.email || 'enquiry@seirawellness.com',
+    hours: wp?.hours || 'Mon – Sat · 10AM to 8PM',
+    address: wp?.address || 'A1 97, 4th St, Sidco Nagar, Villivakkam, Chennai, Tamil Nadu 600049',
+    copyright: wp?.copyright || '© 2026 Seira Wellness — All Rights Reserved.',
+    heroBannerImage: wp?.heroBannerImage || '/images/hero-clinic.png',
+  };
+})();
 
-export const CLINIC_STATS = [
-  { value: '20+', label: 'Years of Experience' },
-  { value: '5K+', label: 'Patients Treated' },
-  { value: '15+', label: 'Advanced Treatments' },
-  { value: '96%', label: 'Patient Satisfaction' },
-];
+export const CLINIC_STATS = (() => {
+  const wp = getWpData()?.stats;
+  return wp && wp.length > 0
+    ? wp
+    : [
+        { value: '20+', label: 'Years of Experience' },
+        { value: '5K+', label: 'Patients Treated' },
+        { value: '15+', label: 'Advanced Treatments' },
+        { value: '96%', label: 'Patient Satisfaction' },
+      ];
+})();
 
-export const CO_FOUNDERS = [
-  {
-    name: 'Mr. Kowser',
-    role: 'Co-Founder',
-    credentials: '20+ Years Clinical Aesthetics Heritage',
-    focus:
-      'Leading Seira Wellness from its 20-year roots as KBC Clinic in Mumbai to Chennai—guiding hair restoration, facial aesthetics, and patient-first clinical standards.',
-  },
-  {
-    name: 'Ms. Nivedha Priyadharshini',
-    role: 'Co-Founder · Holistic & Allied Care Lead',
-    credentials: 'MD (Acu), PG Diploma in Counselling & Psychotherapy · 8+ Years Experience',
-    focus:
-      'Classical 14-meridian acupuncture, radial pulse & tongue diagnostics, and confidential 1-on-1 psychotherapy for pain, stress, sleep, and hormonal balance.',
-  },
-];
+export const CO_FOUNDERS: Array<{
+  name: string;
+  role: string;
+  credentials: string;
+  focus: string;
+  image?: string;
+}> = (() => {
+  const wp = getWpData()?.coFounders;
+  return wp && wp.length > 0
+    ? wp
+    : [
+        {
+          name: 'Mr. Kowser',
+          role: 'Co-Founder',
+          credentials: '20+ Years Clinical Aesthetics Heritage',
+          focus:
+            'Leading Seira Wellness from its 20-year roots as KBC Clinic in Mumbai to Chennai—guiding hair restoration, facial aesthetics, and patient-first clinical standards.',
+        },
+        {
+          name: 'Ms. Nivedha Priyadharshini',
+          role: 'Co-Founder · Holistic & Allied Care Lead',
+          credentials: 'MD (Acu), PG Diploma in Counselling & Psychotherapy · 8+ Years Experience',
+          focus:
+            'Classical 14-meridian acupuncture, radial pulse & tongue diagnostics, and confidential 1-on-1 psychotherapy for pain, stress, sleep, and hormonal balance.',
+          image: '/images/holistic/doctor_nivedha_portrait.jpg',
+        },
+      ];
+})();
 
 export const HOLISTIC_SPECIALIST = {
   name: 'Ms. Nivedha Priyadharshini',
@@ -245,7 +273,7 @@ export const HOLISTIC_SPECIALIST = {
     'Classical 14-meridian acupuncture, radial pulse & tongue diagnostics, and confidential 1-on-1 psychotherapy for pain, stress, sleep, and hormonal balance.',
 };
 
-export const SERVICES: ServiceItem[] = [
+const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: 'hair-treatments',
     number: '01',
@@ -466,7 +494,12 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-export const ABOUT_CONTENT = {
+export const SERVICES: ServiceItem[] = (() => {
+  const wp = getWpData()?.services;
+  return wp && wp.length > 0 ? wp : DEFAULT_SERVICES;
+})();
+
+const DEFAULT_ABOUT_CONTENT = {
   headline: 'Where Advanced Aesthetics Meet Personalized Care',
   intro:
     'Co-founded by Mr. Kowser and Ms. Nivedha Priyadharshini, our journey spans over 20 years of dedicated experience in hair restoration, facial aesthetics, and skin medicine—beginning in Mumbai as KBC Clinic, where we built a trusted reputation for clinical precision and natural-looking results. Now refreshingly open in Chennai as Seira Wellness, we unite two decades of aesthetic mastery with modern technology and integrated holistic care.',
@@ -479,9 +512,21 @@ export const ABOUT_CONTENT = {
   whyTitle: 'Why Choose Seira Wellness',
   whySubtitle:
     'Every individual deserves a treatment approach as unique as they are. We combine personalized attention, modern aesthetic solutions, and a patient-first approach.',
+  eyebrow: 'Clinic Philosophy',
+  pageTitle: 'About Seira Wellness',
+  storyTitle: 'A 20-Year Clinical Legacy',
+  storyImage: '/images/proof/4x3/clinic-interior-after.jpg',
 };
 
-export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
+export const ABOUT_CONTENT = (() => {
+  const wp = getWpData()?.about;
+  return {
+    ...DEFAULT_ABOUT_CONTENT,
+    ...(wp ?? {}),
+  };
+})();
+
+const DEFAULT_WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   {
     number: '01',
     title: 'Best Treatment Plans',
@@ -520,7 +565,12 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   },
 ];
 
-export const GALLERY_ITEMS: GalleryItem[] = [
+export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = (() => {
+  const wp = getWpData()?.about?.whyChooseItems;
+  return wp && wp.length > 0 ? wp : DEFAULT_WHY_CHOOSE_ITEMS;
+})();
+
+const DEFAULT_GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'g-1',
     title: 'High-Density Frontal & Crown FUE (4,500 Grafts)',
@@ -659,7 +709,12 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
 ];
 
-export const BLOG_ARTICLES: BlogArticle[] = [
+export const GALLERY_ITEMS: GalleryItem[] = (() => {
+  const wp = getWpData()?.gallery;
+  return wp && wp.length > 0 ? wp : DEFAULT_GALLERY_ITEMS;
+})();
+
+const DEFAULT_BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'understanding-hair-fall',
     title: 'Understanding Hair Fall: Common Causes & When to Seek Professional Advice',
@@ -761,3 +816,76 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
 ];
+
+export const BLOG_ARTICLES: BlogArticle[] = (() => {
+  const wp = getWpData();
+  if (wp !== undefined) {
+    return wp.posts ?? [];
+  }
+  return DEFAULT_BLOG_ARTICLES;
+})();
+
+export const HOME_COPY = (() => {
+  const wp = getWpData()?.home;
+  return {
+    heroBadge: wp?.heroBadge || 'Doctor-Guided · 5,000+ Patients · Villivakkam, Chennai',
+    heroSubtitle:
+      wp?.heroSubtitle ||
+      'Personalized dermatology, hair restoration, and modern laser protocols led by dedicated doctors in a calm clinical setting.',
+    heroPrimaryCta: wp?.heroPrimaryCta || 'Book Consultation',
+    heroSecondaryCta: wp?.heroSecondaryCta || 'Explore Treatments',
+    bentoEyebrow: wp?.bentoEyebrow || 'Our Disciplines',
+    bentoTitle: wp?.bentoTitle || 'Aesthetic Care, Designed Around You',
+    philosophyEyebrow: wp?.philosophyEyebrow || 'Our Philosophy',
+    philosophyTitle: wp?.philosophyTitle || 'Every individual deserves care as unique as they are.',
+    ctaEyebrow: wp?.ctaEyebrow || 'Begin Your Journey',
+    ctaTitle: wp?.ctaTitle || 'Ready for a personalized consultation?',
+    ctaBody:
+      wp?.ctaBody ||
+      'Visit Seira Wellness in Villivakkam, Chennai or reserve your preferred time online.',
+    ctaButton: wp?.ctaButton || 'Book Appointment',
+    pendulumQuestions: wp?.pendulumQuestions,
+  };
+})();
+
+export const SERVICES_PAGE_COPY = (() => {
+  const wp = getWpData()?.servicesPage;
+  return {
+    eyebrow: wp?.eyebrow || '12 Clinical Disciplines · Verified Results',
+    title: wp?.title || 'Aesthetic Care, Designed Around You',
+    bookCtaPrefix: wp?.bookCtaPrefix || 'Book',
+  };
+})();
+
+export const GALLERY_PAGE_COPY = (() => {
+  const wp = getWpData()?.galleryPage;
+  return {
+    eyebrow: wp?.eyebrow || '12 Curated Moments · Villivakkam, Chennai',
+    titleLine1: wp?.titleLine1 || 'Before & After',
+    titleLine2: wp?.titleLine2 || 'Results Runway',
+  };
+})();
+
+export const BLOGS_PAGE_COPY = (() => {
+  const wp = getWpData()?.blogsPage;
+  return {
+    eyebrow: wp?.eyebrow || 'Clinical Insights',
+    title: wp?.title || 'Wellness & Aesthetic Journal',
+    subtitle:
+      wp?.subtitle ||
+      'Evidence-informed articles on hair restoration, facial aesthetics, skin clarity, and holistic wellness.',
+  };
+})();
+
+export const CONTACT_PAGE_COPY = (() => {
+  const wp = getWpData()?.contactPage;
+  return {
+    eyebrow: wp?.eyebrow || 'Visit Us · Villivakkam, Chennai',
+    title: wp?.title || 'Book Your Consultation',
+    subtitle:
+      wp?.subtitle ||
+      'Reach our clinic team directly by phone, WhatsApp, or email—or send an enquiry below.',
+    formTitle: wp?.formTitle || 'Send an Enquiry',
+    formSubtitle: wp?.formSubtitle || 'Our patient coordinator will reply within one clinic day.',
+  };
+})();

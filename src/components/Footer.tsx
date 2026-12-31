@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { CLINIC_INFO, SERVICES } from '../data/siteData';
+import { resolveSeiraAsset } from '../data/wpBridge';
 
 export function Footer() {
   return (
@@ -9,7 +10,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <img
-              src="/images/seira-gold-logo.png"
+              src={resolveSeiraAsset('/images/seira-gold-logo.png')}
               alt="Seira Wellness Clinic"
               className="h-11 w-auto object-contain"
             />
@@ -76,7 +77,7 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-4 text-sm text-[var(--color-cream)]/85">
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold-light)]" strokeWidth={1.5} aria-hidden="true" />
-                <a href="tel:+918452070757" className="transition-colors hover:text-[var(--color-gold-light)]">
+                <a href={CLINIC_INFO.phoneHref} className="transition-colors hover:text-[var(--color-gold-light)]">
                   {CLINIC_INFO.phone}
                 </a>
               </li>

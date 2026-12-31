@@ -17,17 +17,13 @@ import {
   WHY_CHOOSE_ITEMS,
   type RevealMode,
 } from '../data/siteData';
+import { resolveSeiraAsset as resolveAsset } from '../data/wpBridge';
 import { buildScene, prepare } from '../lib/crew/build';
 import '../lib/crew/scaffold.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-
-const resolveAsset = (path: string) => {
-  const base = import.meta.env.BASE_URL;
-  return path.startsWith(base) ? path : `${base}${path.replace(/^\//, '')}`;
-};
 
 const FILMSTRIP_IMAGES = [
   { src: resolveAsset('/images/proof/16x10/clinic-interior-after.jpg'), alt: 'Seira Wellness reception' },
@@ -486,9 +482,9 @@ export function AboutPage() {
                   key={founder.name}
                   className="flex flex-col gap-4 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:flex-row sm:items-start"
                 >
-                  {idx === 1 ? (
+                  {idx === 1 || founder.image ? (
                     <img
-                      src={resolveAsset('/images/holistic/doctor_nivedha_portrait.jpg')}
+                      src={resolveAsset(founder.image || '/images/holistic/doctor_nivedha_portrait.jpg')}
                       alt={founder.name}
                       className="h-16 w-16 shrink-0 rounded-2xl border border-[var(--color-border)] object-cover object-top shadow-sm"
                     />

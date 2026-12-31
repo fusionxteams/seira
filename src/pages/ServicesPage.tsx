@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Calendar, Check } from 'lucide-react';
 import { LiquidTabs } from '@/components/liquid-tabs';
 import { ProofReveal } from '@/components/ProofReveal';
-import { SERVICES, type ProofCase, type ServiceItem } from '../data/siteData';
+import { SERVICES, SERVICES_PAGE_COPY, type ProofCase, type ServiceItem } from '../data/siteData';
+import { resolveSeiraAsset as imgUrl } from '../data/wpBridge';
 import '../lib/magnetic/magnetic.css';
 
 interface ServicesPageProps {
@@ -29,6 +30,8 @@ const GROUP_LABELS: Record<CategoryKey, string> = {
 };
 
 function getCategoryOf(serviceId: string): CategoryKey {
+  const svc = SERVICES.find((s) => s.id === serviceId);
+  if (svc?.group) return svc.group;
   if (GROUP_IDS.hair.includes(serviceId)) return 'hair';
   if (GROUP_IDS.face.includes(serviceId)) return 'face';
   if (GROUP_IDS.body.includes(serviceId)) return 'body';
@@ -59,9 +62,6 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const fluxCanvasRef = useRef<HTMLCanvasElement>(null);
   const arcRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pointerRef = useRef({ x: -9999, y: -9999, active: false });
-
-  const base = import.meta.env.BASE_URL;
-  const imgUrl = (p: string) => (p.startsWith(base) ? p : `${base}${p.replace(/^\//, '')}`);
 
   const isSpotlight = group !== 'all' || activeId !== null;
 
@@ -209,7 +209,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
   const groupServices: ServiceItem[] = useMemo(() => {
     if (group === 'all') return SERVICES;
-    return SERVICES.filter((s) => GROUP_IDS[group].includes(s.id));
+    return SERVICES.filter((s) => (s.group ?? getCategoryOf(s.id)) === group);
   }, [group]);
 
   const spotlightPool = group !== 'all' ? groupServices : SERVICES;
@@ -277,9 +277,9 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
       <header className="mg-topbar">
         <div>
-          <span className="mg-eyebrow">12 Clinical Disciplines &middot; Magnetic Field</span>
+          <span className="mg-eyebrow">{SERVICES_PAGE_COPY.eyebrow}</span>
           <h1 className="mg-title">
-            {isSpotlight ? currentService.title : 'Aesthetic Care, Designed Around You'}
+            {isSpotlight ? currentService.title : SERVICES_PAGE_COPY.title}
           </h1>
         </div>
 

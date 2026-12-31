@@ -1,18 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, BookOpen, Check, Clock, X } from 'lucide-react';
 import { LiquidTabs } from '@/components/liquid-tabs';
 import { ProofReveal } from '@/components/ProofReveal';
-import { BLOG_ARTICLES, type BlogArticle } from '../data/siteData';
-
-const CATEGORIES = ['All', 'Hair & Scalp Care', 'Laser & Aesthetics', 'Skin & Anti-Aging'] as const;
-type CategoryFilter = (typeof CATEGORIES)[number];
+import { BLOG_ARTICLES, BLOGS_PAGE_COPY, type BlogArticle } from '../data/siteData';
 
 export function BlogsPage() {
-  const [category, setCategory] = useState<CategoryFilter>('All');
+  const { slug } = useParams<{ slug?: string }>();
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(BLOG_ARTICLES.map((a) => a.category).filter(Boolean)))],
+    [],
+  );
+  const [category, setCategory] = useState<string>('All');
   const [hoveredId, setHoveredId] = useState<string | null>(BLOG_ARTICLES[0]?.id ?? null);
-  const [drawerArticle, setDrawerArticle] = useState<BlogArticle | null>(null);
+  const [drawerArticle, setDrawerArticle] = useState<BlogArticle | null>(() => {
+    if (!slug) return null;
+    return BLOG_ARTICLES.find((a) => a.slug === slug || a.id === slug) ?? null;
+  });
   const [readProgress, setReadProgress] = useState(0);
+
+  useEffect(() => {
+    if (!slug) return;
+    const match = BLOG_ARTICLES.find((a) => a.slug === slug || a.id === slug) ?? null;
+    if (match) setDrawerArticle(match);
+  }, [slug]);
 
   const visibleArticles =
     category === 'All'
@@ -36,36 +48,46 @@ export function BlogsPage() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-gold)]">
               <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
-              Clinical Journal
+              {BLOGS_PAGE_COPY.eyebrow}
             </span>
             <h1 className="mt-2 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.04] tracking-[-0.02em] text-[var(--color-ink)]">
-              The Seira Aesthetic Journal
+              {BLOGS_PAGE_COPY.title}
             </h1>
             <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-muted)]">
-              Evidence-informed guides on skin health, hair restoration, laser precision, and
-              balanced aesthetic care.
+              {BLOGS_PAGE_COPY.subtitle}
             </p>
           </div>
 
-          <LiquidTabs
-            label="Journal category filter"
-            tabs={CATEGORIES.map((item) => ({ value: item, label: item }))}
-            value={category}
-            onValueChange={(val) => {
-              const next = val as CategoryFilter;
-              setCategory(next);
-              const first =
-                next === 'All'
-                  ? BLOG_ARTICLES[0]
-                  : BLOG_ARTICLES.find((article) => article.category === next);
-              setHoveredId(first?.id ?? null);
-            }}
-          />
+          {categories.length > 1 && (
+            <LiquidTabs
+              label="Journal category filter"
+              tabs={categories.map((item) => ({ value: item, label: item }))}
+              value={category}
+              onValueChange={(val) => {
+                setCategory(val);
+                const first =
+                  val === 'All'
+                    ? BLOG_ARTICLES[0]
+                    : BLOG_ARTICLES.find((article) => article.category === val);
+                setHoveredId(first?.id ?? null);
+              }}
+            />
+          )}
         </div>
       </section>
 
       {/* 2. 2026 Kinetic Full-Width Editorial Rows + Floating Cover Reveal */}
       <section className="mx-auto max-w-7xl px-6 py-10 md:px-12 md:py-16">
+        {visibleArticles.length === 0 ? (
+          <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-12 text-center">
+            <p className="font-[var(--font-display)] text-2xl text-[var(--color-ink)]">
+              No journal articles published yet.
+            </p>
+            <p className="mt-2 text-sm text-[var(--color-ink-muted)]">
+              Publish posts in WordPress Admin &rarr; Posts to display them here automatically.
+            </p>
+          </div>
+        ) : (
         <div className="group/journal divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
           {visibleArticles.map((article, index) => {
             const isHovered = hoveredId === article.id;
@@ -144,7 +166,7 @@ export function BlogsPage() {
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         exit={{ opacity: 0, scale: 0.94, x: 16 }}
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className={`hidden overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[#181512] shadow-[0_20px_50px_rgba(24,21,18,0.12)] lg:block ${
+                        className={`hidden overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] shadow-[0_20px_50px_rgba(24,21,18,0.12)] lg:block ${
                           (article.aspectRatio ?? 16 / 9) > 1.2 ? 'h-36 w-64' : 'h-48 w-48'
                         }`}
                       >
@@ -153,6 +175,7 @@ export function BlogsPage() {
                           alt={article.title}
                           aspectRatio={article.aspectRatio}
                           compact
+                          className="!bg-[var(--color-surface-muted)]"
                         />
                       </motion.div>
                     )}
@@ -166,6 +189,7 @@ export function BlogsPage() {
             );
           })}
         </div>
+        )}
       </section>
 
       {/* 3. Distraction-Free Editorial Reader Drawer */}

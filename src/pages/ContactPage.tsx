@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ArrowUpRight, CalendarCheck, Check, Clock, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import { Booking } from '@/components/booking';
 import { bookClinicSlot, cancelClinicSlot, getClinicSlots } from '@/lib/clinicBooking';
-import { CLINIC_INFO, SERVICES } from '../data/siteData';
+import { CLINIC_INFO, CONTACT_PAGE_COPY, SERVICES } from '../data/siteData';
+import { resolveSeiraAsset } from '../data/wpBridge';
 
 const DISCIPLINES = SERVICES.map((s) => ({
   number: s.number,
@@ -31,14 +32,13 @@ export function ContactPage() {
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-gold)]">
             <CalendarCheck className="h-3.5 w-3.5" strokeWidth={1.5} />
-            Private Assessment
+            {CONTACT_PAGE_COPY.eyebrow}
           </span>
           <h1 className="mt-2 max-w-3xl text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.04] tracking-[-0.02em] text-[var(--color-ink)]">
-            Reserve Your Consultation
+            {CONTACT_PAGE_COPY.title}
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--color-ink-muted)]">
-            Select a service from the sidebar, pick an open slot on our clinic calendar, and
-            confirm your consultation immediately.
+            {CONTACT_PAGE_COPY.subtitle}
           </p>
         </div>
       </section>
@@ -109,7 +109,7 @@ export function ContactPage() {
               host={{
                 name: 'Seira Wellness Desk',
                 role: 'Villivakkam Clinic · Chennai',
-                src: '/images/seira-gold-logo.png',
+                src: resolveSeiraAsset('/images/seira-gold-logo.png'),
               }}
               title={activeDiscipline.value}
               description={activeDiscipline.summary}

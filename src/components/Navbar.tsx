@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Calendar, Menu, X } from 'lucide-react';
 import { CLINIC_INFO } from '../data/siteData';
+import { resolveSeiraAsset } from '../data/wpBridge';
 
 interface NavbarProps {
   onOpenBooking: (treatment?: string) => void;
@@ -25,6 +26,8 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
   const { pathname } = useLocation();
   const reduceMotion = useReducedMotion() ?? false;
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
@@ -32,11 +35,33 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    lastScrollY.current = Math.max(0, window.scrollY);
+    const onScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      setScrolled(currentY > 8);
+
+      const delta = currentY - lastScrollY.current;
+      if (currentY <= 48) {
+        setHidden(false);
+        lastScrollY.current = currentY;
+      } else if (delta > 6) {
+        setHidden(true);
+        lastScrollY.current = currentY;
+      } else if (delta < -6) {
+        setHidden(false);
+        lastScrollY.current = currentY;
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    setHidden(false);
+  }, [pathname]);
+
+  const isHidden = hidden && !mobileOpen;
 
   const active =
     NAV_LINKS.find((item) =>
@@ -77,9 +102,13 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
       <motion.div
         initial={false}
-        animate={{ y: 0, opacity: 1 }}
-        transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 26 }}
-        className="pointer-events-auto relative w-full max-w-6xl"
+        animate={{ y: isHidden ? -110 : 0, opacity: isHidden ? 0 : 1 }}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+        }
+        className={`relative w-full max-w-6xl ${isHidden ? 'pointer-events-none' : 'pointer-events-auto'}`}
       >
         <div
           className={`flex h-16 items-center justify-between gap-4 rounded-full border border-[var(--color-gold-light)]/35 bg-white/85 px-4 backdrop-blur-xl transition-shadow duration-300 md:px-6 ${
@@ -94,7 +123,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             aria-label={CLINIC_INFO.name}
           >
             <img
-              src="/images/seira-gold-logo.png"
+              src={resolveSeiraAsset('/images/seira-gold-logo.png')}
               alt="Seira Wellness Clinic"
               className="h-9 w-auto object-contain"
             />

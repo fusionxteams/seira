@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AppointmentModal } from './components/AppointmentModal';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { getWpData } from './data/wpBridge';
 import { AboutPage } from './pages/AboutPage';
 import { HomePage } from './pages/HomePage';
 
@@ -47,6 +48,7 @@ function AppShell() {
             <Route path="/services" element={<ServicesPage onOpenBooking={handleOpenBooking} />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="/blogs/:slug" element={<BlogsPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<HomePage onOpenBooking={handleOpenBooking} />} />
           </Routes>
@@ -63,8 +65,9 @@ function AppShell() {
 }
 
 export function App() {
+  const basename = getWpData()?.basePath ?? import.meta.env.BASE_URL;
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename={basename}>
       <ScrollToTop />
       <AppShell />
     </BrowserRouter>

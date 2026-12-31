@@ -25,7 +25,8 @@ import {
   SkinTreatmentIcon,
   type TreatmentIconProps,
 } from '@/components/TreatmentIcons';
-import { ABOUT_CONTENT, SERVICES } from '../data/siteData';
+import { ABOUT_CONTENT, CLINIC_INFO, CLINIC_STATS, HOME_COPY, SERVICES } from '../data/siteData';
+import { resolveSeiraAsset } from '../data/wpBridge';
 
 interface HomePageProps {
   onOpenBooking: (treatment?: string) => void;
@@ -90,10 +91,10 @@ function ServicesBentoGrid({ onOpenBooking }: { onOpenBooking: (t?: string) => v
         <div className="mb-5 flex items-end justify-between gap-3 md:mb-6">
           <div className="min-w-0">
             <span className="text-[11px] font-medium tracking-widest text-[var(--color-gold)] uppercase">
-              Our Disciplines
+              {HOME_COPY.bentoEyebrow}
             </span>
             <h2 className="mt-1 max-w-[14ch] text-[1.45rem] leading-[1.08] tracking-[-0.02em] text-[var(--color-ink)] sm:max-w-xl sm:text-2xl md:text-[2rem]">
-              Aesthetic Care, Designed Around You
+              {HOME_COPY.bentoTitle}
             </h2>
           </div>
           <Link
@@ -344,10 +345,10 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
     <div>
       {/* 1. 3D Gold-Bezel Pendulum Hero */}
       <PendulumHero
-        questions={PENDULUM_QUESTIONS}
+        questions={HOME_COPY.pendulumQuestions ?? PENDULUM_QUESTIONS}
         answer="Restored by doctors."
         answerLink="#services-bento"
-        logo={`${import.meta.env.BASE_URL}images/seira-gold-logo.png`}
+        logo={resolveSeiraAsset('/images/seira-gold-logo.png')}
         speed={0.55}
         wipe={false}
         colors={{
@@ -360,7 +361,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       >
         <div className="pointer-events-auto relative z-20 flex flex-col items-center gap-3 px-4 text-center">
           <p className="text-[10px] font-medium tracking-[0.22em] text-[#181512]/60 uppercase">
-            Doctor-Guided · 5,000+ Patients · Villivakkam, Chennai
+            {HOME_COPY.heroBadge}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
@@ -400,7 +401,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       {/* 2b. Visual Home Screen Clinic Banner Below Pendulum */}
       <section className="relative overflow-hidden bg-[var(--color-ink)] py-8 md:py-12">
         <img
-          src={`${import.meta.env.BASE_URL}images/hero-clinic.png`}
+          src={resolveSeiraAsset(CLINIC_INFO.heroBannerImage)}
           alt="Seira Wellness doctor consultation banner"
           className="absolute inset-0 h-full w-full object-cover object-[68%_24%] opacity-55"
         />
@@ -418,7 +419,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 Enhance Your Natural Beauty With Aesthetic Care
               </h2>
               <p className="mt-2.5 max-w-lg text-xs leading-relaxed text-[var(--color-cream)]/80 md:text-sm">
-                Personalized dermatology, hair restoration, and modern laser protocols led by dedicated doctors in a calm clinical setting.
+                {HOME_COPY.heroSubtitle}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <button
@@ -427,28 +428,23 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                   className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--color-cream)] px-5 py-2.5 text-xs font-semibold text-[var(--color-espresso)] transition-colors hover:bg-[var(--color-gold-light)]"
                 >
                   <Calendar className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-                  Book Consultation
+                  {HOME_COPY.heroPrimaryCta}
                 </button>
                 <Link
                   to="/services"
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#141210]/55 px-4 py-2.5 text-xs font-medium text-[var(--color-cream)] backdrop-blur-md transition-colors hover:border-white hover:bg-[#141210]/80"
                 >
-                  View Protocols <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  {HOME_COPY.heroSecondaryCta} <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5">
               <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/20 bg-[var(--color-cream-soft)]/92 p-4 text-[var(--color-ink)] shadow-xl backdrop-blur-xl">
-                {[
-                  { stat: '20+', label: 'Years Experience' },
-                  { stat: '5K+', label: 'Patients Treated' },
-                  { stat: '15+', label: 'Clinical Protocols' },
-                  { stat: '96%', label: 'Satisfaction' },
-                ].map((item) => (
+                {CLINIC_STATS.map((item) => (
                   <div key={item.label}>
                     <div className="font-[var(--font-display)] text-xl text-[var(--color-espresso)] md:text-2xl">
-                      {item.stat}
+                      {item.value}
                     </div>
                     <div className="text-[11px] font-medium text-[var(--color-ink-muted)]">
                       {item.label}
@@ -467,7 +463,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       {/* 4. Dark Glass Full-Width Horizontal Band */}
       <section className="relative overflow-hidden bg-[var(--color-ink)] py-12 md:py-16">
         <img
-          src={`${import.meta.env.BASE_URL}images/clinic-interior.jpeg`}
+          src={resolveSeiraAsset('/images/clinic-interior.jpeg')}
           alt="Seira Wellness clinic reception"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />

@@ -7,8 +7,69 @@ export type TreatmentIconProps = SVGProps<SVGSVGElement>;
  * Streamline Ultimate Color (`streamline-ultimate-color` via Iconify).
  */
 
-/** 01 · Skin Treatments (`streamline-ultimate-color:retouch-face`) */
+/** 01 · Skin Treatments — Clinical serum dropper & dermal clarity */
 export function SkinTreatmentIcon(props: TreatmentIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      {/* Clinical glass dropper bottle */}
+      <path
+        fill="#e3e3e3"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M5.5 11.2a2.5 2.5 0 0 1 2.5-2.5h4a2.5 2.5 0 0 1 2.5 2.5v9.3a1.8 1.8 0 0 1-1.8 1.8H7.3a1.8 1.8 0 0 1-1.8-1.8z"
+      />
+      {/* Warm serum inside bottle */}
+      <path
+        fill="#ffdda1"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M5.5 14.5h9v6a1.8 1.8 0 0 1-1.8 1.8H7.3a1.8 1.8 0 0 1-1.8-1.8z"
+      />
+      {/* Label */}
+      <path
+        fill="#fff"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M7.3 16.5h5.4v3.4H7.3z"
+      />
+      {/* Pipette collar & rubber bulb */}
+      <path
+        fill="#b2b2b2"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M8.3 6.2h3.4v2.5H8.3z"
+      />
+      <path
+        fill="#c77f67"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M8.8 6.2V3.4a1.2 1.2 0 1 1 2.4 0v2.8z"
+      />
+      {/* Floating golden serum droplet & rejuvenation sparkle */}
+      <path
+        fill="#ffef5e"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M18.8 12.2s2.2 2.4 2.2 3.8a2.2 2.2 0 1 1-4.4 0c0-1.4 2.2-3.8 2.2-3.8z"
+      />
+      <path
+        stroke="#ff808c"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        d="M18.8 5.2v2.8M17.4 6.6h2.8"
+      />
+    </svg>
+  );
+}
+
+/** 02 · Anti-Aging Solutions (`streamline-ultimate-color:retouch-face`) */
+export function AntiAgingIcon(props: TreatmentIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
       <path
@@ -40,49 +101,6 @@ export function SkinTreatmentIcon(props: TreatmentIconProps) {
         strokeLinecap="round"
         strokeLinejoin="round"
         d="M15.378 2.383A7.9 7.9 0 0 0 12 1.623a8.375 8.375 0 0 0-8.204 8.407s0 5.451-2.618 9.143a.965.965 0 0 0 .154 1.287c1.893 1.64 6.263 2.455 10.667 2.397c4.404.058 8.774-.753 10.668-2.397a.965.965 0 0 0 .154-1.287c-2.617-3.692-2.617-9.143-2.617-9.143c0-.722-.092-1.439-.276-2.136m-4.55-2.411h3.86m-1.93-1.93v3.86m2.414-4.825h2.895M21.17 1.14v2.896"
-      />
-    </svg>
-  );
-}
-
-/** 02 · Anti-Aging Solutions (`streamline-ultimate-color:body-care-cream`) */
-export function AntiAgingIcon(props: TreatmentIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" {...props}>
-      <path
-        fill="#e3e3e3"
-        d="M5.304 10.857s0-5.261 6.696-5.261c3.252 0 4.431-1.382 5.3-2.753a.478.478 0 0 1 .834.049c1.508 3.129 1.376 5.751-.395 7.965z"
-      />
-      <path
-        fill="#ffbfc5"
-        stroke="#191919"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M21.087 13.726v-.956a1.913 1.913 0 0 0-1.913-1.913H4.826a1.913 1.913 0 0 0-1.913 1.913v.956z"
-      />
-      <path
-        fill="#ff808c"
-        stroke="#191919"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M23 19.465a1.913 1.913 0 0 1-1.913 1.913H2.913A1.913 1.913 0 0 1 1 19.466v-5.26a.48.48 0 0 1 .478-.479h21.044a.48.48 0 0 1 .478.478z"
-      />
-      <path
-        fill="#fff"
-        stroke="#191919"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M19.174 15.64H4.826v3.825h14.348z"
-      />
-      <path
-        fill="#fff"
-        d="M11.93 8.401c4.199 0 5.72-1.785 6.84-3.552c.02-.03.053-.044.077-.07q-.273-.975-.713-1.887a.478.478 0 0 0-.834-.049c-.868 1.37-2.048 2.753-5.3 2.753c-5.876 0-6.595 4.05-6.683 5.042C6.577 9.405 8.613 8.4 11.93 8.4"
-      />
-      <path
-        stroke="#191919"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M5.304 10.857s0-5.261 6.696-5.261c3.252 0 4.431-1.382 5.3-2.753a.478.478 0 0 1 .834.049c1.508 3.129 1.376 5.751-.395 7.965z"
       />
     </svg>
   );
@@ -248,43 +266,52 @@ export function SemiPermanentMakeupIcon(props: TreatmentIconProps) {
   );
 }
 
-/** 06 · Laser Treatments (`iconoven:laser-pointer` styled in Streamline palette) */
+/** 06 · Laser Treatments — Clinical medical laser handpiece & dermal target */
 export function LaserTreatmentIcon(props: TreatmentIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
+      {/* Skin cross-section matching HairTransplantIcon */}
+      <path
+        fill="#ffdda1"
+        d="M1.2 15.8h21.6V21a1.8 1.8 0 0 1-1.8 1.8H3A1.8 1.8 0 0 1 1.2 21z"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M1.2 15.8h21.6"
+      />
+      {/* Dermal stipple dots */}
+      <circle cx="4" cy="18.6" r="0.45" fill="#191919" />
+      <circle cx="7.5" cy="20.4" r="0.45" fill="#191919" />
+      <circle cx="16.5" cy="20.4" r="0.45" fill="#191919" />
+      <circle cx="20" cy="18.6" r="0.45" fill="#191919" />
+      {/* Precision laser beam & dermal glow */}
+      <path
+        fill="#ffef5e"
+        opacity="0.7"
+        d="M12 10.6 9.4 15.8h5.2L12 10.6Z"
+      />
+      <path
+        stroke="#ff808c"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        d="M12 10.2v5.6M9.6 14.3l-.9-1.1M14.4 14.3l.9-1.1"
+      />
+      {/* Medical laser handpiece */}
       <path
         fill="#e3e3e3"
         stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="m5.1 20.1l-1.2-1.2q-1.06-1.06 0-2.12l4.88-4.88q1.06-1.06 2.12 0l1.2 1.2q1.06 1.06 0 2.12L7.22 20.1q-1.06 1.06-2.12 0"
+        d="M9.4 1.5h5.2v5.4l-1.4 3h-2.4l-1.4-3z"
       />
       <path
+        fill="#b2b2b2"
         stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="m6.5 17.5 2-2"
-      />
-      <path
-        stroke="#ff808c"
-        strokeWidth={1.35}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="m13 11 3.75-3.75"
-      />
-      <circle
-        cx="19"
-        cy="5"
-        r="2.2"
-        fill="#ffef5e"
-        stroke="#191919"
-        strokeWidth={1}
-      />
-      <path
-        stroke="#ff808c"
-        strokeWidth={1.1}
-        strokeLinecap="round"
-        d="M19 1.3v.9M22.7 5h-.9M15.3 5h.9"
+        d="M10.4 4.2h3.2v2.4h-3.2z"
       />
     </svg>
   );
@@ -331,30 +358,47 @@ export function ObesityContourIcon(props: TreatmentIconProps) {
   );
 }
 
-/** 08 · Acupuncture (`streamline-ultimate-color:yoga-meditate`) */
+/** 08 · Acupuncture — Realistic meridian needles in dermal tissue */
 export function AcupunctureIcon(props: TreatmentIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
-      <path
-        fill="#66e1ff"
-        d="M21.937 10.614a1.435 1.435 0 0 0-1.758 1.013a1.396 1.396 0 0 1-1.483.85c-.836 0-2.25-1.345-2.997-2.983a1.44 1.44 0 0 0-1.307-.842H9.61a1.43 1.43 0 0 0-1.308.842c-.745 1.638-2.16 2.983-2.996 2.983a1.396 1.396 0 0 1-1.483-.85a1.436 1.436 0 1 0-2.774.745a4.28 4.28 0 0 0 4.257 2.975a4.17 4.17 0 0 0 3.348-1.435v4.077l-2.487-.68a1.435 1.435 0 1 0-.756 2.77l1.38.376a1.435 1.435 0 0 0 1.289 2.492l3.92-1.07l3.926 1.07a1.435 1.435 0 0 0 1.288-2.492l1.38-.377a1.435 1.435 0 0 0-.755-2.769l-2.491.68v-4.077a4.17 4.17 0 0 0 3.347 1.435a4.276 4.276 0 0 0 4.254-2.975a1.435 1.435 0 0 0-1.013-1.758"
-      />
-      <path
-        fill="#c2f3ff"
-        d="M5.306 13.912c3.347 0 3.347-3.347 6.695-3.347c3.347 0 3.347 3.347 6.694 3.347c2.063 0 3.037-1.817 3.48-3.21a1.435 1.435 0 0 0-1.996.925a1.396 1.396 0 0 1-1.484.85c-.835 0-2.25-1.345-2.997-2.983a1.44 1.44 0 0 0-1.306-.842H9.609a1.43 1.43 0 0 0-1.308.842c-.745 1.638-2.16 2.984-2.995 2.984a1.396 1.396 0 0 1-1.484-.85a1.435 1.435 0 0 0-1.996-.926c.443 1.393 1.417 3.21 3.48 3.21"
-      />
+      {/* Skin layer matching HairTransplantIcon */}
       <path
         fill="#ffdda1"
-        stroke="#191919"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12.002 6.739c2.208 0 3.589-2.391 2.484-4.304A2.87 2.87 0 0 0 12.001 1C9.794 1 8.413 3.392 9.518 5.304a2.87 2.87 0 0 0 2.485 1.435"
+        d="M1.2 14.5h21.6V21a1.8 1.8 0 0 1-1.8 1.8H3A1.8 1.8 0 0 1 1.2 21z"
       />
       <path
         stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M6.508 22.361c.342.512.973.748 1.567.586l3.922-1.07m.653-2.8l4.032 1.1a1.434 1.434 0 1 1-.754 2.768l-10.52-2.869a1.435 1.435 0 0 1 .76-2.767l2.491.68v-4.077a4.17 4.17 0 0 1-3.352 1.435a4.276 4.276 0 0 1-4.254-2.975a1.436 1.436 0 1 1 2.773-.745c.243.588.851.937 1.48.85c.837 0 2.251-1.345 2.998-2.983a1.44 1.44 0 0 1 1.307-.842h4.782a1.43 1.43 0 0 1 1.308.842c.747 1.638 2.162 2.983 2.997 2.983a1.396 1.396 0 0 0 1.484-.85a1.436 1.436 0 0 1 2.774.745a4.28 4.28 0 0 1-4.26 2.975a4.17 4.17 0 0 1-3.347-1.435v4.077l2.492-.68a1.435 1.435 0 0 1 1.293 2.487M8.653 12.478v1.434m6.696-1.434v1.434"
+        d="M1.2 14.5h21.6"
+      />
+      {/* Acupoint insertion rings */}
+      <ellipse cx="7" cy="14.5" rx="1.2" ry="0.45" fill="#ff808c" />
+      <ellipse cx="12" cy="14.5" rx="1.3" ry="0.5" fill="#ff808c" />
+      <ellipse cx="17" cy="14.5" rx="1.2" ry="0.45" fill="#ff808c" />
+      {/* Dermal stipple dots */}
+      <circle cx="4" cy="18.2" r="0.45" fill="#191919" />
+      <circle cx="9.5" cy="20.1" r="0.45" fill="#191919" />
+      <circle cx="14.5" cy="20.1" r="0.45" fill="#191919" />
+      <circle cx="20" cy="18.2" r="0.45" fill="#191919" />
+      {/* Fine steel needles */}
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        d="M7 14.5 5.4 6.2M12 14.5V4.2M17 14.5l1.6-8.3"
+      />
+      {/* Coiled copper/gold needle handles */}
+      <path
+        stroke="#c77f67"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        d="M5.4 6.2 4.8 3.2M12 4.2V1.5M18.6 6.2l.6-3"
+      />
+      <path
+        stroke="#191919"
+        strokeLinecap="round"
+        d="M5.4 6.2 4.8 3.2M12 4.2V1.5M18.6 6.2l.6-3"
       />
     </svg>
   );
@@ -518,30 +562,58 @@ export function GeneralPhysicianIcon(props: TreatmentIconProps) {
   );
 }
 
-/** 12 · Reflexology (`streamline-ultimate-color:medical-specialty-feet`) */
+/** 12 · Reflexology — Bent knee joint in Streamline skin-tone style */
 export function ReflexologyIcon(props: TreatmentIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
+      {/* Warm-skin bent leg silhouette */}
       <path
-        fill="gray"
-        d="m8.443 13.365l.417.14a3.89 3.89 0 0 1 2.66 3.69v1.74A3.963 3.963 0 0 0 15.348 23a3.963 3.963 0 0 0 3.826-4.065v-5.978A7.195 7.195 0 0 0 12 5.783H9.673a3.891 3.891 0 0 0-1.23 7.582"
-      />
-      <path
-        fill="#b2b2b2"
-        d="M7.216 12.179a3.89 3.89 0 0 1 3.891-3.891h2.327a7.16 7.16 0 0 1 5.389 2.462a7.2 7.2 0 0 0-6.824-4.967H9.673a3.884 3.884 0 0 0-2.417 6.93a4 4 0 0 1-.04-.534"
+        fill="#ffdda1"
+        d="M6.4 2.8 15 8.6c1.6 1.1 2.2 3 2 5.2L16 21.6H8.6l.6-7.6c.1-.7-.2-1.2-.8-1.5L2.4 9.2z"
       />
       <path
         stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="m8.443 13.365l.417.14a3.89 3.89 0 0 1 2.66 3.69v1.74A3.963 3.963 0 0 0 15.348 23a3.963 3.963 0 0 0 3.826-4.065v-5.978A7.195 7.195 0 0 0 12 5.783H9.673a3.891 3.891 0 0 0-1.23 7.582"
+        d="M6.4 2.8 15 8.6c1.6 1.1 2.2 3 2 5.2L16 21.6M2.4 9.2l6 3.3c.6.3.9.8.8 1.5l-.6 7.6"
       />
+      {/* Femur coming from top-left with rounded condyle */}
       <path
-        fill="gray"
+        fill="#fff"
         stroke="#191919"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M6.738 4.826a1.913 1.913 0 1 0 0-3.826a1.913 1.913 0 0 0 0 3.826M12 3.87A1.435 1.435 0 1 0 12 1a1.435 1.435 0 0 0 0 2.87m4.782.956a1.435 1.435 0 1 0 0-2.87a1.435 1.435 0 0 0 0 2.87"
+        d="m3.8 5.6 5.4 3.1a2 2 0 0 1 2.6 2.1 2 2 0 0 1-3.1 1l-.9-.9-5-2.9z"
+      />
+      {/* Patella (kneecap) */}
+      <path
+        fill="#ffef5e"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M13.5 9.6c1.3.4 2 1.8 1.7 3.3-.2.9-.8 1.4-1.5 1.1-.8-.3-1.3-1.1-1.3-2.1 0-1.1.4-2 1.1-2.3Z"
+      />
+      {/* Tibia & thin fibula going down */}
+      <path
+        fill="#fff"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M10.8 14.3c1-.4 2.4-.2 3.1.5.5.5.3 1.4-.3 2.1l-.4 4.7h-2.1l-.2-4.8c-.4-.6-.5-2-.1-2.5Z"
+      />
+      <path
+        fill="#e3e3e3"
+        stroke="#191919"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M9.1 15.8a.6.6 0 0 1 1.1.3l-.3 5.5H8.8z"
+      />
+      {/* 3 radiating joint lines matching reference */}
+      <path
+        stroke="#ff808c"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        d="M17.2 7.4 19.1 5.6M18.6 10.6h2.6M18.2 13.8l2.2 1"
       />
     </svg>
   );
