@@ -17,9 +17,9 @@ export function prepare(root: HTMLElement) {
   partsOf(root).forEach((p) => {
     const k = p.dataset.b;
     if (k === 'type') gsap.set(p.querySelectorAll('.ch'), { opacity: 0, y: 8 });
-    else if (k === 'reveal') gsap.set(p, { opacity: 0, y: 22, clipPath: 'inset(0 0 100% 0)' });
-    else if (k === 'scan') gsap.set(p, { clipPath: 'inset(0 0 100% 0)' });
-    else if (k === 'stroke') gsap.set(p, { clipPath: 'inset(0 100% 0 0)' });
+    else if (k === 'reveal') gsap.set(p, { opacity: 0, y: 20 });
+    else if (k === 'scan') gsap.set(p, { opacity: 0, y: 12 });
+    else if (k === 'stroke') gsap.set(p, { opacity: 0, x: -12 });
     else if (k === 'line') gsap.set(p, { scaleX: 0, transformOrigin: '0 50%' });
     else gsap.set(p, { opacity: 0, y: 14 });
   });
@@ -168,6 +168,7 @@ export function buildScene(root: HTMLElement, o: Opts = {}) {
   const T3 = T2 + 0.35 + Math.min(parts.length, 14) * every;
 
   const counter = { v: 0 };
+  let lastCount = -1;
   if (st) {
     tl.to(
       counter,
@@ -176,7 +177,11 @@ export function buildScene(root: HTMLElement, o: Opts = {}) {
         duration: T3 - T2 + parts.length * fillEvery + 0.5,
         ease: 'power1.inOut',
         onUpdate: () => {
-          say(`${o.cluster ? `${N} agents` : `Building ${o.label ?? ''}`} · ${Math.round(counter.v)}/${layers} layers`);
+          const rounded = Math.round(counter.v);
+          if (rounded !== lastCount) {
+            lastCount = rounded;
+            say(`${o.cluster ? `${N} agents` : `Building ${o.label ?? ''}`} · ${rounded}/${layers} layers`);
+          }
           if (stBar) stBar.style.transform = `scaleX(${counter.v / layers})`;
         },
       },
@@ -193,8 +198,8 @@ export function buildScene(root: HTMLElement, o: Opts = {}) {
     move(a, { x: b.x, y: b.y }, t, 0.28);
     tl.fromTo(
       skel[i],
-      { opacity: 0, clipPath: 'inset(0 100% 100% 0)' },
-      { opacity: 1, clipPath: 'inset(0 0% 0% 0)', duration: 0.24, ease: 'power2.inOut' },
+      { opacity: 0, scale: 0.94 },
+      { opacity: 1, scale: 1, duration: 0.24, ease: 'power2.out' },
       t + 0.28,
     );
     move(a, { x: b.x + b.w, y: b.y + b.h }, t + 0.28, 0.24, 'power2.inOut');
@@ -212,18 +217,22 @@ export function buildScene(root: HTMLElement, o: Opts = {}) {
     if (k === 'type') {
       const cs = chars.get(p) ?? [];
       if (!cs.length) return;
-      const step = Math.min(0.026, 0.36 / cs.length);
-      move(a, { x: cs[0].b.x, y: cs[0].b.y + cs[0].b.h * 0.8 }, Math.max(0, t - 0.25), 0.25);
-      cs.forEach(({ c, b: cb }, j) => {
-        tl.to(c, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, t + j * step);
-        tl.set(agents[a], { x: cb.x + cb.w + 2, y: cb.y + cb.h * 0.8 }, t + j * step);
-      });
+      const step = Math.min(0.022, 0.32 / cs.length);
+      const first = cs[0].b;
+      const last = cs[cs.length - 1].b;
+      move(a, { x: first.x, y: first.y + first.h * 0.8 }, Math.max(0, t - 0.25), 0.25);
+      tl.to(
+        cs.map((item) => item.c),
+        { opacity: 1, y: 0, duration: 0.16, stagger: step, ease: 'power2.out' },
+        t,
+      );
+      move(a, { x: last.x + last.w + 2, y: last.y + last.h * 0.8 }, t, Math.max(0.2, cs.length * step), 'none');
       tl.to(skel[i], { opacity: 0, duration: 0.22 }, t + cs.length * step);
     } else if (k === 'reveal') {
       move(a, { x: b.x, y: b.y + b.h * 0.5 }, Math.max(0, t - 0.25), 0.25);
       tl.to(
         p,
-        { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.55, ease: 'power3.out', clearProps: 'transform,clipPath' },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform' },
         t,
       );
       move(a, { x: b.x + b.w * 0.7, y: b.y + b.h * 0.5 }, t, 0.45, 'power2.out');
@@ -231,11 +240,11 @@ export function buildScene(root: HTMLElement, o: Opts = {}) {
     } else if (k === 'scan') {
       move(a, { x: b.x + b.w / 2, y: b.y }, Math.max(0, t - 0.4), 0.4);
       tl.set(scan, { x: b.x - b.w * 0.04, y: b.y, width: b.w * 1.08, opacity: 1 }, t);
-      tl.to(p, { clipPath: 'inset(0 0 0% 0)', duration: 1, ease: 'power2.inOut' }, t);
-      tl.to(scan, { y: b.y + b.h, duration: 1, ease: 'power2.inOut' }, t);
-      move(a, { x: b.x + b.w / 2, y: b.y + b.h * 0.92 }, t, 1, 'power2.inOut');
-      tl.to(scan, { opacity: 0, duration: 0.25 }, t + 1);
-      tl.to(skel[i], { opacity: 0, duration: 0.4 }, t + 0.7);
+      tl.to(p, { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out', clearProps: 'transform' }, t);
+      tl.to(scan, { y: b.y + b.h, duration: 0.85, ease: 'power2.inOut' }, t);
+      move(a, { x: b.x + b.w / 2, y: b.y + b.h * 0.92 }, t, 0.85, 'power2.inOut');
+      tl.to(scan, { opacity: 0, duration: 0.25 }, t + 0.85);
+      tl.to(skel[i], { opacity: 0, duration: 0.35 }, t + 0.55);
     } else if (k === 'stroke') {
       move(a, { x: b.x, y: b.y + b.h / 2 }, Math.max(0, t - 0.4), 0.4);
       tl.to(p, { clipPath: 'inset(0 0% 0 0)', duration: 1.1, ease: 'power2.inOut' }, t);
