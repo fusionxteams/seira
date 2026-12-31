@@ -1,11 +1,13 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   Clock,
   HelpCircle,
   ListChecks,
@@ -22,6 +24,7 @@ interface ServiceDetailPageProps {
 
 export function ServiceDetailPage({ onOpenBooking }: ServiceDetailPageProps) {
   const { slug } = useParams<{ slug: string }>();
+  const [openFaq, setOpenFaq] = useState<number>(0);
 
   const service = useMemo(
     () => SERVICES.find((s) => s.id === slug) ?? SERVICES[0],
@@ -104,33 +107,33 @@ export function ServiceDetailPage({ onOpenBooking }: ServiceDetailPageProps) {
         </div>
       </section>
 
-      {/* 2. Clinical Breakdown: Who it's for, Steps, Sessions, Recovery, Risks, Practitioner */}
+      {/* 2. Clinical Breakdown: Editorial Luxury Cards */}
       <section className="mx-auto max-w-6xl px-6 py-12 md:px-10 md:py-16">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-3xl border border-[var(--color-border)] bg-white p-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
-              <CheckCircle2 className="h-4 w-4" />
-              Who It&apos;s For
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+          <div className="rounded-[28px] border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-7">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              01 · Who It&apos;s For
             </span>
-            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
               {detail.whoFor.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]" />
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-[var(--color-border)] bg-white p-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
-              <ListChecks className="h-4 w-4" />
-              Step-by-Step Process
+          <div className="rounded-[28px] border border-[#E5C158]/25 bg-[#181512] p-7 text-[#FAF7F2] shadow-[0_24px_60px_rgba(24,21,18,0.12)]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#E5C158]">
+              <ListChecks className="h-3.5 w-3.5" />
+              02 · Step-by-Step Process
             </span>
-            <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[#FAF7F2]/85">
               {detail.steps.map((step, i) => (
-                <li key={step} className="flex items-start gap-3">
-                  <span className="font-mono text-xs font-semibold text-[var(--color-gold)]">
+                <li key={step} className="flex items-start gap-3 border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0">
+                  <span className="font-mono text-xs font-semibold text-[#E5C158]">
                     0{i + 1}
                   </span>
                   <span>{step}</span>
@@ -141,65 +144,110 @@ export function ServiceDetailPage({ onOpenBooking }: ServiceDetailPageProps) {
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
-              <Clock className="h-4 w-4" />
-              Sessions &amp; Timeline
+          <div className="rounded-[28px] border border-[var(--color-border)] bg-white p-6">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]">
+              <Clock className="h-3.5 w-3.5" />
+              03 · Sessions &amp; Timeline
             </span>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
               {detail.sessions}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
-              <ShieldCheck className="h-4 w-4" />
-              Recovery &amp; Aftercare
+          <div className="rounded-[28px] border border-[var(--color-border)] bg-white p-6">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              04 · Recovery &amp; Aftercare
             </span>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
               {detail.recovery}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-[var(--color-border)] bg-white p-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
-              <AlertCircle className="h-4 w-4" />
-              Risks &amp; Considerations
+          <div className="rounded-[28px] border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-6">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]">
+              <AlertCircle className="h-3.5 w-3.5" />
+              05 · Risks &amp; Considerations
             </span>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
               {detail.risks}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-[var(--color-border)] bg-white p-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
-              <UserCheck className="h-4 w-4" />
-              Who Performs It
+          <div className="rounded-[28px] border border-[#E5C158]/25 bg-[#181512] p-6 text-[#FAF7F2]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#E5C158]">
+              <UserCheck className="h-3.5 w-3.5" />
+              06 · Who Performs It
             </span>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            <p className="mt-3 text-sm leading-relaxed text-[#FAF7F2]/85">
               {detail.performedBy}
             </p>
           </div>
         </div>
 
-        {/* Common Questions */}
-        <div className="mt-8 rounded-3xl border border-[var(--color-border)] bg-white p-6 md:p-8">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-gold)]">
-            <HelpCircle className="h-4 w-4" />
+        {/* Interactive FAQ Accordion */}
+        <div className="mt-8 rounded-[28px] border border-[var(--color-border)] bg-[var(--color-cream-soft)] p-7 md:p-8">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]">
+            <HelpCircle className="h-3.5 w-3.5" />
             Common Questions
           </span>
-          <h2 className="mt-2 text-2xl text-[var(--color-ink)]">
+          <h2 className="mt-2 font-[var(--font-display)] text-2xl text-[var(--color-ink)]">
             {service.title} FAQ
           </h2>
-          <div className="mt-4 divide-y divide-[var(--color-border)]">
-            {detail.faqs.map((faq) => (
-              <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
-                <h3 className="text-sm font-semibold text-[var(--color-ink)]">{faq.question}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
+          <div className="mt-5 space-y-3">
+            {detail.faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.question}
+                  className={`overflow-hidden rounded-2xl border transition-colors ${
+                    isOpen
+                      ? 'border-[var(--color-gold)]/55 bg-white shadow-[0_8px_24px_rgba(24,21,18,0.05)]'
+                      : 'border-[var(--color-border)] bg-white/70 hover:bg-white'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    aria-expanded={isOpen}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="font-mono text-xs font-semibold text-[var(--color-gold)]">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-sm font-semibold text-[var(--color-ink)]">
+                        {faq.question}
+                      </span>
+                    </span>
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-transform duration-300 ${
+                        isOpen
+                          ? 'rotate-180 border-[var(--color-gold)] bg-[var(--color-gold)] text-[#181512]'
+                          : 'border-[var(--color-border)] text-[var(--color-ink-muted)]'
+                      }`}
+                    >
+                      <ChevronDown className="h-3.5 w-3.5" />
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="border-t border-[var(--color-border)]/60 px-5 py-3.5 pl-12 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                          {faq.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
         </div>
 
