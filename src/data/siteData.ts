@@ -217,7 +217,7 @@ export const CLINIC_INFO = (() => {
     whatsappNumber: wp?.whatsappNumber || '918452070757',
     email: wp?.email || 'enquiry@seirawellness.com',
     hours: wp?.hours || 'Mon – Sat · 10AM to 8PM',
-    address: wp?.address || 'A1 97, 4th St, Sidco Nagar, Villivakkam, Chennai, Tamil Nadu 600049',
+    address: wp?.address || 'First floor, A1 97, 4th St, Sidco Nagar, Villivakkam, Chennai, Tamil Nadu 600049',
     copyright: wp?.copyright || '© 2026 Seira Wellness — All Rights Reserved.',
     heroBannerImage: wp?.heroBannerImage || '/images/hero-clinic.png',
   };
