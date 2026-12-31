@@ -112,7 +112,7 @@ export function AppointmentModal({
                   location={CLINIC_INFO.address}
                   weekStartsOn={1}
                   getSlots={getClinicSlots}
-                  onBook={bookClinicSlot}
+                  onBook={(req) => bookClinicSlot(req, activeService.title)}
                   onCancel={cancelClinicSlot}
                 />
               </div>

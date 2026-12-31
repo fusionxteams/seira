@@ -44,6 +44,7 @@ export interface BookingRequest {
   /** The IANA zone the times were shown in. */
   timeZone: string;
   name: string;
+  phone: string;
   email: string;
   note: string;
 }
@@ -264,9 +265,10 @@ export function Booking({
   const [slot, setSlot] = React.useState<number | null>(null);
   const [step, setStep] = React.useState<Step>("pick");
   const [name, setName] = React.useState("");
+  const [phone, setPhone] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [note, setNote] = React.useState("");
-  const [invalid, setInvalid] = React.useState<{ name?: string; email?: string }>({});
+  const [invalid, setInvalid] = React.useState<{ name?: string; phone?: string; email?: string }>({});
   const [status, setStatus] = React.useState<ActionStatus>("idle");
   const [error, setError] = React.useState<string | null>(null);
   const [booked, setBooked] = React.useState<{ call: BookedCall; made: Date } | null>(null);
@@ -458,13 +460,15 @@ export function Booking({
 
   const book = async () => {
     if (picked === null || !zone || busy) return;
+    const phoneDigits = phone.replace(/\D/g, "");
     const problems = {
       name: name.trim() ? undefined : "Add your name",
+      phone: phoneDigits.length >= 10 ? undefined : phone.trim() ? "Enter a valid WhatsApp number" : "Add your WhatsApp number",
       email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? undefined : email.trim() ? "That email doesn’t look right" : "Add your email",
     };
     setInvalid(problems);
-    if (problems.name || problems.email) return;
-    const request: BookingRequest = { start: new Date(picked), end: new Date(picked + duration * 60_000), timeZone: zone, name: name.trim(), email: email.trim(), note: note.trim() };
+    if (problems.name || problems.phone || problems.email) return;
+    const request: BookingRequest = { start: new Date(picked), end: new Date(picked + duration * 60_000), timeZone: zone, name: name.trim(), phone: phone.trim(), email: email.trim(), note: note.trim() };
     setStatus("pending");
     setError(null);
     try {
@@ -820,6 +824,20 @@ export function Booking({
                   }}
                 />
                 <Input
+                  label="WhatsApp Number"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="+91 98XXX XXXXX"
+                  value={phone}
+                  disabled={busy}
+                  error={invalid.phone}
+                  onValueChange={(v) => {
+                    setPhone(v);
+                    if (invalid.phone) setInvalid((p) => ({ ...p, phone: undefined }));
+                  }}
+                />
+                <Input
                   label="Email"
                   type="email"
                   inputMode="email"
@@ -842,7 +860,7 @@ export function Booking({
                 />
               </form>
               <p role={error ? "alert" : undefined} className={`mt-2 min-h-[18px] text-center text-[12.5px] ${error ? "text-red-600 dark:text-red-400" : "text-muted-foreground"}`}>
-                {error ?? "You’ll get an invite by email."}
+                {error ?? "WhatsApp reminders sent 1 day & 5 hours before your slot."}
               </p>
             </div>
 

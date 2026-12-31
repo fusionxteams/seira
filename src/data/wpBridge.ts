@@ -2,6 +2,7 @@ export interface SeiraWpData {
   themeUri: string;
   basePath: string;
   siteUrl: string;
+  restUrl?: string;
   ajaxUrl?: string;
   nonce?: string;
   clinic?: {

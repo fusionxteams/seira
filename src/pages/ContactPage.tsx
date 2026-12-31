@@ -117,7 +117,7 @@ export function ContactPage() {
               location={CLINIC_INFO.address}
               weekStartsOn={1}
               getSlots={getClinicSlots}
-              onBook={bookClinicSlot}
+              onBook={(req) => bookClinicSlot(req, activeDiscipline.value)}
               onCancel={cancelClinicSlot}
             />
           </div>
