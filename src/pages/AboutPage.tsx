@@ -136,21 +136,23 @@ export function AboutPage() {
     let heroLayer: HTMLElement | null = null;
     const observers: IntersectionObserver[] = [];
 
+    let started = false;
     const start = () => {
-      if (killed) return;
+      if (killed || started) return;
+      started = true;
       ctx = gsap.context(() => {
         prepare(stripEl);
         setReady(true);
 
-        // 1. CREW 16-agent scaffold build on the Hero
+        // 1. CREW 16-agent scaffold build on the Hero (snappy ~1.2s total)
         const b = buildScene(stripEl, {
           agents: [...stripEl.querySelectorAll<HTMLElement>('.crew-agent')],
           cluster: true,
           status: statusRef.current,
           label: 'About Seira',
           layers: 128,
-          every: 0.025,
-          fillEvery: 0.055,
+          every: 0.015,
+          fillEvery: 0.03,
         });
         heroLayer = b.layer;
 
@@ -206,10 +208,12 @@ export function AboutPage() {
       }, container);
     };
 
+    let fontTimeout = 0;
     if (document.fonts?.status === 'loaded') {
       requestAnimationFrame(start);
     } else {
-      document.fonts.ready.then(start);
+      fontTimeout = window.setTimeout(start, 120);
+      document.fonts?.ready.then(start);
     }
 
     const settleTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
@@ -218,6 +222,7 @@ export function AboutPage() {
 
     return () => {
       killed = true;
+      window.clearTimeout(fontTimeout);
       window.clearTimeout(settleTimer);
       window.removeEventListener('resize', onResize);
       observers.forEach((o) => o.disconnect());
@@ -259,7 +264,7 @@ export function AboutPage() {
               data-label="Gallery Filmstrip"
               className="flex w-max gap-3 px-6 will-change-transform md:gap-5 md:px-12"
             >
-              {FILMSTRIP_IMAGES.map((img) => (
+              {FILMSTRIP_IMAGES.map((img, idx) => (
                 <div
                   key={img.src}
                   className="w-[74vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white sm:w-80 md:w-[400px]"
@@ -267,6 +272,8 @@ export function AboutPage() {
                   <img
                     src={img.src}
                     alt={img.alt}
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
                     className="aspect-[16/10] w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.04]"
                   />
                 </div>

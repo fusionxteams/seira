@@ -6,15 +6,23 @@ import { Navbar } from './components/Navbar';
 import { getWpData } from './data/wpBridge';
 import { TREATMENT_DETAILS } from './data/treatmentDetails';
 
-const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
-const BlogsPage = lazy(() => import('./pages/BlogsPage').then((m) => ({ default: m.BlogsPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
-const GalleryPage = lazy(() => import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })));
+const loadAbout = () => import('./pages/AboutPage');
+const loadHome = () => import('./pages/HomePage');
+const loadBlogs = () => import('./pages/BlogsPage');
+const loadContact = () => import('./pages/ContactPage');
+const loadGallery = () => import('./pages/GalleryPage');
+const loadServiceDetail = () => import('./pages/ServiceDetailPage');
+const loadServices = () => import('./pages/ServicesPage');
+
+const AboutPage = lazy(() => loadAbout().then((m) => ({ default: m.AboutPage })));
+const HomePage = lazy(() => loadHome().then((m) => ({ default: m.HomePage })));
+const BlogsPage = lazy(() => loadBlogs().then((m) => ({ default: m.BlogsPage })));
+const ContactPage = lazy(() => loadContact().then((m) => ({ default: m.ContactPage })));
+const GalleryPage = lazy(() => loadGallery().then((m) => ({ default: m.GalleryPage })));
 const ServiceDetailPage = lazy(() =>
-  import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })),
+  loadServiceDetail().then((m) => ({ default: m.ServiceDetailPage })),
 );
-const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const ServicesPage = lazy(() => loadServices().then((m) => ({ default: m.ServicesPage })));
 
 const STATIC_PAGE_META: Record<string, { title: string; description: string }> = {
   '/': {
@@ -103,6 +111,22 @@ function AppShell() {
     setSelectedTreatment(treatment);
     setBookingOpen(true);
   };
+
+  // Prefetch all route chunks in the background right after initial paint so navigation is instant.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void Promise.allSettled([
+        loadAbout(),
+        loadServices(),
+        loadGallery(),
+        loadContact(),
+        loadBlogs(),
+        loadServiceDetail(),
+        loadHome(),
+      ]);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-bg)] text-[var(--color-ink)]">
